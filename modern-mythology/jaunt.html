@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward jaunt</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the notebook of a young man from 2003 who wakes on a cement floor in a Caltech basement and finds it is 1945, written as dated pages over a slowly turning year dial.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.dial{display:flex;justify-content:center;gap:6px;margin:30px 0 6px;font-family:"VT323",monospace}
+.dial b{position:relative;display:block;width:52px;height:72px;overflow:hidden;background:#111;border:1px solid #333;border-radius:4px;box-shadow:inset 0 10px 14px rgba(0,0,0,.8),inset 0 -10px 14px rgba(0,0,0,.8)}
+.dial b span{position:absolute;left:0;right:0;text-align:center;font-size:56px;line-height:72px;color:var(--gold);animation:roll 2.4s cubic-bezier(.6,0,.3,1) both}
+@keyframes roll{from{transform:translateY(var(--from))}to{transform:none}}
+.dial i{align-self:center;color:var(--dim);font-style:normal;font-size:28px;padding:0 6px}
+.cap{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.book{margin:30px 0 0;display:grid;gap:22px}
+.pg{position:relative;padding:22px 20px 20px 54px;background:#f3ecd8;color:#22324a;box-shadow:0 18px 36px rgba(0,0,0,.6);transform:rotate(var(--r,0deg));background-image:repeating-linear-gradient(180deg,transparent 0 29px,rgba(60,100,160,.25) 29px 30px),linear-gradient(90deg,transparent 40px,rgba(200,60,60,.45) 40px 41px,transparent 41px);animation:rise .7s both}
+.pg h2{margin:0 0 6px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#8a2a22}
+.pg p{margin:0;font-family:"Homemade Apple",cursive;font-size:16px;line-height:30px}
+.pg a{color:#8a2a22}
+.pg .x{text-decoration:line-through;opacity:.6}
+.stain{position:absolute;right:16px;bottom:12px;width:70px;height:70px;border-radius:50%;border:5px solid rgba(120,80,30,.18)}
+@media (prefers-reduced-motion:reduce){.dial b span{animation:none}}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>vol. III · chapter vii · a notebook for phone numbers and addresses</span></div>
+<h1>Backward <span class="g">jaunt</span></h1>
+<div class="dial" aria-label="Year dial reading 1945, rolled back from 2003"><b><span style="--from:0">1</span></b><b><span style="--from:-1200%">9</span></b><b><span style="--from:-800%">4</span></b><b><span style="--from:-700%">5</span></b></div>
+<p class="cap">ROLLED BACK FROM 2003</p>
+
+<section class="book" aria-label="Notebook pages">
+<article class="pg" style="--r:-.8deg"><h2>DAY ONE · A BASEMENT AT CALTECH</h2><p>Woke up on the floor, cement and cold. Light under the door, fluorescent ugly. Two young men found me. They think it's a prank. One of them says this room is going to be his office. There was a whole office here when I went to sleep. Now there's not.</p></article>
+<article class="pg" style="--r:.6deg;animation-delay:.12s"><h2>DAY ONE, LATER · THE CLINIC</h2><p>Told them I'm from 2003. Each man whistled. The nurse put a cuff on my arm. They asked what I want to do. I said make games, probably. The writer said all the good games are already made. <span class="x">He hasn't played the plumber one.</span></p></article>
+<article class="pg" style="--r:-.4deg;animation-delay:.24s"><h2>1945 · PASADENA</h2><p>1945 is a walk in the park. Everything feels new despite being past tense. The cars are so slow. The sky is clear, it tastes so damn good to just stand there and breathe. Heavy citrus in the air, salt on the breeze.</p></article>
+<article class="pg" style="--r:.9deg;animation-delay:.36s"><h2>THIS NOTEBOOK</h2><p>They gave me this to keep phone numbers and addresses in. I scribble in it when I can. I always seem to have a couple dollars in my pockets. My hands are always greasy. I read the books the writer gives me. They're all bad, but there's a spark in them that makes them catching.</p><i class="stain" aria-hidden="true"></i></article>
+<article class="pg" style="--r:-.6deg;animation-delay:.48s"><h2>LAST PAGE · NOT IN MY HAND</h2><p>The writer upstairs is starting a book about a boy who builds an egg and throws himself fifty years forward. He says it is <a href="pod.html">pure invention</a>. He keeps asking me what <a href="arcadeum.html">games look like in the future</a>. I keep not telling him about the <a href="tower.html">tower</a>.</p></article>
+</section>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="pod.html" style="--r:1deg">what was he writing upstairs?</a></li>
+<li><a href="reader.html" style="--r:-1deg">who answers the numbers in the notebook?</a></li>
+<li><a href="feather.html" style="--r:.5deg">what else travels backward?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club #</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Club Sharp, the nightclub with a # for a logo from Volume I chapter iv, with a floor directory, a bowling scoresheet, a booth conversation with Dickens Dean and Joan, and lines from the song The Sharp Architecture.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+:root{--pink:#ff3fa4}
+.sign{position:relative;margin:26px auto 10px;max-width:360px;aspect-ratio:1;background:url(img/club-neon.jpg) center/cover;border-radius:6px;animation:buzz 7s infinite;box-shadow:0 0 80px rgba(255,63,164,.25)}
+@keyframes buzz{0%,61%,64%,66%,100%{filter:brightness(1)}62%,65%{filter:brightness(.35)}}
+.lede{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-style:italic;text-align:center;color:#f2c9de;max-width:560px;margin:14px auto 0}
+.marq{margin:28px -16px 0;overflow:hidden;border-block:1px solid #3a1430;background:#12040d;white-space:nowrap}
+.marq div{display:inline-block;padding:10px 0;font:24px "VT323",monospace;color:var(--pink);animation:slide 34s linear infinite;text-shadow:0 0 8px var(--pink)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lift{margin-top:40px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:start}
+@media (max-width:560px){.lift{grid-template-columns:1fr}}
+.pan{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #3a2a34;border-radius:10px;background:linear-gradient(#1a1218,#0c080b)}
+@media (max-width:560px){.pan{flex-direction:row;justify-content:center}}
+.pan button{width:56px;height:56px;margin:0 auto;border-radius:50%;border:2px solid #6a4a5c;background:#140c11;color:#f2c9de;font:22px "VT323",monospace;cursor:pointer}
+.pan button[aria-pressed=true]{border-color:var(--pink);color:#fff;box-shadow:0 0 16px var(--pink)}
+.pan button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.floor{min-height:220px;border:1px solid #3a1430;padding:20px;background:rgba(255,63,164,.04)}
+.floor h2{margin:0 0 8px;font:400 22px "Monoton",cursive;color:var(--pink);letter-spacing:.04em}
+.floor[hidden]{display:none}
+.score{width:100%;border-collapse:collapse;font:15px "VT323",monospace;margin-top:10px}
+.score th,.score td{border:1px solid #5a3a4c;padding:4px 6px;text-align:center}
+.score th{color:var(--dim);font-weight:400}
+.score td:first-child{text-align:left;color:#f2c9de}
+.say{margin:10px 0;line-height:1.55}
+.say b{display:block;font-size:11px;letter-spacing:.14em;color:var(--pink)}
+.ch{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ch button{text-align:left;font:14px "IBM Plex Mono",monospace;background:#000;color:var(--ink);border:1px solid #5a3a4c;padding:10px 12px;min-height:44px;cursor:pointer}
+.ch button:hover,.ch button:focus-visible{border-color:var(--pink);outline:none}
+.after{margin-top:14px;border-left:3px solid var(--pink);padding-left:12px}
+.stamp{display:inline-block;margin-top:12px;padding:6px 14px;border:2px dashed var(--pink);color:var(--pink);font:28px "VT323",monospace;transform:rotate(-6deg);text-decoration:none}
+</style>
+</head>
+<body data-mood="club">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>vol. I · chapter iv · a logo from another volume</span></div>
+<h1>Club <span class="g">#</span></h1>
+<div class="sign" role="img" aria-label="A pink neon hash sign buzzing on a black wall"></div>
+<p class="lede">Club Sharp has a # for a logo. Dickens Dean seems to have the run of the place.</p>
+
+<div class="marq" aria-hidden="true"><div>CLUB SHARP OPENS UP · LET THE FRICTION IN · NO EXIT FROM THE FRAME · YOU WON'T REMEMBER YOUR NAME · IN THE ORBIT OF THE EXPLORER EVERYTHING IS OUT OF ORDER · GRAVITY IS LEAKING · FLOOR BECOMES THE WALL · CLUB SHARP OPENS UP · LET THE FRICTION IN · NO EXIT FROM THE FRAME · YOU WON'T REMEMBER YOUR NAME · IN THE ORBIT OF THE EXPLORER EVERYTHING IS OUT OF ORDER · GRAVITY IS LEAKING · FLOOR BECOMES THE WALL ·&nbsp;</div></div>
+
+<section class="lift" aria-label="Club directory">
+<div class="pan" role="group" aria-label="Floors">
+<button type="button" data-f="b" aria-pressed="false" aria-label="Basement, the arcade">B</button>
+<button type="button" data-f="1" aria-pressed="true" aria-label="Floor one, the dance floors">1</button>
+<button type="button" data-f="2" aria-pressed="false" aria-label="Floor two, the bowling alley">2</button>
+<button type="button" data-f="3" aria-pressed="false" aria-label="Floor three, the booth">3</button>
+</div>
+<div>
+<div class="floor" data-f="b" hidden>
+<h2>the arcade</h2>
+<p>There is a gigantic arcade downstairs. The cabinets are older than the club. One of them has no coin slot, only a sign taped over where it used to be.</p>
+<p><a href="arcadeum.html">Play the one with no coin slot →</a></p>
+</div>
+<div class="floor" data-f="1">
+<h2>the dance floors</h2>
+<p>Several dance floors. Music and movement seem to flow from one area to the next.</p>
+<p class="dim">You watch the floors below shift and refract. The dancers are not quite synchronized but are not quite not, either.</p>
+</div>
+<div class="floor" data-f="2" hidden>
+<h2>the bowling alley</h2>
+<p>Lane 4. The scoresheet is still up from last night.</p>
+<table class="score">
+<thead><tr><th scope="col">bowler</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>FAUST</td><td>7 /</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>JOAN</td><td>X</td><td>9 –</td><td>X</td><td>8 /</td><td>X</td></tr>
+<tr><td>D. DEAN</td><td>#</td><td>#</td><td>#</td><td>#</td><td>#</td></tr>
+</tbody>
+</table>
+<p class="dim" style="font-size:13px;margin-top:10px">Nobody can say what a # scores. Faust left after one frame.</p>
+</div>
+<div class="floor" data-f="3" hidden>
+<h2>the booth</h2>
+<p class="say"><b>DICKENS DEAN</b>We fled worlds of ruin and decay. Making something new. Because as ideas, Joan and I were strongest.</p>
+<p class="say"><b>JOAN</b>We were each made in some way perfect, reflecting a singular point of view.</p>
+<p class="say"><b>DICKENS DEAN</b>Just by coming here and meeting with us, you've begun to split your reality into many pieces.</p>
+<p class="say"><b>JOAN</b>Insanity will try to breach your firewall. Corrupt your data. So fortify your defense.</p>
+<div class="ch" role="group" aria-label="What Faust says">
+<button type="button" data-a="0">"What if insanity was a large part of me to begin with?"</button>
+<button type="button" data-a="1">"Then I'll fortify. I have things to make."</button>
+<button type="button" data-a="2">[Say nothing. Watch the dance floors.]</button>
+</div>
+<div class="after" aria-live="polite" hidden></div>
+</div>
+</div>
+</section>
+
+<div class="vault">
+<div class="reel" data-id="pixelclub" data-need="3" data-title="So that's club sharp" data-tease="pixel animation · not so scary, is it?" data-src="" data-poster="img/club-neon.jpg"><p><b>So that's club sharp</b>locked</p></div>
+<div class="reel" data-id="sharparch" data-need="7" data-title="The Sharp Architecture" data-tease="music video · the rift is closed, drift away" data-src=""><p><b>The Sharp Architecture</b>locked</p></div>
+</div>
+
+<form class="door" data-h="4fa00515a00f6ea43fcc99918f0c7f8d6d7ec47762a6165a47d36fb85026ed33">
+<label for="d">THE DOORMAN ASKS WHAT YOU CAME FOR. THE OLD JOURNAL CALLED THEM # ______.</label>
+<div class="row"><input id="d" autocomplete="off" spellcheck="false"><button>Tell him</button></div>
+<output></output>
+</form>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="bbs.html" style="--r:.8deg">is there a board for #/Sharp?</a></li>
+<li><a href="tower.html" style="--r:-1deg">where does Dickens Dean go after closing?</a></li>
+<li><a href="wheel.html" style="--r:1deg">who made the creator?</a></li>
+<li><a href="scraps.html" style="--r:-.5deg">a logo from which volume?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const btns = document.querySelectorAll('.pan button'), floors = document.querySelectorAll('.floor');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    floors.forEach(f => f.hidden = f.dataset.f !== b.dataset.f);
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  }));
+  const after = document.querySelector('.after');
+  const lines = [
+    '<p class="say"><b>JOAN</b>You shouldn\'t joke. That\'s no joke.</p>',
+    '<p class="say"><b>JOAN</b>Good answer. Mostly.</p>',
+    '<p class="dim">Joan lets the silence sit. Dickens Dean smiles in a register Faust has not seen.</p>'
+  ];
+  document.querySelectorAll('.ch button').forEach(b => b.addEventListener('click', () => {
+    after.innerHTML = lines[b.dataset.a] + '<p class="say"><b>DICKENS DEAN</b>We\'ll see you again. You won\'t have to find us.</p><p class="dim" style="font-size:13px">On the way out someone stamps the back of your hand.</p><a class="stamp" href="scraps.html">#/</a>';
+    after.hidden = false;
+  }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

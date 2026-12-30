@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>87.9 BBS</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: a dial-up bulletin board terminal, the 87.9 BBS, with one message board for each of the ten volumes, a who's online list, and a dial command that connects back to every hidden page you have found.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.crt{margin-top:24px;background:#020a04;border:2px solid #1c3a24;border-radius:14px;padding:18px 16px 14px;box-shadow:0 0 60px rgba(60,200,110,.12),inset 0 0 80px rgba(0,0,0,.9);position:relative;overflow:hidden}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55));}
+#out{font:20px/1.25 "VT323",monospace;color:#7dffa0;text-shadow:0 0 6px rgba(125,255,160,.55);min-height:340px;max-height:62vh;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+#out a{color:#ffd77a}
+#out .d{color:#3f9a5c}
+#out .w{color:#ff8a5c}
+#out .u{color:#cfe}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:10px;font:20px "VT323",monospace;color:#7dffa0}
+.cmd input{flex:1;font:20px "VT323",monospace;background:transparent;color:#cfffdc;border:0;border-bottom:1px solid #1c3a24;min-height:44px;padding:0 4px;caret-color:#7dffa0}
+.cmd input:focus{outline:none;border-bottom-color:#7dffa0}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.keys button{font:18px "VT323",monospace;background:#000;color:#7dffa0;border:1px solid #1c3a24;min-height:44px;padding:0 14px;cursor:pointer}
+.keys button:hover,.keys button:focus-visible{border-color:#7dffa0;outline:none}
+</style>
+</head>
+<body data-mood="modem">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>node 87.9 · after hours · all ten volumes</span></div>
+<h1>87.9 <span class="g">BBS</span></h1>
+<p class="dim">One board for every volume. Type a command, or tap one below.</p>
+
+<div class="crt">
+<div id="out" role="log" aria-live="polite"></div>
+<form class="cmd" id="f" autocomplete="off"><label for="in">&gt;</label><input id="in" name="c" spellcheck="false" aria-label="Command"></form>
+</div>
+<div class="keys" aria-label="Quick commands">
+<button type="button" data-c="help">HELP</button>
+<button type="button" data-c="boards">BOARDS</button>
+<button type="button" data-c="who">WHO</button>
+<button type="button" data-c="dial">DIAL</button>
+<button type="button" data-c="quit">QUIT</button>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="web.html" style="--r:-1deg">whose home pages are in the links file?</a></li>
+<li><a href="feed.html" style="--r:1deg">where did everyone go after the board?</a></li>
+<li><a href="driftwood.html" style="--r:-.5deg">who drew the back page strip?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'), inp = document.getElementById('in');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const say = (html, cls) => { const p = document.createElement('div'); if (cls) p.className = cls; p.innerHTML = html; out.appendChild(p); out.scrollTop = out.scrollHeight; };
+  const boards = [
+    ['I', 'MODERN MYTHOLOGY', 'the street, the frequency, the first night', [
+      ['Lantern', 'anyone else catch 87.9 last night', 'Three minutes of a man reading street names. Then a B-flat that would not quit. Logged it on <a href="signal.html">the interlude page</a>.'],
+      ['m0th', 'Re: anyone else', 'It is always B-flat. Check <a href="hum.html">the substation log</a>.']]],
+    ['II', 'SMALL WOOD VOLUMES', 'the Blue Heron, the Digest, the light on the point', [
+      ['heronwatcher', 'Egretta minutes are up', 'New issue at the bookshop. Minutes, book of the month, the usual. <a href="egretta.html">read it</a>.'],
+      ['crabflyer', 'the Beacon back page', 'Somebody scanned the old Drift Wood strips from the high school paper. <a href="driftwood.html">they are all here</a>. the last one is just the estuary.']]],
+    ['III', 'EARTHMAN CHRONICLES', 'pods, jaunts, the boy from Pasadena', [
+      ['jaunt45', 'notebook found', 'Phone numbers and addresses, 1945. <a href="jaunt.html">scans</a>. Nobody has called them.']]],
+    ['IV', '#/SHARP', 'the club, the scraps, the pink sign', [
+      ['lift_b', 'what is in the basement of the club', 'Arcade. Go down. <a href="club.html">Club #</a>.'],
+      ['wip', 'Re: basement', 'Read the <a href="scraps.html">scraps</a> first. Pin two together.']]],
+    ['V', 'MAJOR ARCANA', 'Graustark, TX/LA. the riverboat. the Demons.', [
+      ['jfrank', 'new oddity log', 'The kitchen clock at the riverboat ran backwards for eleven minutes. I wrote it up on <a href="web.html">my page</a>. Nobody reads my page.'],
+      ['demon_01', 'Re: new oddity log', 'WE READ IT. <a href="demon.html">telemetry follows</a>.'],
+      ['gnosis_frame', 'Whispers is DOWN', 'Server has been dark a week. Somebody grabbed captures before it went. <a href="liminal.html">mirror</a>. Season two tagline is still up if you squint.'],
+      ['threesouths', 'Re: Whispers is DOWN', 'She forgot to pay the bill. Not everything is gnosis.'],
+      ['chalkdust', 'the walls on Houston St', 'Someone is writing poems on the plaster where the Adelphia building was. Bring a flashlight. <a href="labyrinth.html">pics</a>. There is a crow. Do not argue with the crow.'],
+      ['simons_late', 'Simons location, after midnight', 'Same photo of Dante Sr. behind the host stand, more faded. One of the servers reads cards. <a href="hanged.html">ask her</a>. Not after midnight.'],
+      ['riverrat', 'D\'Ambrosio\'s riverboat', 'Little silver-spoon boat in a workshop. Somebody says it hummed for three days. <a href="riverboat.html">before and after</a>.'],
+      ['charcoal', 'second wall', 'New verses on the ruin. Then the crow left, southeast. <a href="star.html">rubbings</a>.'],
+      ['5_07am', 'turntable with no power', 'Mine was off. It played three words anyway, then said a name. <a href="moon.html">this is what happened</a>.'],
+      ['corkhat', 'Re: turntable with no power', 'Ready for the next round? <a href="world.html">the wreck, the river</a>.'],
+      ['olimpico', 'dust motes, Tuesdays', 'They cluster. I am not saying why. <a href="sun.html">count them yourself</a>.'],
+      ['narwhal_mug', 'Re: dust motes, Tuesdays', 'Who texts someone after six years and just asks if they felt it? <a href="temperance.html">this guy got one</a>.'],
+      ['seismo_tx', 'salt dome event 10:47', 'Every station lit up at once. Somebody stitched the feeds together. <a href="judgement.html">here</a>.'],
+      ['table_17', 'Sunday brunch', 'He never eats. He is there till three. <a href="hierophant.html">three people saw him</a>.'],
+      ['hostess_nite', 'Re: Sunday brunch', 'Friday is worse. Ask Table 14. <a href="empress.html">floor plan</a>.'],
+      ['ember_ash', 'beam is straight enough', 'Office upstairs is 12 by 10. Man across the street for forty minutes. <a href="chariot.html">option four</a>.'],
+      ['faucet_phil', 'Polaroid, June 2009', 'Houston Street. Somebody waved. <a href="lovers.html">turn it over</a>.'],
+      ['thermal_12f', 'motion denied (again)', 'bird circling twelve stories down. it peeled away. <a href="fortune.html">spin it</a>.'],
+      ['greige_9f', 'kerning .05', 'still wrong. deleted everything. made a true thing instead. <a href="justice.html">idol 01</a>.'],
+      ['iron_crow', 'sax at 6am, no tips', 'same lament every morning, nobody listening. the guy upstairs never comes down. <a href="devil.html">microwave door</a>.'],
+      ['ashtray_snake', 'refrain score', 'tattoo on the arm in the booth. eats its own tail. <a href="strength.html">layer five</a>.'],
+      ['dogs_at_619', 'every sunday', 'all the dogs on Gallatin bark once at 6:19. not 6:18. not 6:20. <a href="harmony.html">watch the clock</a>.'],
+      ['skip_d', 'cams r decorative lol', 'gas & go cameras have never recorded a thing. dont ask me about the van. <a href="kwikstop.html">feeds</a>.'],
+      ['suburban_blight', 'practice thurs 7', 'new song is called Blowback. sam likes the chorus. <a href="garage.html">come if you can</a>.'],
+      ['delia_diamond', 'boxes heavier this month', 'tell rick to send the strong one out to the truck. <a href="cosmic.html">cosmic, linden st</a>.']]],
+    ['VI', 'PLANNED COMMUNITY', 'Harmony Creek. NexCorp. Zone Gamma.', [
+      ['StaticHead_HC', 'Re: Zone Gamma Humming Louder???', 'Yeah, heard it too last night. Louder than usual. And the radio went full static-Cumbia again \'round 0300. Anyone check the old NexCorp test site archives? Heard rumors someone dumped old experiment logs there before they \'decommissioned\' it. File path might start with //NXC_ARCH/GAMMA_OBSOLETE/... Just sayin\'. Don\'t get optimized trying.'],
+      ['HarmonyTruthSeeker_89', 'my REALM is back up', 'Anyone else hearin\' the numbers? Near Zone Gamma? Sounds like... singing? Sign my GuestBook. <a href="web.html#realm">REALM</a>'],
+      ['nexcorp_care', 'A message from your neighbors', 'NexCorp™ thanks you for your patience. Please review the <a href="nexcorp.html">notices</a>. Stay optimized.',
+      ['thermostat_104', 'chief at the PSA booth', 'Ninety-eight by ten and climbing. Somebody count who he talks to. <a href="nodes.html">I started a board</a>.'],
+      ['steno_14', 'item fourteen', 'Fourteen months, fourteen items. Nobody gets to see the pad. <a href="redlight.html">pit stop, back booth</a>.'],
+      ['lydia_9yrs', '41 minutes, no order', 'Tried twice. He said no thank you both times. Left a ten. I didn\'t read it, Ben did.'],
+      ['backwall80', 'foxhole sat 8/22', 'Suburban Blight at 9, Chess at 11. Stand at the <a href="foxhole.html">back wall</a> during soundcheck. Third beat.']]]],
+    ['VII', 'LAND OF MILK & HONEY', 'readers, slowsticks, the 6:42', [
+      ['saltytome', 'trading slowsticks', 'Two readers, one stick, cash or barter. <a href="reader.html">classifieds</a>.'],
+      ['finn_trail', 'six forty two', 'Same minute, three places. <a href="smolvud.html">it happened again</a>.']]],
+    ['VIII', 'SCUMM', 'the crab, the cabin, the Pizza Pirate cabinet', [
+      ['pointnclick', 'Pizza Pirate high score', 'Cabinet is in <a href="arcadeum.html">Arcadeum</a>. Bring quarters.'],
+      ['flotsam', 'loop 1 walkthrough (spoilers)', 'Talk to the tall guy twice before the chest. USE the compass from inventory. Then USE it again. <a href="pier.html">pier 7</a>'],
+      ['ariaster', 'anyone else hear voices in the library', 'Three of them. They knew my name.']]],
+    ['IX', 'POR PUESTO', 'the parade, the shared ride', [
+      ['puesto', 'seats', 'It leaves when it\'s full. <a href="puesto.html">get in</a>. Somebody always stays on the curb.'],
+      ['skaterboy', 'found a ticket in a lollipop', 'La Tierra de Leche y Miel. Admits one. Anybody been? <a href="parade.html">wrapper pic</a>'],
+      ['timtam', 'tropiarepa', 'Two for one on quincena. Ask for me.']]],
+    ['X', 'DRIFT WOOD / ROFLCOPTR', 'the last volume', [
+      ['gully', 'crab flyers', 'Twenty-two this year. We\'ll see. <a href="feed.html">follow the shack</a>.'],
+      ['a_finch', '(no subject)', 'I\'m working.']]]
+  ];
+  const who = [['gully', 'crab shack, Small Wood'], ['m0th', 'substation 7'], ['jfrank', 'D\'Ambrosio\'s, 3:47 AM'], ['HarmonyTruthSeeker_89', 'Harmony Creek'], ['demon_01', 'a speaker in a warehouse'], ['sysop', 'away · smoking on the wheel']];
+  const nodes = ['signal','shelf','hum','wheel','egretta','reader','nexcorp','feather','tower','demon','smolvud','arcadeum','pod','jaunt','club','scraps','driftwood','web','feed'];
+  const open = ['driftwood', 'web', 'feed', 'egretta', 'signal'];
+  const seen = () => { try { return JSON.parse(localStorage.getItem('mm-seen') || '[]'); } catch (_) { return []; } };
+  const find = a => boards.find(b => b[0].toLowerCase() === a || String(boards.indexOf(b) + 1) === a);
+  const cmds = {
+    help() { say('<span class="d">COMMANDS</span>\nBOARDS ......... list the ten boards\nREAD &lt;n&gt; ....... read a board (1 to 10, or I to X)\nWHO ............ who is on the line\nDIAL ........... numbers you can dial\nDIAL &lt;name&gt; .... connect to a node\nPAGE SYSOP ..... try it\nQUIT ........... hang up'); },
+    boards() { say('<span class="d">## VOL  BOARD                          POSTS</span>\n' + boards.map((b, i) => String(i + 1).padStart(2, ' ') + ' ' + b[0].padEnd(4) + ' ' + b[1].padEnd(30) + ' ' + b[3].length).join('\n') + '\n<span class="d">type READ and a number</span>'); },
+    read(a) {
+      const b = find(a);
+      if (!b) { say('which board? try READ 6', 'w'); return; }
+      say('<span class="d">== VOL ' + b[0] + ' · ' + b[1] + ' ==</span>\n<span class="d">' + b[2] + '</span>');
+      b[3].forEach((p, i) => say('<span class="u">#' + (i + 1) + ' from ' + p[0] + '</span>\nsubj: ' + p[1] + '\n' + p[2] + '\n'));
+      dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    },
+    who() { say('<span class="d">ON THE LINE</span>\n' + who.map(w => w[0].padEnd(22) + w[1]).join('\n')); },
+    dial(a) {
+      const s = seen(), ok = nodes.filter(n => s.includes(n) || open.includes(n));
+      if (!a) { say('<span class="d">NUMBERS ON FILE</span>\n' + ok.join('  ') + '\n<span class="d">' + (nodes.length - ok.length) + ' more numbers you have not found yet</span>'); return; }
+      if (ok.includes(a)) { say('ATDT ' + a.toUpperCase() + '\nCONNECT 2400'); dispatchEvent(new Event('mm-modem')); setTimeout(() => { location.href = a + '.html'; }, 1400); }
+      else if (nodes.includes(a)) say('BUSY. find that one the long way first.', 'w');
+      else say('NO ANSWER', 'w');
+    },
+    page(a) { say(a === 'sysop' ? 'The sysop is a frog in a hat. He says the map is <a href="wheel.html">on the wheel</a>.' : 'page who?'); },
+    quit() { say('NO CARRIER\n<a href="index.html">back to the front page</a>', 'w'); dispatchEvent(new CustomEvent('mm-door', { detail: false })); },
+    clear() { out.innerHTML = ''; }
+  };
+  cmds.bye = cmds.quit; cmds.ls = cmds.boards; cmds.cls = cmds.clear; cmds.list = cmds.boards;
+  const run = raw => {
+    const t = raw.trim(); if (!t) return;
+    say('&gt; ' + esc(t), 'd');
+    const w = t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/);
+    if (w.join(' ') === 'nine locust seventeen' || w.join(' ') === 'nine locust seventeen door') { say('DOOR.\nthe numbers were never runaways. <a href="nexcorp.html">ask the neighbors</a>.', 'w'); dispatchEvent(new CustomEvent('mm-door', { detail: true })); return; }
+    if (/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|[0-9]+)$/.test(w[0])) { cmds.read(w[0]); return; }
+    const c = cmds[w[0]];
+    if (c) c(w.slice(1).join(''));
+    else say('?SYNTAX ERROR  type HELP', 'w');
+  };
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); run(inp.value); inp.value = ''; });
+  document.querySelectorAll('.keys button').forEach(b => b.addEventListener('click', () => run(b.dataset.c)));
+  const boot = ['ATDT 555-0879', 'RINGING...', 'CONNECT 2400', '', '  87.9 BBS  ·  one board for every volume', '  running since the night the radio stuck', '', '<span class="d">' + (seen().length ? 'welcome back. you have pulled ' + seen().length + ' threads.' : 'new caller. type HELP.') + '</span>'];
+  boot.forEach((l, i) => setTimeout(() => say(l || '&nbsp;'), i * 260));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

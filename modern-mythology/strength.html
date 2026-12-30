@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ouroboros in the Ashtray</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Douglas Forte in a corner booth in New Orleans, a muted game on the bar TV, a snake tattoo eating its tail, and a letter to J.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0c0708}
+.bar{position:relative;margin-top:22px;height:260px;border:1px solid #3a1a1c;overflow:hidden;background:linear-gradient(#1a0c10,#0c0608)}
+.neon{position:absolute;font:600 18px "IBM Plex Mono",monospace;letter-spacing:.1em;text-shadow:0 0 10px currentColor,0 0 22px currentColor}
+.n1{left:6%;top:12%;color:#ff3a4a}.n2{left:38%;top:8%;color:#3aa8ff;opacity:.5}.n3{right:6%;top:16%;color:#ff3a4a;animation:flick 3s steps(2) infinite}
+.tv{position:absolute;right:8%;bottom:24%;width:150px;height:90px;background:#0a1626;border:4px solid #222;overflow:hidden}
+.tv canvas{width:100%;height:100%}
+.score{position:absolute;right:calc(8% + 8px);bottom:calc(24% + 4px);font:600 10px "IBM Plex Mono",monospace;color:#cfe2ff}
+.booth{position:absolute;left:8%;bottom:0;width:220px;height:70px;background:#5a1a1e;border-radius:10px 10px 0 0}
+.arm{position:absolute;left:14%;bottom:62px;width:150px;height:26px;background:#b8907a;border-radius:13px}
+.snake{position:absolute;left:calc(14% + 50px);bottom:64px;width:22px;height:22px;border:3px solid #3a1a1a;border-radius:50%}
+.snake::after{content:"";position:absolute;right:-4px;top:4px;width:6px;height:6px;background:#3a1a1a;border-radius:50% 0}
+.snake.lit{border-color:#ff3a4a;box-shadow:0 0 12px #ff3a4a}
+.loop{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.loop button{font:600 12px "IBM Plex Mono",monospace;background:#170a0c;color:#f2d6d8;border:1px solid #4a2226;padding:10px 12px;min-height:44px;cursor:pointer}
+.loop button.r{border-color:#2a4a6a;color:#cfe2ff}
+.loop button.done{opacity:.45}
+.text{margin-top:14px;min-height:7em;padding:14px 16px;border-left:3px solid #ff3a4a;font:19px/1.5 "Cormorant Garamond",serif;color:#f2e2e2}
+.text h2{margin:0 0 6px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#ff7a84}
+.letter{display:none;margin:22px auto 0;width:min(440px,96%);padding:22px 24px;background:#f2ece0;color:#1a1614;font:20px/1.5 "Cormorant Garamond",serif;transform:rotate(-1deg);box-shadow:0 10px 30px #000c}
+.letter.on{display:block;animation:rise .8s both}
+</style>
+</head>
+<body data-mood="club">
+<main>
+<div class="top"><a href="chariot.html">← option four</a><span>vol. V · Major Arcana · VIII Strength</span></div>
+<h1>The Ouroboros <span class="g">in the Ashtray</span></h1>
+<p class="dim">A corner booth in a New Orleans bar. Three beer signs, two for brands the bar no longer carries. The Saints on mute. Douglas Forte doesn’t flinch when they fail to convert. Stillness is a kind of armor. The chapter is built in refrains and layers. Play them in any order.</p>
+
+<div class="bar" role="img" aria-label="A dim bar: neon beer signs, a muted football game on a small TV, a red vinyl booth, and a forearm on the table with a tattoo of a snake eating its tail.">
+<span class="neon n1">BEER</span><span class="neon n2">LAGER</span><span class="neon n3">OPEN</span>
+<div class="tv"><canvas id="tv" aria-hidden="true"></canvas></div><span class="score" id="score">SAINTS 10 · 3RD</span>
+<div class="booth"></div><div class="arm"></div><div class="snake" id="snake"></div>
+</div>
+<div class="loop" id="loop">
+<button type="button" class="r" data-k="score">Refrain · The Score</button>
+<button type="button" class="r" data-k="taste">Refrain · The Taste</button>
+<button type="button" data-k="hands">Layer 1 · The Hands</button>
+<button type="button" data-k="summons">Layer 2 · The Summons</button>
+<button type="button" data-k="ghost">Layer 3 · The Ghost</button>
+<button type="button" data-k="job">Layer 4 · The Job</button>
+<button type="button" data-k="turn">Layer 5 · The Turn</button>
+</div>
+<div class="text" id="text" aria-live="polite"><h2>CORNER BOOTH</h2>He just watched.</div>
+<div class="letter" id="letter">J —<br><br>I know what option four is. I figured it out tonight at the bar. I’m not going to tell you I figured it out. I’m not going to do anything different. You should not change your plan.<br><br>I want you to do me one favor when it’s done. I want you to call Philip Roberts and tell him where I am. Don’t tell him what happened. Just tell him where. He’ll know what to do.<br><br>Tell Maya I think about her. Don’t tell her how.<br><br>— D.</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="chariot.html" style="--r:-1deg">what option four is</a></li>
+<li><a href="judgement.html" style="--r:1deg">who finds the envelope</a></li>
+<li><a href="world.html" style="--r:-.5deg">five days on foot</a></li>
+<li><a href="lovers.html" style="--r:.5deg">the cedar gate, 2018</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const cv = document.getElementById('tv'), cx = cv.getContext('2d'); cv.width = 150; cv.height = 90;
+  let f = 0; (function tv() { f++; cx.fillStyle = '#1a4a2a'; cx.fillRect(0, 0, 150, 90); for (let i = 0; i < 8; i++) { cx.fillStyle = i < 4 ? '#e8e8f0' : '#c8a83a'; cx.fillRect((i * 19 + f * (i % 2 ? .6 : .9)) % 150, 30 + Math.sin(f / 20 + i) * 20, 5, 9); } for (let i = 0; i < 300; i++) { cx.fillStyle = 'rgba(255,255,255,' + Math.random() * .08 + ')'; cx.fillRect(Math.random() * 150, Math.random() * 90, 1, 1); } requestAnimationFrame(tv); })();
+  const T = {
+    score: ['REFRAIN · THE SCORE', ['Ghosts in pads chasing an electronic pigskin. He didn’t flinch. Stillness was a kind of armor.', 'Intercepted. The neon ghosts throw up their hands. Didn’t matter. Just pixels burning bright before fading out. Like memory.', 'Game over. The neon ghosts reset. Another cycle beginning.']],
+    taste: ['REFRAIN · THE TASTE', ['The beer was piss-warm. Tasted like regret strained through an old sock. He drank it anyway. Part of the ritual. Part of the waiting.', 'The beer tasted like betrayal now. Like ashes. Like the gray monochrome landscape of loss.']],
+    hands: ['LAYER 1 · THE HANDS', ['Scarred knuckles mapped with the ghosts of busted fences. He remembered wood grain under his plane in the Roberts’s back yard, the morning Philip asked him to help rebuild the cedar gate the storm had taken. The ouroboros on his forearm caught the neon and sent it back, dim and red.']],
+    summons: ['LAYER 2 · THE SUMMONS', ['Doug. Need you, man. Down here. N’awlins. I need someone solid. Someone I can trust. Trust. Funny word. Sounded like rust when Jimmy said it. He packed his father’s canvas duffle, battered enough to look intentional, and headed south.']],
+    ghost: ['LAYER 3 · THE GHOST', ['Joanna. The name itself a phantom limb ache. He painted the ruins gray after she was gone, trying to capture the color of her leaving. The paintings failed. The paintings also did not fail.']],
+    job: ['LAYER 4 · THE JOB', ['Ember & Ash. Jimmy running point, talking fast. He was the muscle. The quiet guarantee. Keep Antonio safe. Simple. He saw the calculation in Jimmy’s eyes when Antonio wasn’t looking. The snake eating its tail.']],
+    turn: ['LAYER 5 · THE TURN', ['He knew it before it happened. Solid. Reliable. Expendable. The anchor, cut loose to save the ship. The strength wasn’t in fighting it. The strength was in seeing it coming, clear-eyed, and enduring the impact.']]
+  };
+  const idx = {}; const seen = new Set();
+  const text = document.getElementById('text'); const sc = ['SAINTS 10 · 3RD', 'INT · SAINTS 10', 'FINAL · NEW GAME'];
+  document.querySelectorAll('#loop button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, t = T[k]; idx[k] = (idx[k] || 0); const line = t[1][idx[k] % t[1].length]; idx[k]++;
+    text.innerHTML = ''; const h = document.createElement('h2'); h.textContent = t[0]; text.append(h, document.createTextNode(line));
+    if (k === 'score') document.getElementById('score').textContent = sc[(idx[k] - 1) % 3];
+    document.getElementById('snake').classList.toggle('lit');
+    if (!b.classList.contains('r')) { b.classList.add('done'); seen.add(k); }
+    if (seen.size === 5 && !document.getElementById('letter').classList.contains('on')) {
+      setTimeout(() => {
+        text.innerHTML = '<h2>CODA · THE LETTER</h2>Eight blocks back to the room above the laundromat. It smells of dryer sheets. He writes the date the way a third-grade teacher taught him. He thinks for a while. He writes.';
+        document.getElementById('letter').classList.add('on');
+        document.querySelector('.found').textContent = 'The puzzle-box clicked shut, for now. → judgement.html';
+        dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+      }, 2600);
+    }
+  }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

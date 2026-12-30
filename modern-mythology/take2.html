@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Two</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Elicia Duchane's Montreal apartment on the night of the Tower, with the thirteen-minute recording she made in front of her own camera, her mother's teacup, the award beside the eviction notice, and the email from John Frank that ends in Take Two.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.room{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+@media (min-width:760px){.room{grid-template-columns:3fr 2fr}}
+.cam{position:relative;aspect-ratio:4/3;background:radial-gradient(ellipse at 70% 30%,rgba(190,180,170,.22),transparent 60%),linear-gradient(#1a1817,#0b0a0a);border:1px solid #2c2622;overflow:hidden}
+.cam .win{position:absolute;right:8%;top:8%;width:30%;height:46%;border:3px solid #3b3430;background:linear-gradient(#3c3f4a,#1d1e24);box-shadow:inset 0 -30px 40px rgba(0,0,0,.5)}
+.cam .win::after{content:"";position:absolute;inset:auto 0 18% 0;height:2px;background:repeating-linear-gradient(90deg,#e8c36a 0 3px,transparent 3px 11px);opacity:.6}
+.cam .fig{position:absolute;left:28%;bottom:0;width:34%;height:64%;border-radius:45% 45% 8% 8%;background:linear-gradient(#2a2523,#151211);transition:filter 1s}
+.cam .fig::before{content:"";position:absolute;left:28%;top:-34%;width:44%;height:42%;border-radius:50%;background:#2e2826;box-shadow:inset 0 10px 0 #0d0b0a}
+.rec{position:absolute;left:12px;top:10px;display:flex;gap:8px;align-items:center;font:600 12px "IBM Plex Mono",monospace;color:#f2e9e2}
+.rec i{width:12px;height:12px;border-radius:50%;background:#e23b3b;box-shadow:0 0 12px #e23b3b;animation:blink 1.4s steps(1) infinite}
+.rec.off i{background:#3a3030;box-shadow:none;animation:none}
+.tc{position:absolute;right:12px;bottom:10px;font:600 13px "IBM Plex Mono",monospace;color:#f2e9e2}
+.cap{position:absolute;left:6%;right:6%;bottom:14%;text-align:center;font:italic 20px/1.35 "Cormorant Garamond",serif;color:#f6efe8;text-shadow:0 0 6px #000;min-height:1.4em}
+.scrub{width:100%;margin-top:10px;accent-color:#e23b3b;height:32px}
+.marks{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.still{display:flex;gap:14px;align-items:flex-end;padding:14px;border:1px solid #2c2622;background:#100e0d}
+.still .glass{width:70px;height:96px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.4);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.still .env{width:110px;height:68px;background:#f2efe8;position:relative;transition:transform .5s}
+.still .env::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49%,#d8d3c8 50%,transparent 51%),linear-gradient(25deg,transparent 49%,#d8d3c8 50%,transparent 51%)}
+.still .env.open{transform:rotate(-8deg) translateY(-6px)}
+.still figcaption{font:italic 15px "Cormorant Garamond",serif;color:#b9aea4}
+.cup{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px;border:1px solid #2c2622;background:#100e0d;cursor:pointer;width:100%;color:inherit;font:inherit;text-align:left}
+.cup svg{width:84px;flex:none}
+.cup .dust{transition:opacity 1.2s}
+.cup.clean .dust{opacity:0}
+.laptop{margin-top:24px;border:1px solid #2c2622;background:#0d0d10;padding:12px}
+.laptop .hd{font-size:12px;color:var(--dim);display:flex;justify-content:space-between}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px solid #1d1b1f;font-size:13px}
+.mrow.dim{opacity:.4}
+.mrow button{font:inherit;background:none;border:0;color:#f2e9e2;text-align:left;cursor:pointer;padding:0;min-height:32px;font-weight:600}
+.letter{display:none;margin-top:12px;padding:14px;background:#f2efe8;color:#2a2016;font:18px/1.5 "Cormorant Garamond",serif;animation:rise .5s both}
+.letter.on{display:block}
+.letter button{margin-top:10px;font:600 13px "IBM Plex Mono",monospace;background:#2a2016;color:#f2efe8;border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.two{display:none;margin-top:28px;padding:22px;border-left:3px solid #e23b3b;background:rgba(226,59,59,.05);font:22px/1.5 "Cormorant Garamond",serif;animation:rise 1s both}
+.two.on{display:block}
+.two small{display:block;margin-top:10px;font:12px "IBM Plex Mono",monospace;color:var(--dim)}
+</style>
+</head>
+<body data-mood="hum">
+<main>
+<div class="top"><a href="liminal.html">← Whispers from the Liminal</a><span>vol. V · Major Arcana · XVI The Tower</span></div>
+<h1>Take <span class="g">Two</span></h1>
+<p class="dim">Montreal, late October. Data slates like fallen monoliths. Cables like dormant ivy. She has not turned on the camera in eleven weeks.</p>
+
+<div class="room">
+<div>
+<div class="cam" id="cam" role="img" aria-label="A camera view of a woman sitting alone in a dim Montreal apartment, the window behind her">
+<div class="win"></div><div class="fig" id="fig"></div>
+<div class="rec" id="rec"><i></i>REC · SCENE ONE · TAKE ONE</div>
+<span class="cap" id="cap" aria-live="polite">"Alright. Scene One. Take One."</span>
+<span class="tc" id="tc">00:00</span>
+</div>
+<label for="scrub" class="dim" style="font-size:12px;display:block;margin-top:8px">Scrub the thirteen minutes</label>
+<input class="scrub" id="scrub" type="range" min="0" max="780" value="0" step="1">
+<div class="marks" aria-hidden="true"><span>0</span><span>4</span><span>9</span><span>12</span><span>13</span></div>
+</div>
+
+<div>
+<figure class="still" style="margin:0">
+<div class="glass" aria-hidden="true"></div><button type="button" class="env" id="env" aria-label="The eviction notice, unopened"></button>
+<figcaption>Two Aspects of a Career, Late October, Montreal, Mixed Media. She does not photograph it.</figcaption>
+</figure>
+<button type="button" class="cup" id="cup" aria-label="Her mother's teacup, full of dust. Wash it.">
+<svg viewBox="0 0 100 60" aria-hidden="true"><ellipse cx="50" cy="52" rx="44" ry="6" fill="#d9d3c7"/><path d="M22 14h52l-6 30a10 10 0 0 1-10 8H38a10 10 0 0 1-10-8z" fill="#efe9dc"/><path d="M74 20q14 2 10 12t-14 6" fill="none" stroke="#efe9dc" stroke-width="5"/><ellipse cx="48" cy="14" rx="26" ry="4" fill="#c8b9a0"/><g class="dust"><circle cx="34" cy="13" r="1.5" fill="#8a8072"/><circle cx="52" cy="15" r="1.2" fill="#8a8072"/><circle cx="62" cy="12" r="1.6" fill="#8a8072"/><ellipse cx="48" cy="14" rx="26" ry="4" fill="#8a8072" opacity=".5"/></g></svg>
+<span id="cupt">Her mother's teacup. Carried north in her purse. Eleven months on the counter, unused, full of dust.</span>
+</button>
+</div>
+</div>
+
+<div class="laptop" aria-label="Laptop inbox">
+<div class="hd"><span>INBOX</span><span id="unread">412 unread</span></div>
+<div class="mrow dim"><span>FINAL NOTICE — WHISPERSFROMTHELIMINAL.NET</span><span>archived</span></div>
+<div class="mrow"><button type="button" id="jmail">J. · Hi</button><span class="dim">3 weeks ago</span></div>
+<div class="letter" id="letter">
+Eli — I heard you were in Montreal. From the Roberts. I am also in Montreal. I have been here for some years. You don't have to write back. But if you want to get coffee, I am at a place called Cafe Olimpico most Tuesday mornings. — J.
+<br><button type="button" id="reply">Reply</button>
+</div>
+</div>
+
+<div class="two" id="two" aria-live="polite">
+<p style="margin:0">"Hi. My name is Elicia. I have been telling stories about other people for a long time. Tonight I'm going to start telling one about myself. I don't know how long it's going to take. I don't know if it will be any good. I am going to tell it anyway."</p>
+<p style="margin:10px 0 0">She paused. She added: "Take Two."</p>
+<small>Seven months later the footage runs to about thirty hours. The most honest thing she has ever made. Tuesdays, a small round metal table on Saint-Viateur, croissants, the larger half for him.</small>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="tower.html" style="--r:1deg">the Tower, struck by lightning</a></li>
+<li><a href="liminal.html" style="--r:-1deg">the site can go down</a></li>
+<li><a href="hanged.html" style="--r:.5deg">another apartment, another threshold</a></li>
+<li><a href="feed.html" style="--r:-.5deg">she stopped photographing things</a></li>
+<li><a href="temperance.html" style="--r:1deg">years later, Montreal, a narwhal mug</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const s = document.getElementById('scrub'), tc = document.getElementById('tc'), cap = document.getElementById('cap'), rec = document.getElementById('rec'), fig = document.getElementById('fig');
+  const beats = [
+    [0, '"Alright. Scene One. Take One."'],
+    [20, 'She paused. She did not, immediately, have anything else to say.'],
+    [120, 'No crew. No script. No safety net.'],
+    [240, 'By minute four, weeping.'],
+    [540, 'By minute nine, no longer weeping.'],
+    [720, 'By minute twelve, something for which she did not, even with her professional vocabulary, have a name.'],
+    [780, 'The small silver button. The red light goes out. She is not going to delete it.']
+  ];
+  const show = () => {
+    const v = +s.value, m = String(Math.floor(v / 60)).padStart(2, '0'), sec = String(v % 60).padStart(2, '0');
+    tc.textContent = m + ':' + sec;
+    let b = beats[0][1]; for (const [t, x] of beats) if (v >= t) b = x; cap.textContent = b;
+    fig.style.filter = 'brightness(' + (0.8 + v / 780 * .6) + ')';
+    rec.classList.toggle('off', v >= 780);
+    if (v >= 780 && !s.dataset.done) { s.dataset.done = 1; document.querySelector('.found').textContent = 'Thirteen minutes. Kept.'; }
+  };
+  s.addEventListener('input', show);
+  const env = document.getElementById('env');
+  env.addEventListener('click', () => { env.classList.add('open'); env.setAttribute('aria-label', 'The eviction notice, opened. Thirty days.'); document.querySelector('.still figcaption').textContent = 'The notice says exactly what she knew it would say. Thirty days. Thirty days is, she calculates, enough time.'; });
+  const cup = document.getElementById('cup');
+  cup.addEventListener('click', () => { cup.classList.add('clean'); document.getElementById('cupt').textContent = 'Washed with the small green sponge. Back on its saucer. The cheapest tea in the cupboard. The tea was excellent.'; });
+  document.getElementById('jmail').addEventListener('click', () => { document.getElementById('letter').classList.add('on'); document.getElementById('unread').textContent = '411 unread'; });
+  document.getElementById('reply').addEventListener('click', e => {
+    const b = e.currentTarget; b.outerHTML = '<p style="margin:10px 0 0;font-family:IBM Plex Mono,monospace;font-size:14px">J — Yes. — E. <span style="opacity:.6">(sent before she could revise it)</span></p>';
+    s.value = 0; show(); rec.classList.remove('off'); rec.lastChild.textContent = 'REC · TAKE TWO';
+    cap.textContent = 'She picks up the camera again. The red light comes back on.';
+    document.getElementById('two').classList.add('on');
+    document.getElementById('two').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

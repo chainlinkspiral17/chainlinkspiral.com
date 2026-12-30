@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony Creek, 6:12 AM</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the prelude to Planned Community. Harmony Creek Estates, Texas, one Sunday morning from 6:12 to 6:28, house by house, while the sprinklers run and a black cat crosses town.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0b100d}
+.slug{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#7fa58c;margin-top:18px}
+.map{position:relative;margin-top:10px;border:1px solid #23362a;background:#0f1712;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.lot{cursor:pointer}
+.lot rect{fill:#1a2a20;stroke:#2f4a38;transition:fill .3s}
+.lot.lit rect{fill:#c9b25a}
+.lot.seen rect{fill:#3a5a44}
+.lot:focus{outline:none}
+.lot:focus rect{stroke:#f2e6a8;stroke-width:3}
+.lot text{font:600 9px "IBM Plex Mono",monospace;fill:#9fc3a8;pointer-events:none}
+.spr{fill:#7fc3d8;opacity:0}
+.spr.on{animation:spr 1.2s ease-out infinite}
+@keyframes spr{0%{opacity:.6;r:2}100%{opacity:0;r:14}}
+#cat{transition:transform 1s linear}
+#pulse{fill:none;stroke:#5ad8b8;stroke-width:2;opacity:0}
+#pulse.go{animation:pulse 2.4s ease-out}
+@keyframes pulse{0%{opacity:.9;r:6}100%{opacity:0;r:420}}
+.clock{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.clock output{font:600 28px "IBM Plex Mono",monospace;color:#f2e6a8;min-width:3.2em}
+.clock input{flex:1;min-width:200px;accent-color:#c9b25a}
+.panel{margin-top:14px;border-left:3px solid #c9b25a;padding:8px 0 8px 16px;min-height:6em}
+.panel h2{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#c9b25a;margin:0 0 6px}
+.panel p{font:19px/1.5 "Cormorant Garamond",serif;color:#e8eee6;margin:.3em 0}
+.panel .sms{font:13px/1.5 "IBM Plex Mono",monospace;background:#18221b;color:#d8f0dc;padding:8px 10px;display:inline-block}
+.prints{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.prints button{width:110px;height:84px;border:0;padding:0;cursor:pointer;background:#2a0d0d;position:relative}
+.prints button span{position:absolute;inset:6px;background:#3a1212;display:flex;align-items:flex-end;justify-content:center;font:600 9px "IBM Plex Mono",monospace;color:#f0c0b0;padding-bottom:4px}
+.prints button svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.prints button.dev svg{opacity:1}
+.count{font:12px "IBM Plex Mono",monospace;color:#7fa58c;margin-top:6px}
+</style>
+</head>
+<body data-mood="hum">
+<main>
+<div class="top"><a href="nexcorp.html">← the substations are perfectly safe</a><span>vol. VI · Planned Community · Prelude</span></div>
+<h1>Harmony Creek, <span class="g">6:12 AM</span></h1>
+<p class="dim">Six weeks after the Calamity. First Sunday of summer vacation. Population 14,218, ninety-one miles west of what was, in April, Graustark. The streets were designed to be looked at, not walked. Drag the clock. Open a house when its light comes on.</p>
+
+<p class="slug" id="slug">[EXT. HARMONY CREEK ESTATES — SUNDAY — 06:12]</p>
+<div class="map">
+<svg viewBox="0 0 640 380" role="group" aria-label="Map of Harmony Creek Estates" id="map">
+<rect width="640" height="380" fill="#0f1712"/>
+<path d="M0 190 H640 M200 0 V380 M430 0 V380" stroke="#1f2e24" stroke-width="18"/>
+<text x="8" y="182" fill="#4c6a55" font-size="9" font-family="IBM Plex Mono">GALLATIN AVE</text>
+<circle cx="110" cy="300" r="48" fill="none" stroke="#1f2e24" stroke-width="14"/>
+<text x="74" y="364" fill="#4c6a55" font-size="9" font-family="IBM Plex Mono">MEADOWLARK CIR</text>
+<g id="tower"><rect x="584" y="70" width="6" height="60" fill="#5a7a6a"/><rect x="608" y="70" width="6" height="60" fill="#5a7a6a"/><ellipse cx="599" cy="62" rx="32" ry="22" fill="#a8c8d8"/><path d="M584 60 q8-8 15 0 t15 0" stroke="#2aa898" stroke-width="3" fill="none"/></g>
+<circle id="pulse" cx="599" cy="62" r="6"/>
+<g id="lots"></g>
+<g id="cat" aria-hidden="true"><ellipse cx="0" cy="0" rx="7" ry="4" fill="#000"/><circle cx="7" cy="-3" r="3" fill="#000"/><path d="M-7 0 q-6 -6 -4 -10" stroke="#000" stroke-width="2" fill="none"/></g>
+<g id="car" opacity="0"><rect x="560" y="330" width="34" height="16" rx="3" fill="#2e5a3a"/><circle cx="568" cy="347" r="4" fill="#111"/><circle cx="586" cy="347" r="4" fill="#111"/></g>
+</svg>
+</div>
+<div class="clock"><output id="t" for="clock">06:12</output><input type="range" id="clock" min="12" max="28" value="12" aria-label="Time, 6:12 to 6:28 AM"></div>
+<p class="count" id="count">0 of 9 houses opened</p>
+<div class="panel" id="panel" aria-live="polite"><h2>06:12 · EVERY LAWN</h2><p>The sprinklers come on in a pattern so precisely staggered that from the air they would trace a single repeating cell. Eight minutes. Off. The sprinklers do not know about the Calamity. The sprinklers know about the schedule.</p></div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="kwikstop.html" style="--r:-1deg">Chapter One begins at 14:47</a></li>
+<li><a href="garage.html" style="--r:.7deg">Thursday, a garage, a band</a></li>
+<li><a href="cosmic.html" style="--r:-.5deg">a comic shop, a Speak &amp; Spell</a></li>
+<li><a href="moon.html" style="--r:.6deg">the green Subaru, earlier</a></li>
+<li><a href="redlight.html" style="--r:-.6deg">a ten-dollar bill at the Pit Stop</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const L = [
+    { id: 'sam', at: 13, x: 70, y: 250, n: '1428 MEADOWLARK', h: '06:13 · SAM MILLER’S BEDROOM', p: ['The ceiling fan clicks on every third rotation. Sam has been counting for twenty-one minutes. Her room is a pale cornflower blue her mother picked in 2009 and has never let her repaint.', 'Diego has not texted since 11:41 last night. She thinks, without meaning to: something is wrong.'] },
+    { id: 'diego', at: 14, x: 250, y: 60, n: '892 ASHBERRY', h: '06:14 · DIEGO RAMOS’S BEDROOM', p: ['The bed is made. It has been made since yesterday morning. His phone is on the nightstand at 47% battery, still receiving texts. His Gas & Go uniform is folded on the chair.', 'On the wall calendar, beside his shift’s blue dot, a second dot, red, smaller. The truck is not in the driveway.'] },
+    { id: 'gra', at: 14, x: 320, y: 60, n: '892 · NEXT ROOM', h: '06:14 · GRACIELA RAMOS', p: ['Sixty-eight. A seamstress for thirty-one years. At the window since 4:49 with the lamp off, praying in the formal Spanish she learned as a child. At 11:52 she heard the truck. At 11:53 she understood it was not hers to stop.', 'A black cat crosses at Ashberry and Linden. Please protect him, she says. She does not specify which of them.'] },
+    { id: 'dark', at: 15, x: 250, y: 250, n: '3017 VERBENA', h: '06:15 · THE HENDERSON DARKROOM', p: ['Seven new prints on the line, ordinary Harmony Creek locations. Each one, developed, shows an additional layer. Not double exposure. Layer. Tap a print to develop it.'], prints: true },
+    { id: 'maya', at: 16, x: 330, y: 300, n: '1196 PRAIRIE VIEW', h: '06:16 · MAYA DAIGLE', p: ['Her grandmother’s shortwave is on again, at the lowest volume, on 1776 kHz, which no legal broadcaster uses. A man’s voice. Patient. Either a sermon or a ledger.', 'From the notebook under her mattress: “Cat again. 06:16. Radio still on. I don’t know who F.T. is yet. But he knows my dad.”'] },
+    { id: 'ben', at: 17, x: 480, y: 250, n: 'PIT STOP DINER', h: '06:17 · BEN KOWALSKI', p: ['Seventeen, six-four, in an hour early since March. A legal pad of license plates and people who should not be seen together.', 'He writes: “Someone is going to go missing this week. I can tell by the cars.” He crosses it out. He writes, more carefully: Diego Ramos did not show up at the Gas & Go last night.'] },
+    { id: 'tower', at: 19, x: 470, y: 60, n: 'WATER TOWER', h: '06:19 · THE TOWER', p: ['Pale blue, teal logo, a stylized wave above three lines. At 6:19 it emits a single pulse below hearing, 0.8 seconds long. It has done this every Sunday since July 2011.', 'Every dog inside the subdivision barks once. The cat, outside the fence, flattens its ears, looks straight at the tower, and turns north toward the cedar scrub. It does not return.'] },
+    { id: 'chief', at: 24, x: 140, y: 250, n: 'CHIEF MILLER', h: '06:24 · CHIEF MILLER’S KITCHEN', p: ['A text from a number not in his contacts:', '<span class="sms">Ramos boy. Handled. Instruct the girl to let it go. If she doesn’t let it go, we’ll need a conversation.</span>', 'He types back <span class="sms">Understood. Give me the week.</span> He deletes the thread. “Morning, Sammy. Coffee’s fresh.” “Be down in a minute, Dad.”'] },
+    { id: 'subaru', at: 28, x: 520, y: 330, n: 'GRAVEL TURNOUT', h: '06:28 · THE LAST NAMED ROAD', p: ['A dark green Subaru wagon. A silver-haired woman named Miriam, waiting since 4:40 for a call: drive in with a package for one address, or keep going west toward Santa Fe.', 'At 6:29 the text comes. She smiles slightly. She turns west. By next Sunday’s pulse, Diego Ramos will have been missing for seven days.'] }
+  ];
+  const P = [
+    ['MEADOWLARK CUL-DE-SAC', '<rect width="110" height="84" fill="#5a2a22"/><path d="M0 60 h110" stroke="#2a0d0d"/><g fill="#f0d0c0"><rect x="50" y="36" width="12" height="26"/><ellipse cx="56" cy="34" rx="16" ry="4"/></g>', 'On the far lawn, a figure about four feet tall, wearing a wide hat. It was not there when he took the picture.'],
+    ['NEXCORP GAS & GO', '<rect width="110" height="84" fill="#5a2a22"/><rect x="10" y="20" width="90" height="8" fill="#2a0d0d"/><g fill="#f0d0c0"><rect x="70" y="34" width="10" height="34"/><circle cx="75" cy="30" r="5"/><path d="M70 30 l-5 18 M80 30 l5 18" stroke="#f0d0c0" stroke-width="2"/><rect x="82" y="40" width="4" height="22" transform="rotate(20 84 51)"/></g>', 'In the shadow under the overhang, a tall woman with her hair in dreadlocks, carrying a cardboard tube.'],
+    ['FRONT ENTRANCE', '<rect width="110" height="84" fill="#5a2a22"/><path d="M20 70 V30 q35 -24 70 0 V70" fill="none" stroke="#2a0d0d" stroke-width="5"/><g fill="#f0d0c0"><rect x="49" y="38" width="12" height="32"/><circle cx="55" cy="33" r="5"/></g><circle cx="53" cy="32" r="1" fill="#000"/><circle cx="57" cy="32" r="1" fill="#000"/>', 'Under the archway, a man in a charcoal suit, standing perfectly still, looking directly at the camera. He is, Mr. Henderson now observes, also looking at him. Hello, he thinks. I see you.']
+  ];
+  const g = document.getElementById('lots'), panel = document.getElementById('panel'), clock = document.getElementById('clock');
+  const seen = new Set(); let developed = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  L.forEach(l => {
+    const a = document.createElementNS(NS, 'g'); a.setAttribute('class', 'lot'); a.setAttribute('tabindex', '-1'); a.setAttribute('role', 'button'); a.setAttribute('aria-label', l.n + ', not yet');
+    a.innerHTML = '<rect x="' + (l.x - 30) + '" y="' + (l.y - 18) + '" width="60" height="36" rx="3"/><text x="' + l.x + '" y="' + (l.y + 32) + '" text-anchor="middle">' + l.n + '</text><circle class="spr" cx="' + (l.x + 26) + '" cy="' + (l.y - 14) + '" r="2"/>';
+    l.el = a; g.appendChild(a);
+    const open = () => { if (!a.classList.contains('lit') && !a.classList.contains('seen')) return; show(l); };
+    a.addEventListener('click', open); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  function show(l) {
+    let h = '<h2>' + l.h + '</h2>' + l.p.map(x => '<p>' + x + '</p>').join('');
+    if (l.prints) h += '<div class="prints">' + P.map((p, i) => '<button type="button" data-i="' + i + '" aria-label="Develop print: ' + p[0] + '"><span>' + p[0] + '</span><svg viewBox="0 0 110 84" aria-hidden="true">' + p[1] + '</svg></button>').join('') + '</div><p id="pr"></p>';
+    panel.innerHTML = h;
+    if (l.prints) panel.querySelectorAll('.prints button').forEach(b => b.addEventListener('click', () => { if (!b.classList.contains('dev')) { b.classList.add('dev'); developed++; } document.getElementById('pr').textContent = P[b.dataset.i][2]; check(); }));
+    l.el.classList.remove('lit'); l.el.classList.add('seen'); seen.add(l.id); l.el.setAttribute('aria-label', l.n + ', opened');
+    document.getElementById('count').textContent = seen.size + ' of 9 houses opened'; check();
+  }
+  function check() {
+    if (seen.size === 9 && developed === 3 && !document.querySelector('.found').textContent) {
+      document.querySelector('.found').textContent = 'Errors compound. Chapter One begins at 14:47 → kwikstop.html';
+      dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    }
+  }
+  const cat = document.getElementById('cat'), pulse = document.getElementById('pulse');
+  function tick() {
+    const m = +clock.value; document.getElementById('t').textContent = '06:' + m;
+    document.getElementById('slug').textContent = m < 28 ? '[EXT. HARMONY CREEK ESTATES — SUNDAY — 06:' + m + ']' : '[EXT. HARMONY CREEK ESTATES — SUNDAY — 06:28 — THE SPRINKLERS SHUT OFF]';
+    L.forEach(l => { if (m >= l.at && !l.el.classList.contains('seen')) { l.el.classList.add('lit'); l.el.setAttribute('tabindex', '0'); l.el.setAttribute('aria-label', l.n + ', light on'); } });
+    document.querySelectorAll('.spr').forEach(s => s.classList.toggle('on', m < 20));
+    const cx = m < 19 ? 30 + (m - 12) * 52 : 395, cy = m < 19 ? 190 : 190 - (m - 19) * 30;
+    cat.style.transform = 'translate(' + cx + 'px,' + Math.max(-40, cy) + 'px)';
+    if (m === 19) { pulse.classList.remove('go'); void pulse.getBoundingClientRect(); pulse.classList.add('go'); }
+    document.getElementById('car').setAttribute('opacity', m >= 28 ? 1 : 0);
+    document.getElementById('car').style.transform = m >= 28 ? 'translateX(-560px)' : '';
+    document.getElementById('car').style.transition = 'transform 4s ease-in';
+  }
+  clock.addEventListener('input', tick); tick();
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

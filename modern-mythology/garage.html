@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Band Catharsis</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Planned Community, chapter five. A Thursday night band practice in Jesse Henderson's garage, a chorus Sam asks for, a patrol car that stops outside, and eight minutes in a parked truck.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#100d0b}
+.garage{position:relative;margin-top:20px;border:1px solid #3a2e24;background:#18130f;overflow:hidden}
+.garage svg{display:block;width:100%;height:auto}
+.xmas circle{animation:blink 1.1s steps(2) infinite}
+.xmas circle:nth-child(3n){animation-delay:.37s}.xmas circle:nth-child(3n+1){animation-delay:.74s}
+@keyframes blink{50%{opacity:.15}}
+.play .amp{animation:thump .25s infinite}
+@keyframes thump{50%{transform:scale(1.04)}}
+.amp{transform-origin:540px 230px}
+#cruiser{transition:opacity 1s;opacity:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctl button{font:600 12px "IBM Plex Mono",monospace;background:#241c16;color:#f2e6d8;border:1px solid #4a3a2e;padding:0 14px;min-height:44px;cursor:pointer}
+.ctl button:hover{border-color:#e0703f}
+.ctl button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:3em;font:italic 20px/1.45 "Cormorant Garamond",serif;color:#f3eadf}
+.chorus{font:600 22px/1.4 "IBM Plex Mono",monospace;color:#e0703f;margin-top:10px;min-height:1em}
+.truck{display:none;margin-top:20px;border:1px solid #3a2e24;padding:14px;background:#120e0b}
+.truck.on{display:block;animation:rise .7s both}
+.truck h2{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#c9b25a;margin:0 0 8px}
+.seat{display:flex;gap:8px;flex-wrap:wrap}
+.seat button{font:600 13px "IBM Plex Mono",monospace;background:#1c1612;color:#f2e6d8;border:1px solid #4a3a2e;padding:0 16px;min-height:44px;cursor:pointer}
+.seat button[aria-pressed=true]{border-color:#c9b25a;color:#c9b25a}
+.bill{display:none;margin-top:12px;background:#c8d8b0;color:#253018;font:15px "Cormorant Garamond",serif;padding:14px 16px;transform:rotate(-1.5deg);max-width:340px}
+.bill.on{display:block}
+.mins{font:12px "IBM Plex Mono",monospace;color:#8a7a68;margin-top:8px}
+</style>
+</head>
+<body data-mood="club">
+<main>
+<div class="top"><a href="kwikstop.html">← keep noticing</a><span>vol. VI · Planned Community · Chapter 5 · The Emperor</span></div>
+<h1>Garage Band <span class="g">Catharsis</span></h1>
+<p class="dim">Thursday, 7:14 PM, after the storm. Jesse has swept the garage twice. The strobing Christmas lights strobe. Three friends who came for another reason sit on camping chairs and agree not to talk about any of it in there. The throne is empty for the first time in twenty years. Nobody has, yet, noticed.</p>
+
+<div class="garage" id="garage">
+<svg viewBox="0 0 640 300" aria-hidden="true">
+<rect width="640" height="300" fill="#1c1611"/>
+<rect x="0" y="250" width="640" height="50" fill="#14100c"/>
+<g class="xmas" fill="#e0703f"><circle cx="40" cy="20" r="4"/><circle cx="90" cy="26" r="4" fill="#5ad8b8"/><circle cx="140" cy="20" r="4" fill="#c9b25a"/><circle cx="190" cy="26" r="4"/><circle cx="240" cy="20" r="4" fill="#5ad8b8"/><circle cx="290" cy="26" r="4" fill="#c9b25a"/><circle cx="340" cy="20" r="4"/><circle cx="390" cy="26" r="4" fill="#5ad8b8"/><circle cx="440" cy="20" r="4" fill="#c9b25a"/><circle cx="490" cy="26" r="4"/><circle cx="540" cy="20" r="4" fill="#5ad8b8"/><circle cx="590" cy="26" r="4" fill="#c9b25a"/></g>
+<path d="M20 22 Q320 36 620 22" stroke="#3a2e24" fill="none"/>
+<g fill="#3a2e24"><ellipse cx="320" cy="230" rx="44" ry="14"/><rect x="292" y="190" width="56" height="40" rx="6"/><circle cx="270" cy="176" r="18"/><circle cx="372" cy="176" r="18"/></g>
+<rect class="amp" x="510" y="180" width="60" height="70" fill="#2a2a2a" stroke="#4a4a4a"/>
+<g fill="#d8c8b0"><rect x="190" y="160" width="20" height="70"/><circle cx="200" cy="150" r="11"/><path d="M178 190 l50 -18" stroke="#e0703f" stroke-width="6"/></g>
+<g fill="#b8a890"><rect x="430" y="160" width="18" height="70"/><circle cx="439" cy="150" r="10"/><path d="M418 196 l46 -24" stroke="#5ad8b8" stroke-width="5"/></g>
+<g fill="#8a7a68"><rect x="60" y="226" width="30" height="24"/><rect x="100" y="226" width="30" height="24"/><rect x="140" y="226" width="30" height="24"/></g>
+<rect x="0" y="60" width="640" height="10" fill="#2a221b"/>
+<g id="cruiser"><rect x="560" y="66" width="70" height="20" rx="4" fill="#1d2a4a"/><rect x="584" y="60" width="20" height="6" fill="#c0392b"/></g>
+<text x="12" y="58" font-size="9" fill="#6a5a48" font-family="IBM Plex Mono">GARAGE DOOR VENT · MEADOWLARK CIRCLE</text>
+</svg>
+</div>
+<div class="ctl">
+<button type="button" id="grid">count it: Grid Failure</button>
+<button type="button" id="pizza" disabled>the door rumbles</button>
+<button type="button" id="blow" disabled>Sam asks for Blowback</button>
+</div>
+<p class="chorus" id="chorus" aria-live="polite"></p>
+<p class="out" id="out" aria-live="polite">One, two, one two. Carl you ready. Em ready. Okay, count it.</p>
+
+<section class="truck" id="truck" aria-label="Ben's truck">
+<h2>[INT. BEN’S TRUCK — PARKED AT CURB — 21:42]</h2>
+<p class="out" style="margin-top:0">“Okay. We have eight minutes. Go. What does everyone know that the others don’t.”</p>
+<div class="seat">
+<button type="button" data-w="maya" aria-pressed="false">Maya</button>
+<button type="button" data-w="sam" aria-pressed="false">Sam</button>
+<button type="button" data-w="jesse" aria-pressed="false">Jesse</button>
+<button type="button" data-w="ben" aria-pressed="false">Ben</button>
+</div>
+<p class="out" id="tell" aria-live="polite"></p>
+<div class="bill" id="bill">$10 · pencil on the back:<br><em>The red light lies. I am sorry. I will come back when I can.</em></div>
+<p class="mins" id="mins">8:00 left</p>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="cosmic.html" style="--r:-1deg">Rick told me yesterday</a></li>
+<li><a href="harmony.html" style="--r:.6deg">the darkroom vents into the garage</a></li>
+<li><a href="signal.html" style="--r:-.6deg">his imps are fond of her</a></li>
+<li><a href="pod.html" style="--r:.8deg">box 287, Bank of New Auburn</a></li>
+<li><a href="foxhole.html" style="--r:-.4deg">the bridge, in two days, became four chords</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'), gar = document.getElementById('garage');
+  let runs = 0;
+  document.getElementById('grid').addEventListener('click', e => {
+    runs++; gar.classList.add('play'); setTimeout(() => gar.classList.remove('play'), 2600);
+    if (runs === 1) out.textContent = 'Grid Failure. Mostly riff. A distorted Telecaster doing a three-chord ascending figure. Sam feels her shoulders drop two inches. Ben, for the first time in forty-one hours, does not think about cars.';
+    if (runs === 2) { out.textContent = 'Outside, a patrol vehicle turns onto Meadowlark Circle. It slows. It stops. He can see his daughter’s Corolla at the curb. He does not get out. Sammy is in there with her friends.'; document.getElementById('cruiser').style.opacity = 1; setTimeout(() => { document.getElementById('cruiser').style.opacity = 0; }, 4000); }
+    if (runs === 3) { out.textContent = 'Third run-through. Em lands a third above Jesse on the downbeat of the chorus and Nate turns his head. “This is the first time it has felt like a garage and not, you know. A chief’s house’s garage.” “That’s a sentence, Sam.” Sam laughs, the first time in five days.'; e.currentTarget.disabled = true; document.getElementById('pizza').disabled = false; }
+  });
+  document.getElementById('pizza').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    out.textContent = 'All three of them tense. It is not the Chief. It is Jesse’s mother with a pizza box on her hip. “Pizza! Pause for pizza!” Two houses down, a man eats cacciatore leftovers and says, “Hon. I’m going to be gone for a while, when this is over.” “I know, love.”';
+    document.getElementById('blow').disabled = false;
+  });
+  const C = ['There is a door —', 'The door is not locked —', 'We have not, yet, tried —', 'The handle.']; let c = 0;
+  document.getElementById('blow').addEventListener('click', e => {
+    if (c === 0) { out.textContent = '“Blowback.” “Why.” “The chorus. I’ve always liked the chorus.” “Okay. Sam. For you.”'; gar.classList.add('play'); }
+    document.getElementById('chorus').textContent = C.slice(0, c + 1).join(' ');
+    c++; e.currentTarget.textContent = c < 4 ? 'next line' : 'the song ends';
+    if (c > 4) { e.currentTarget.disabled = true; gar.classList.remove('play'); out.textContent = 'She mouths the last line under her breath. Ben, watching her, notes it. “Thanks, Sam. For asking.”'; document.getElementById('truck').classList.add('on'); start(); }
+  });
+  const W = {
+    maya: '“F.T. is Frasier Temple. He lives in a warehouse in Graustark. He is a friend of my father’s. He has been running what he calls imps through the electronic systems of this subdivision. He told Rick they are fond of me, which is an unusual sentence. They are moving Diego tomorrow morning to Zone-G, whatever Zone-G is.”',
+    sam: '“Detective Hernando Ramirez, NAPD. Told me the PSA deleted my missing-persons report. Told me to save him as Dr. Patel. And last night my dad told me about a safe deposit box at the Bank of New Auburn. Box number 287. The key is in his sock drawer.”',
+    jesse: '“My dad sat in the back booth for forty-one minutes without ordering. He left a ten-dollar bill. Something is using his camera. Something is using his eyes. He is fighting it. He came to the diner to be near me.”',
+    ben: '“I have been keeping a legal pad for three months. You can read it whenever you want. The red dots on Diego’s calendar, Jess. They mapped shifts at the Gas & Go when NexCorp handoffs were happening. He saw something. He was seen seeing it.”'
+  };
+  const heard = new Set(); let left = 480, timer;
+  function start() { timer = setInterval(() => { left = Math.max(0, left - 6); document.getElementById('mins').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left'; if (!left) clearInterval(timer); }, 1000); }
+  document.querySelectorAll('.seat button').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', 'true'); heard.add(b.dataset.w);
+    document.getElementById('tell').textContent = W[b.dataset.w];
+    document.getElementById('bill').classList.toggle('on', b.dataset.w === 'jesse');
+    if (heard.size === 4) { clearInterval(timer); document.getElementById('tell').textContent += ' Sam puts her head in her hands. “We are in a thing.”'; document.querySelector('.found').textContent = 'Rick told me yesterday → cosmic.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }
+  }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

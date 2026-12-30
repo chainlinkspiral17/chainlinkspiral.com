@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The feather</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the trail of a blue heron feather that the newest Egretta member hides in a book, followed from 1971 Small Wood to Smolvud in 2050, as a timeline of index cards.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.trail{position:relative;margin:34px 0 0;padding-left:30px}
+.trail::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--fog),var(--gold),var(--hot))}
+.stop{position:relative;margin:0 0 26px;padding:14px 16px;background:var(--paper);color:var(--paperink);font-family:"Special Elite",monospace;font-size:15px;line-height:1.6;box-shadow:0 14px 28px rgba(0,0,0,.6);transform:rotate(var(--r,0deg));animation:rise .7s both}
+.stop::before{content:"";position:absolute;left:-27px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.stop b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:#7a2a22;margin-bottom:4px}
+.stop a{color:#7a2a22}
+.stop.far{background:#10181d;color:var(--fog);border:1px solid #2a3c46}
+.stop.far b{color:var(--hot)}
+.big{display:block;width:min(240px,60%);margin:26px auto 0;animation:drift 9s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-10px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.big{animation:none}}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>egretta society · the feather ritual</span></div>
+<h1>The <span class="g">feather</span> goes on ahead</h1>
+<p class="dim cur">every new member hides one blue heron feather in a book they love, and nobody says which book.</p>
+<svg class="big" viewBox="0 0 40 120" aria-hidden="true"><path d="M20 118 L20 10" stroke="#d9f2e0" stroke-width="1.2"/><path d="M20 12 C2 30 2 70 20 104 C38 70 38 30 20 12Z" fill="#6f8fae"/><path d="M20 20 L8 40 M20 34 L6 54 M20 48 L7 68 M20 62 L9 82 M20 26 L32 44 M20 40 L34 58 M20 54 L33 72 M20 68 L31 86" stroke="#3d5776" stroke-width="1"/></svg>
+
+<div class="trail">
+<article class="stop" style="--r:-.8deg"><b>1971 · SMALL WOOD</b>Lily Jensen starts the Egretta Society in the back room of the Blue Heron. The first feather goes into a book she never names.</article>
+<article class="stop" style="--r:.6deg"><b>THURSDAYS · 7:30</b>The newest member writes the <a href="egretta.html">newsletter</a> and hides the feather. The old members pretend not to look.</article>
+<article class="stop" style="--r:-.4deg"><b>AN ESTATE SALE</b>A box of paperbacks leaves Small Wood. One of them is heavier on one side than it should be.</article>
+<article class="stop" style="--r:.9deg"><b>THE DAILY GRIND</b>Lena finds a feather pressed flat inside a used paperback and posts a <a href="reader.html">found notice</a>. Nobody claims it.</article>
+<article class="stop far" style="--r:-.6deg"><b>2050 · <a href="smolvud.html" style="color:inherit">SMOLVUD</a></b>The same feather turns up again, in the same book, in a town that spells its own name differently now. The pencil note beside it is in Lily's hand.</article>
+</div>
+
+<p class="dim" style="margin-top:10px">If the feather got there first, who carried it?</p>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="egretta.html" style="--r:1deg">read the newsletter again</a></li>
+<li><a href="shelf.html" style="--r:-1deg">which books never came back?</a></li>
+<li><a href="reader.html" style="--r:.5deg">what did Lena keep?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Skin and Obsidian Ink</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Joanna LeMoine's second wall in the Graustark ruins under a broken moon, where the Star chapter's charcoal verses come through, a crow is sent on an errand toward New Orleans, and a one-sentence letter goes to the address on an old diner receipt.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#07081a}
+.sky{position:relative;margin-top:22px;height:470px;border:1px solid #1d2148;overflow:hidden;background:radial-gradient(circle at 78% 14%,#2a2f6a 0,#0b0d26 40%,#05060f 80%)}
+.shard{position:absolute;right:16%;top:6%;width:46px;height:62px;background:#eef0ff;clip-path:polygon(40% 0,100% 30%,70% 100%,0 70%);box-shadow:0 0 40px #eef0ff;filter:drop-shadow(0 0 18px #cfd6ff)}
+.st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:blink var(--d) steps(1) infinite}
+.beam{position:absolute;left:6%;top:14%;width:58%;height:10px;background:#2a2a36;border-bottom:3px solid #191922;transform:rotate(-4deg)}
+.crow{position:absolute;left:20%;top:6%;width:44px;height:30px;border:0;padding:0;background:none;cursor:pointer;transition:transform 3.2s cubic-bezier(.5,0,.6,1),opacity 3.2s}
+.crow svg{width:100%;height:100%}
+.crow.gone{transform:translate(560px,180px) scale(.2);opacity:0}
+.wall{position:absolute;left:6%;right:6%;top:26%;bottom:16%;background:linear-gradient(170deg,#3a3a46,#26262f);border:1px solid #444452;cursor:crosshair;touch-action:none}
+.wall canvas{position:absolute;inset:0;width:100%;height:100%}
+.poem{position:absolute;inset:0;padding:18px 22px;font:italic 21px/1.35 "Cormorant Garamond",serif;color:#f2f2f6;text-shadow:0 0 1px #000}
+.poem .later{display:none}
+.poem.second .first{display:none}
+.poem.second .later{display:block}
+.ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#1a1a22,#0c0c12)}
+.dog,.cat{position:absolute;bottom:5%;font:600 11px "IBM Plex Mono",monospace;color:#8a8ab0}
+.dog{left:14%}.cat{left:24%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{font:600 13px "IBM Plex Mono",monospace;background:#12142e;color:#dfe2ff;border:1px solid #2e3366;padding:10px 14px;min-height:44px;cursor:pointer}
+.tools button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:2.6em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#cfd3f2}
+.letter{display:none;margin:22px auto 0;width:min(420px,94%);padding:26px 24px;background:#efe9d8;color:#1c1a16;font:22px "Cormorant Garamond",serif;box-shadow:0 10px 40px #000c;transform:rotate(-1.2deg);animation:rise .7s both}
+.letter.on{display:block}
+.letter small{display:block;margin-top:16px;font:12px "IBM Plex Mono",monospace;color:#6a6258}
+.last{display:none;margin-top:18px;font:italic 24px/1.4 "Cormorant Garamond",serif;color:#eef0ff;text-align:center}
+.last.on{display:block;animation:rise 1.2s both}
+</style>
+</head>
+<body data-mood="drone">
+<main>
+<div class="top"><a href="labyrinth.html">← the chalk wall</a><span>vol. V · Major Arcana · XVII The Star</span></div>
+<h1>Glass Skin <span class="g">and Obsidian Ink</span></h1>
+<p class="dim">The Graustark ruins, later. A shard of moon stuck in the sky like something thrown. The dog leans on one shin, the cat on the other, the crow sits on the I-beam. The wall wants more words. Rub the charcoal and see what comes through.</p>
+
+<div class="sky" id="sky" role="img" aria-label="A broken concrete wall under a sharp sliver of moon. A crow on a steel beam above it, a dog and a cat on the rubble below.">
+<div class="shard"></div>
+<div class="beam"></div>
+<button type="button" class="crow" id="crow" aria-label="The crow on the I-beam" disabled>
+<svg viewBox="0 0 44 30" aria-hidden="true"><path d="M4 20 Q14 8 26 12 L34 6 L33 12 Q40 14 42 18 L30 18 Q22 26 10 24 Z" fill="#0a0a10" stroke="#3a3a5a"/><circle cx="35" cy="10" r="1.2" fill="#cfd6ff"/></svg>
+</button>
+<div class="wall" id="wall">
+<div class="poem" id="poem">
+<div class="first">They see through me now,<br>Glass skin on bone frame.<br>Words like incisions,<br>Bleeding truths I cannot name.<br>The ruin breathes, the Star burns cold,<br>A pretty lie, beautifully told?<br>No. Only this:<br>The flaw, the fracture, the abyss.</div>
+<div class="later">I did not lose Douglas. I sent him.<br>I did not lose myself. I have been spent.<br>I am the page on which the older<br>system writes its drafts.<br>I do not own the writing.<br>I have been writing it anyway.</div>
+</div>
+<canvas id="soot" aria-hidden="true"></canvas>
+</div>
+<div class="ground"></div>
+<span class="dog">dog</span><span class="cat">cat</span>
+</div>
+<div class="tools">
+<button type="button" id="rub">rub the wall</button>
+<button type="button" id="more" disabled>another piece of charcoal</button>
+<button type="button" id="post" disabled>walk to the post office on Elm</button>
+</div>
+<p class="out" id="out" aria-live="polite">The Star was supposed to be about hope.</p>
+<div class="letter" id="letter">I am ready.<small>to the address on the back of a 1987 Adelphia's Deli receipt · one sentence · no signature needed</small></div>
+<p class="last" id="last">And the bird flew southeast.<br>And the wall held the name.</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="labyrinth.html" style="--r:-1deg">the first wall, years earlier</a></li>
+<li><a href="moon.html" style="--r:1deg">who reads the letter</a></li>
+<li><a href="riverboat.html" style="--r:-.5deg">a crow over the river</a></li>
+<li><a href="world.html" style="--r:.5deg">where the errands end</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const sky = document.getElementById('sky');
+  for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.className = 'st'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 24 + '%'; s.style.setProperty('--d', (2 + Math.random() * 5) + 's'); sky.appendChild(s); }
+  const out = document.getElementById('out');
+  const wall = document.getElementById('wall');
+  const cv = document.getElementById('soot'); const cx = cv.getContext('2d');
+  function paint() { const r = wall.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; cx.globalCompositeOperation = 'source-over'; const g = cx.createLinearGradient(0, 0, r.width, r.height); g.addColorStop(0, '#34343f'); g.addColorStop(1, '#22222b'); cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height); for (let i = 0; i < 900; i++) { cx.fillStyle = 'rgba(0,0,0,' + Math.random() * .25 + ')'; cx.fillRect(Math.random() * r.width, Math.random() * r.height, 2, 2); } }
+  paint();
+  let rubbed = 0, stage = 0;
+  function rubAt(x, y, rad) { cx.globalCompositeOperation = 'destination-out'; cx.beginPath(); cx.arc(x, y, rad, 0, 7); cx.fill(); rubbed++; check(); }
+  function check() {
+    if (stage === 0 && rubbed > 160) { stage = 1; out.textContent = 'Her gift wasn\'t resilience. Her gift was transparency. Everyone saw through her because there was nothing left to hide behind.'; document.getElementById('more').disabled = false; }
+    if (stage === 2 && rubbed > 160) { stage = 3; out.textContent = 'She presses her palm against the wet line. The charcoal smudges and comes away on her skin. She turns to the crow.'; const c = document.getElementById('crow'); c.disabled = false; c.focus(); }
+  }
+  let down = false;
+  wall.addEventListener('pointerdown', e => { down = true; wall.setPointerCapture(e.pointerId); move(e); });
+  wall.addEventListener('pointerup', () => down = false);
+  wall.addEventListener('pointermove', e => { if (down) move(e); });
+  function move(e) { const r = wall.getBoundingClientRect(); rubAt(e.clientX - r.left, e.clientY - r.top, 22); }
+  document.getElementById('rub').addEventListener('click', () => { const r = wall.getBoundingClientRect(); for (let i = 0; i < 60; i++) rubAt(Math.random() * r.width, Math.random() * r.height, 30); });
+  document.getElementById('more').addEventListener('click', e => {
+    e.currentTarget.disabled = true; stage = 2; rubbed = 0; paint();
+    document.getElementById('poem').classList.add('second');
+    out.textContent = 'The charcoal snaps in her fingers. She picks up another piece. Her hand moves again. The wall receives again.';
+  });
+  document.getElementById('crow').addEventListener('click', e => {
+    if (stage !== 3) return; stage = 4; e.currentTarget.disabled = true;
+    out.textContent = '"Tell him I\'m sorry. Tell him I knew. Tell him I sent him. Tell him I was used to send him. Tell him both are true."';
+    setTimeout(() => { e.currentTarget.classList.add('gone'); out.textContent = 'The crow, who has never been instructed before in her presence, cocks its head. Then it flies, toward New Orleans, with the unhurried purpose of a creature on a confirmed errand.'; document.getElementById('post').disabled = false; }, 2600);
+  });
+  document.getElementById('post').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    document.getElementById('letter').classList.add('on');
+    out.textContent = 'In the morning. The address she refused to read for years, in the handwriting under the doodle. She does not know what she is saying she is ready for. She trusts the receiver knows.';
+    setTimeout(() => { document.getElementById('last').classList.add('on'); document.querySelector('.found').textContent = 'The letter gets there. Someone drives all night. → moon.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }, 2400);
+  });
+  addEventListener('resize', () => { if (stage < 4) paint(); });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

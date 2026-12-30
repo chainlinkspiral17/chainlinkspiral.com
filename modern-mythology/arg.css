@@ -1,0 +1,47 @@
+:root{color-scheme:dark;--bg:#060508;--ink:#d9f2e0;--dim:#6f8f7a;--line:#1f2a24;--hot:#e0703f;--gold:#d4a74a;--fog:#8fb7cc;--paper:#efe4cc;--paperink:#2a2016}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;overflow-x:clip;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:flick 5s steps(2) infinite}
+@keyframes flick{0%,90%,100%{opacity:1}93%{opacity:.4}96%{opacity:.8}}
+@keyframes glitch{0%,88%,100%{transform:none;text-shadow:none}90%{transform:translate(-3px,1px);text-shadow:3px 0 var(--hot),-3px 0 var(--fog)}93%{transform:translate(2px,-1px);text-shadow:-2px 0 #7fd39c,2px 0 var(--hot)}96%{transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main{max-width:860px;margin:0 auto;padding:48px 16px 80px}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:12px}
+.top a{color:var(--dim);text-decoration:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(36px,8vw,64px);line-height:1.05;margin:36px 0 12px}
+h1 .g{display:inline-block;animation:glitch 6s infinite}
+.cur::after{content:"█";animation:blink 1s steps(1) infinite;margin-left:4px}
+.line{animation:rise .6s both}
+.dim{color:var(--dim)}
+.hot{color:var(--hot)}
+.door{margin-top:48px;border:1px solid var(--line);padding:20px;background:rgba(255,255,255,.02)}
+.door label{display:block;font-size:12px;color:var(--dim);margin-bottom:10px;letter-spacing:.08em}
+.door .row{display:flex;gap:8px;flex-wrap:wrap}
+.door input{flex:1 1 200px;font:16px "IBM Plex Mono",monospace;background:#000;color:var(--ink);border:1px solid var(--dim);padding:12px;min-height:44px}
+.door input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.door button{font:600 14px "IBM Plex Mono",monospace;background:var(--gold);color:#120d05;border:0;padding:0 20px;min-height:44px;cursor:pointer}
+.door button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.door output{display:block;margin-top:12px;min-height:1.6em;color:var(--hot)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.threads{margin-top:56px;border-top:1px dashed var(--line);padding-top:18px}
+.threads p{margin:0 0 10px;font-size:12px;color:var(--dim);letter-spacing:.08em}
+.threads ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.threads a{display:inline-block;border:1px solid #7a2a22;color:#e9b3a6;text-decoration:none;padding:8px 12px;font-size:13px;background:rgba(179,38,30,.08);transform:rotate(var(--r,0deg));transition:transform .2s,background .2s}
+.threads a:hover,.threads a:focus-visible{transform:rotate(0) translateY(-2px);background:rgba(179,38,30,.22)}
+.found{position:fixed;right:12px;bottom:12px;z-index:60;font-size:11px;color:var(--dim);background:#000;border:1px solid var(--line);padding:6px 10px;letter-spacing:.08em}
+.found:empty{display:none}
+.snd{position:fixed;left:12px;bottom:12px;z-index:60;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--gold);background:#000;border:1px solid var(--line);padding:0 12px;min-height:36px;cursor:pointer}
+.snd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vault{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.reel{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.reel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px),radial-gradient(circle at 50% 50%,rgba(212,167,74,.08),transparent 70%);animation:flick 2s steps(3) infinite}
+.reel p{position:relative;margin:0;font-size:12px;color:var(--dim);letter-spacing:.08em}
+.reel b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel.open{border-color:var(--gold)}
+.mh{margin:44px 0 10px;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:28px;color:var(--gold)}

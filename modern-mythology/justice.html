@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scales Already Shattered</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: two Houston desks on the same Saturday morning. Erica Campbell drafts an eleven page contract while a Mr. D. Dean waits in the lobby, and three floors down Anna Logue deletes a logo and makes a true thing instead.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0c0c0e}
+.desks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media (max-width:680px){.desks{grid-template-columns:1fr}}
+.desk{border:1px solid #2c2c33;background:#121216;padding:14px}
+.desk h2{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#8d8d9a;margin:0 0 10px}
+.doc{background:#f4f1ea;color:#1a1a1a;font:14px/1.55 "Cormorant Garamond",serif;padding:14px;min-height:150px}
+.doc b{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em}
+.clause{background:#ffe9a8;transition:background .3s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{font:600 12px "IBM Plex Mono",monospace;background:#1d1d24;color:#e6e6ee;border:1px solid #3a3a46;padding:0 12px;min-height:44px;cursor:pointer}
+.btns button:hover{border-color:#c8a44a}
+.btns button[disabled]{opacity:.35;cursor:default}
+.card{display:none;margin-top:10px;background:#fbfaf6;color:#111;font:600 15px "IBM Plex Mono",monospace;letter-spacing:.2em;text-align:center;padding:22px 10px;box-shadow:0 8px 24px #0008;transform:rotate(-2deg)}
+.card.on{display:block;animation:rise .7s both}
+.art{background:#fff;min-height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo{font:700 20px "Helvetica Neue",Arial,sans-serif;color:#141414;transition:letter-spacing .2s,opacity .6s;white-space:nowrap}
+.idol{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s}
+.idol.on{opacity:1}
+.sms{font:12px/1.5 "IBM Plex Mono",monospace;color:#c8d4ff;margin-top:8px;min-height:1.5em}
+label.k{display:block;font:12px "IBM Plex Mono",monospace;color:#8d8d9a;margin-top:10px}
+input[type=range]{width:100%;accent-color:#c8a44a}
+.scale{display:flex;justify-content:center;margin:22px 0 4px}
+.scale svg{width:220px;height:90px}
+#beam{transition:transform .8s;transform-origin:110px 30px}
+.out{margin-top:10px;min-height:3em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#ecebe6}
+</style>
+</head>
+<body data-mood="corporate">
+<main>
+<div class="top"><a href="fortune.html">← tonight</a><span>vol. V · Major Arcana · XI Justice</span></div>
+<h1>Scales <span class="g">Already Shattered</span></h1>
+<p class="dim">Houston, Saturday morning. Two women, three floors apart, both working for the same man, both with a voicemail from somebody they have not listened to yet.</p>
+
+<div class="scale" aria-hidden="true"><svg viewBox="0 0 220 90"><line x1="110" y1="10" x2="110" y2="86" stroke="#c8a44a" stroke-width="3"/><g id="beam"><line x1="30" y1="30" x2="190" y2="30" stroke="#c8a44a" stroke-width="3"/><path d="M30 30 l-18 34 h36z" fill="none" stroke="#c8a44a" stroke-width="2"/><path d="M190 30 l-18 34 h36z" fill="none" stroke="#c8a44a" stroke-width="2"/><text x="30" y="80" text-anchor="middle" fill="#8d8d9a" font-size="10" font-family="IBM Plex Mono">ERICA</text><text x="190" y="80" text-anchor="middle" fill="#8d8d9a" font-size="10" font-family="IBM Plex Mono">ANNA</text></g></svg></div>
+
+<div class="desks">
+<section class="desk" aria-label="Erica's desk, twelfth floor">
+<h2>12F · ERICA CAMPBELL · 5:30 AM</h2>
+<div class="doc"><b>AGREEMENT · ANTONIO D’AMBROSIO · DRAFT · p. 7 of 11</b><br><br>The Lender shall indemnify the Borrower against <span class="clause" id="clause">any and all claims arising from</span> the Borrower’s election under Schedule B, provided always that…</div>
+<div class="btns"><button type="button" id="fix">correct the indemnification</button><button type="button" id="knock" disabled>Marcus knocks</button><button type="button" id="send" disabled>“Bring me his card.”</button></div>
+<div class="card" id="card">MR. D. DEAN</div>
+</section>
+<section class="desk" aria-label="Anna's desk, ninth floor">
+<h2>9F · ANNA LOGUE · SAME MORNING</h2>
+<div class="art"><div class="logo" id="logo">D’AMBROSIO’S: EMBER &amp; ASH</div>
+<div class="idol" id="idol" aria-hidden="true"><svg viewBox="0 0 200 120" width="200" height="120"><circle cx="100" cy="60" r="44" fill="none" stroke="#141414" stroke-width="3"/><path d="M78 92 V30 q34 0 34 30 t-34 32" fill="none" stroke="#141414" stroke-width="5"/><path d="M118 28 v62 q24 0 24-16 t-24-18" fill="none" stroke="#141414" stroke-width="5"/><path d="M60 60 q40 -40 80 0" fill="none" stroke="#c0392b" stroke-width="2"/><text x="100" y="114" text-anchor="middle" font-size="9" font-family="IBM Plex Mono" fill="#141414">D'AMB-IDOL-01</text></svg></div></div>
+<label class="k" for="kern">kerning <span id="kv">0.00</span> pt</label>
+<input type="range" id="kern" min="-2" max="2" step=".05" value="0">
+<div class="sms" id="sms" aria-live="polite"></div>
+<div class="btns"><button type="button" id="ben">text Ben</button><button type="button" id="del">delete everything</button><button type="button" id="build" disabled>open a new file</button></div>
+</section>
+</div>
+<p class="out" id="out" aria-live="polite">Slide 7: The Twist. But what is truly real when nothing ever stays the same?</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="devil.html" style="--r:-1deg">who else Mr. Dean is visiting</a></li>
+<li><a href="empress.html" style="--r:.8deg">the card at table fourteen</a></li>
+<li><a href="sun.html" style="--r:-.6deg">the croissant again</a></li>
+<li><a href="hanged.html" style="--r:.5deg">the next card in the deck</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'), beam = document.getElementById('beam');
+  let tilt = 0, erica = false, anna = false;
+  const lean = d => { tilt = Math.max(-14, Math.min(14, tilt + d)); beam.style.transform = 'rotate(' + tilt + 'deg)'; };
+  const done = () => { if (erica && anna) { lean(-tilt); out.textContent = 'In the lobby, an older man in a charcoal suit watches a young designer cross the plaza without recognizing him. He had not, this morning, come for her. He rides up to nine-fifteen.'; document.querySelector('.found').textContent = 'the two appointments might prove to be the same one → devil.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); } };
+  let fixes = 0; const cl = document.getElementById('clause');
+  const forms = ['any and all claims arising from', 'claims directly arising from', 'any and all claims arising from', 'claims directly arising from'];
+  document.getElementById('fix').addEventListener('click', e => {
+    fixes++; cl.textContent = forms[fixes % 4]; lean(3);
+    out.textContent = fixes < 3 ? 'She makes a small correction. She rereads it. She makes the correction again, in the opposite direction.' : 'This contract is good. This contract is also a small piece of evidence that I have crossed a line. She kept drafting.';
+    if (fixes >= 3) { e.currentTarget.disabled = true; document.getElementById('knock').disabled = false; }
+  });
+  document.getElementById('knock').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    out.textContent = '“There’s a man in the lobby asking for you. He said he’d wait until ten and then leave. He said it was about a contract. He said you’d know.”';
+    document.getElementById('send').disabled = false;
+  });
+  document.getElementById('send').addEventListener('click', e => {
+    e.currentTarget.disabled = true; document.getElementById('card').classList.add('on'); lean(4);
+    out.textContent = 'She thought, I knew, and I drafted anyway, and now the wheel is going to spin.'; erica = true; done();
+  });
+  const kern = document.getElementById('kern'), logo = document.getElementById('logo');
+  kern.addEventListener('input', () => { document.getElementById('kv').textContent = (+kern.value).toFixed(2); logo.style.letterSpacing = kern.value + 'px'; out.textContent = 'Still wrong.'; });
+  let bens = 0; const msgs = ['Ben: coffee shop vibes later? need to deconstruct the inherent performativity of latte art.', 'Anna: brain empty. send artisanal pastry gifs.', 'Ben: [gif] [gif] [gif] [gif] [gif] [a croissant rotating slowly on a turntable]'];
+  document.getElementById('ben').addEventListener('click', e => { document.getElementById('sms').textContent = msgs[Math.min(bens, 2)]; bens++; if (bens >= 3) { e.currentTarget.disabled = true; out.textContent = 'She laughed once, the small private laugh of something precisely as expected.'; } });
+  document.getElementById('del').addEventListener('click', e => {
+    e.currentTarget.disabled = true; logo.style.opacity = 0; lean(-4);
+    out.textContent = 'Blank screen. Terrifying. Perfect.'; document.getElementById('build').disabled = false;
+  });
+  document.getElementById('build').addEventListener('click', e => {
+    e.currentTarget.disabled = true; document.getElementById('idol').classList.add('on'); lean(-6);
+    out.textContent = 'Forty-five minutes without looking up. The small pure heat in the chest that meant she had made a true thing. Backed up to the private cloud nobody knows exists.'; anna = true; done();
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

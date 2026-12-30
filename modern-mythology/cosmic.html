@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic, Without Rick</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Planned Community, chapter twelve. Maya Daigle runs Cosmic Comics alone for the first time, from Rick's handwritten list, while a cracked Speak and Spell on the back shelf does nothing all day.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0d0b14}
+.shop{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:640px){.shop{grid-template-columns:1fr}}
+.note{background:#f6f1d8;color:#1c1a12;padding:16px 18px;font:17px/1.45 "Cormorant Garamond",serif;background-image:repeating-linear-gradient(#f6f1d8 0 26px,#c8d4e8 26px 27px);transform:rotate(-.6deg);box-shadow:0 10px 28px #0007}
+.note h2{font:italic 22px "Cormorant Garamond",serif;margin:0 0 6px}
+.note label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin:4px 0;min-height:26px}
+.note input{margin-top:6px;accent-color:#2a2a8a;width:18px;height:18px}
+.note label.done span{text-decoration:line-through;color:#6a6650}
+.side{display:flex;flex-direction:column;gap:12px}
+.sns{border:0;cursor:pointer;background:#c0392b;border-radius:14px 14px 22px 22px;padding:14px;position:relative;min-height:150px;text-align:left;color:#fff}
+.sns .scr{background:#151515;color:#3a1a1a;font:600 18px "IBM Plex Mono",monospace;padding:8px 10px;letter-spacing:.2em;border-radius:3px;transition:color .4s,text-shadow .4s}
+.sns.glow .scr{color:#ff6a3a;text-shadow:0 0 8px #ff6a3a}
+.sns .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
+.sns .keys i{display:block;height:12px;background:#e8a040;border-radius:2px}
+.sns .crack{position:absolute;left:6px;bottom:6px;width:40px;height:30px}
+.sns .lbl{font:600 10px "IBM Plex Mono",monospace;margin-top:8px;letter-spacing:.1em}
+.clockline{font:600 12px "IBM Plex Mono",monospace;color:#9a8ac8}
+.out{margin-top:14px;min-height:3em;font:italic 20px/1.45 "Cormorant Garamond",serif;color:#efeaf8}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font:600 12px "IBM Plex Mono",monospace;background:#1c1828;color:#ece6f8;border:1px solid #3e3658;padding:0 14px;min-height:44px;cursor:pointer}
+.btns button[disabled]{opacity:.35;cursor:default}
+.sms{font:13px "IBM Plex Mono",monospace;color:#c8d4ff;margin-top:6px}
+</style>
+</head>
+<body data-mood="pixel">
+<main>
+<div class="top"><a href="garage.html">← Rick told me yesterday</a><span>vol. VI · Planned Community · Chapter 12</span></div>
+<h1>Cosmic, <span class="g">Without Rick</span></h1>
+<p class="dim">Tuesday, mid-August, 9:48 AM. Six keys on a ring, plus a green plastic tab that says COSMIC in Rick’s handwriting from sometime in the late 1990s. The keys are heavy in a way Maya had not, at sixteen, expected keys to be heavy. Rick is “at the con.”</p>
+
+<div class="shop">
+<div class="note" aria-label="Rick's list">
+<h2>Kid:</h2>
+<div id="list"></div>
+<p style="margin:.6em 0 0">— R.</p>
+</div>
+<div class="side">
+<p class="clockline" id="clock">09:48 · CLOSED sign facing in</p>
+<button type="button" class="sns" id="sns" aria-label="The Speak and Spell on the back office shelf"><div class="scr" id="scr">_ _ _ _ _</div><div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lbl">SPEAK &amp; SPELL</div><svg class="crack" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 28 l8 -8 l4 4 l9 -12" stroke="#5a1a12" stroke-width="1.5" fill="none"/></svg></button>
+<div class="btns">
+<button type="button" id="day">next hour</button>
+<button type="button" id="close" disabled>close up</button>
+</div>
+<p class="sms" id="sms"></p>
+</div>
+</div>
+<p class="out" id="out" aria-live="polite">She turns the key. The deadbolt slides. She locks the door behind her and does not, yet, turn the sign.</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="harmony.html" style="--r:-1deg">the radio on 1776 kHz</a></li>
+<li><a href="signal.html" style="--r:.6deg">a voice stuck in a box</a></li>
+<li><a href="arcadeum.html" style="--r:-.6deg">other machines that do what they do</a></li>
+<li><a href="kwikstop.html" style="--r:.8deg">the first message from F.T.</a></li>
+<li><a href="nodes.html" style="--r:.4deg">a board of eleven names</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const R = [
+    'Diamond truck Tuesday usually 2pm. Could be late. Could be Wednesday. They’ll call. Sign for it. Don’t open the boxes till you and Curtis have a minute together. He knows the routine.',
+    'Subscriptions get pulled Wednesday morning. The list is in the binder under the register. Curtis can show you if you forget. He won’t like being asked. Ask anyway.',
+    'Mrs. Delacroix comes in Wednesday for her Archie. New issue is in the back. Top of the new-arrivals box, marked.',
+    'Hal will call Thursday morning. He always does on the weeks I’m out. Tell him things are fine. He’ll believe you.',
+    'If Curtis asks about the Friday deposit slip, tell him I have it. I do. He’ll grumble. Let him grumble.',
+    'Wren is going to ask for Saturday off. Say yes. I’d already told her she could but I forgot to tell you.',
+    'Speak & Spell does what it does. Let it. Don’t mention it to anybody who comes in. If it does something while a customer is in the shop, walk to the back and unplug it. You know which outlet.',
+    'You’ve got this, kid. Call me only if it’s on fire. Even then, decide if it can wait.'
+  ];
+  const list = document.getElementById('list');
+  R.forEach((r, i) => { const l = document.createElement('label'); l.innerHTML = '<input type="checkbox"><span>— ' + r + '</span>'; l.querySelector('input').addEventListener('change', e => l.classList.toggle('done', e.target.checked)); list.appendChild(l); });
+  const H = [
+    ['10:15', 'Curtis comes in. Fifty-six, gray ponytail, a MIRACLEMAN shirt from the 1985 run. “Sunday count was good?” “Matched. I filed it.” Nineteen years as Rick’s number two. Rick has never given him the title.'],
+    ['11:06', 'A woman asks for a graphic novel her son wants. She does not know the title. She knows it is about a girl who can fly. Maya finds it.'],
+    ['12:14', 'Delia from Diamond: the truck is going to be late. “Rick at the con? Tell him the boxes are heavier this month.” A thirty-year veteran just treated her like an adult. She is slightly proud. She has nobody to be proud to.'],
+    ['18:00', 'Three customers browsing. Curtis at the counter. Wren unboxing in the back. The Speak & Spell has not glowed all day.'],
+    ['18:41', '“The Diamond invoice from last Friday. Did Rick tell you what to do with it.” “He said you would handle it.” “Did he write that down.” She checks. He didn’t. “Okay. I’ll run it through tonight.”']
+  ];
+  let h = 0; const out = document.getElementById('out'), clock = document.getElementById('clock');
+  document.getElementById('day').addEventListener('click', e => {
+    const [t, x] = H[h++]; clock.textContent = t + ' · OPEN'; out.textContent = x;
+    if (h === 3) list.children[0].querySelector('input').click();
+    if (h >= H.length) { e.currentTarget.disabled = true; document.getElementById('close').disabled = false; }
+  });
+  let pokes = 0;
+  document.getElementById('sns').addEventListener('click', () => {
+    pokes++;
+    const say = ['The small red speaker grille is dim. The Speak & Spell is, today, just a Speak & Spell.', 'She does not know whether this means anything.', 'She files the not-glowing along with every other thing she has filed today.'];
+    out.textContent = say[Math.min(pokes - 1, 2)];
+    if (pokes === 7) { const s = document.getElementById('sns'), scr = document.getElementById('scr'); s.classList.add('glow'); scr.textContent = 'K E E P'; setTimeout(() => { scr.textContent = 'N O T I C I N G'; }, 900); setTimeout(() => { s.classList.remove('glow'); scr.textContent = '_ _ _ _ _'; out.textContent = 'There is nobody in the shop. She does not unplug it. She knows which outlet.'; }, 2600); }
+  });
+  document.getElementById('close').addEventListener('click', e => {
+    e.currentTarget.disabled = true; clock.textContent = '20:41 · CLOSED';
+    out.textContent = 'Curtis puts the green folder on the counter. “Done.” A beat one syllable longer than usual. “You’re doing fine, kid.” At the door: “Whatever Wren told you, it’s not your problem.” “Curtis. I know.” “Good kid.” The bell chimes. She tests the deadbolt. She tests it again.';
+    document.getElementById('sms').textContent = 'Wren: how was the rest of the day?';
+    document.querySelector('.found').textContent = 'the keys, this morning, are not heavy → harmony.html';
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

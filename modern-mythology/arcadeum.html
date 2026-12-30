@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcadeum</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: a short playable text adventure presented as Arcadeum, the last game from D. N. Dean's company Oneironautics, in which a game designer set in 2013 struggles to finish her game. Type commands like look, go north, take and examine.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.crt{margin-top:26px;position:relative;background:#041006;border:14px solid #1d1a16;border-radius:22px;box-shadow:0 0 0 2px #3a332a,0 30px 60px rgba(0,0,0,.7),inset 0 0 80px rgba(80,255,120,.08);padding:18px 18px 14px;font-family:"VT323",monospace;font-size:21px;line-height:1.3;color:#7dff8f;text-shadow:0 0 6px rgba(125,255,143,.6)}
+.crt::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
+#log{height:min(56vh,440px);overflow-y:auto;white-space:pre-wrap;scrollbar-color:#2c6b34 transparent}
+#log .me{color:#d4ffd9}
+#log .sys{color:#e0b04a}
+#log a{color:#e0b04a}
+.prompt{display:flex;gap:8px;align-items:center;border-top:1px dashed #2c6b34;margin-top:10px;padding-top:8px}
+.prompt label{flex:none}
+.prompt input{flex:1;background:transparent;border:0;outline:0;color:#d4ffd9;font:inherit;text-shadow:inherit;min-height:36px;caret-color:#7dff8f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font:16px "VT323",monospace;color:#7dff8f;background:#06170a;border:1px solid #2c6b34;border-radius:3px;min-height:36px;padding:0 10px;cursor:pointer}
+.chips button:hover{background:#0d2b14}
+.box{margin-top:18px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body data-mood="pixel">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>oneironautics · 1984 · final release</span></div>
+<h1><span class="g">Arcadeum</span></h1>
+<p class="dim cur">a text adventure. you are a game designer. it is the far-off year 2013. your game is not finished.</p>
+
+<section class="crt" aria-label="Arcadeum game screen">
+<div id="log" role="log" aria-live="polite"></div>
+<form class="prompt" id="f">
+<label for="cmd">&gt;</label>
+<input id="cmd" name="cmd" autocomplete="off" spellcheck="false" placeholder="type a command" aria-label="Command">
+</form>
+<div class="chips" aria-label="Common commands"><button type="button" data-c="look">look</button><button type="button" data-c="inventory">inventory</button><button type="button" data-c="help">help</button><button type="button" data-c="listen">listen</button></div>
+</section>
+<p class="box">From the back of the box: "Oneironautics games were known for vivid text adventures and mind-bendingly difficult problem solving." This one is a short, new fragment, written for this site.</p>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="tower.html" style="--r:-1deg">who wrote this game?</a></li>
+<li><a href="egretta.html" style="--r:1deg">who keeps a player's notebook?</a></li>
+<li><a href="smolvud.html" style="--r:-.5deg">who spelled it first?</a></li>
+<li><a href="jaunt.html" style="--r:1deg">who else said "make games, probably"?</a></li>
+<li><a href="club.html" style="--r:-1deg">what's upstairs from this arcade?</a></li>
+<li><a href="puesto.html" style="--r:.5deg">a skater with no legs wants in</a></li>
+<li><a href="pier.html" style="--r:-1deg">insert coin: the cabinet's attract mode shows a pier</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+<script>
+(() => {
+  const log = document.getElementById('log'), inp = document.getElementById('cmd');
+  const rooms = {
+    studio: { name: 'THE STUDIO', desc: 'A desk under a flickering tube light. The TERMINAL shows LEVEL 9, UNFINISHED, and asks for a password. A wall CALENDAR is stuck on 2013. A hallway runs NORTH. A WINDOW is to the EAST.', exits: { north: 'hall', east: 'window' } },
+    hall: { name: 'THE HALLWAY', desc: 'The door numbers change when you are not looking at them. A narrow SHELF holds a single BOOK. The studio is SOUTH. A door to the NORTH hums.', exits: { south: 'studio', north: 'closet' } },
+    closet: { name: 'THE MACHINE CLOSET', desc: 'One cabinet fills the room, warm and humming. Someone has taped a NOTE to it. The hallway is SOUTH.', exits: { south: 'hall' } },
+    window: { name: 'THE WINDOW', desc: 'Outside, a city from the future flickers and becomes a wet forest, then a city again. A STICKY note is pressed to the glass. The studio is WEST.', exits: { west: 'studio' } }
+  };
+  const things = {
+    terminal: { at: 'studio', x: 'A cursor blinks. PASSWORD: _ . Type "type" and then a word.' },
+    calendar: { at: 'studio', x: 'Every square says the same date. Someone has written "deadline" in all of them.' },
+    shelf: { at: 'hall', x: 'Dust everywhere except one clean rectangle where the BOOK sits.' },
+    book: { at: 'hall', x: () => s.feather === 'hall' ? 'An old paperback, heavier on one side. When you open it, a blue FEATHER slides out onto the floor.' : 'An old paperback. There is a pressed outline where something used to be.' },
+    feather: { at: 'hall', take: true, x: 'A blue heron feather, long and grey-blue. It smells faintly of tea and rain.' },
+    note: { at: 'closet', x: 'In neat block capitals: "YOU ARE NOT THE FIRST DESIGNER TO GET STUCK HERE. — D.D."' },
+    sticky: { at: 'window', x: 'In pencil: "the password is what the heron leaves behind."' },
+    window: { at: 'window', x: 'The glass is cold. Your reflection is a little late.' }
+  };
+  const s = { at: 'studio', inv: [], feather: 'hall', opened: false, done: false };
+  const say = (t, c) => { const p = document.createElement('div'); if (c) p.className = c; p.innerHTML = t; log.appendChild(p); log.scrollTop = log.scrollHeight; };
+  const look = () => { const r = rooms[s.at]; say('\n' + r.name + '\n' + r.desc + (s.at === 'hall' && s.opened && s.feather === 'hall' ? ' A FEATHER lies on the floor.' : '')); };
+  const here = n => things[n] && (things[n].at === s.at || s.inv.includes(n)) && !(n === 'feather' && (!s.opened && s.feather === 'hall'));
+  const dirs = { n: 'north', s: 'south', e: 'east', w: 'west' };
+  function run(raw) {
+    const t = raw.trim().toLowerCase().replace(/[^a-z ]/g, ''); if (!t) return;
+    say('&gt; ' + t, 'me');
+    if (s.done) { say('The game is finished. It was always going to be finished.', 'sys'); return; }
+    const [v, ...rest] = t.split(/\s+/); let o = rest.filter(w => !['the', 'at', 'a', 'to'].includes(w)).join(' ');
+    o = ({ 'sticky note': 'sticky', paperback: 'book', computer: 'terminal', screen: 'terminal', cabinet: 'note', machine: 'note', glass: 'window' })[o] || o;
+    let d = dirs[v] || (['north', 'south', 'east', 'west'].includes(v) ? v : null);
+    if ((v === 'go' || v === 'walk') && o) d = dirs[o] || o;
+    if (d) { const nx = rooms[s.at].exits[d]; if (nx) { s.at = nx; look(); } else say('The wall there is painted to look like a door.'); return; }
+    if (['look', 'l'].includes(v) && !o) return look();
+    if (['examine', 'x', 'look', 'read', 'open'].includes(v)) {
+      if (o === 'book' && here('book')) { say(typeof things.book.x === 'function' ? things.book.x() : things.book.x); s.opened = true; return; }
+      if (here(o)) { const x = things[o].x; say(typeof x === 'function' ? x() : x); return; }
+      say('You do not see that here.'); return;
+    }
+    if (['take', 'get'].includes(v)) {
+      if (o === 'feather' && here('feather') && s.feather === 'hall') { s.feather = 'inv'; s.inv.push('feather'); say('Taken. It weighs almost nothing.'); return; }
+      say(here(o) ? 'It does not want to come with you.' : 'You do not see that here.'); return;
+    }
+    if (['inventory', 'i', 'inv'].includes(v)) { say(s.inv.length ? 'You are carrying: ' + s.inv.join(', ') + '.' : 'You are carrying a deadline.'); return; }
+    if (v === 'listen') { say(s.at === 'closet' ? 'The cabinet hums one long note. You would swear it is a B-flat.' : 'Somewhere north, something hums.'); return; }
+    if (['type', 'password', 'enter'].includes(v)) {
+      if (s.at !== 'studio') { say('There is nothing to type on here.'); return; }
+      if (o === 'feather') {
+        if (!s.inv.includes('feather')) { say('ACCESS DENIED. The terminal adds, almost kindly: YOU HAVE TO BRING IT WITH YOU.', 'sys'); return; }
+        s.done = true;
+        say('ACCESS GRANTED.\nLEVEL 9 COMPILING ... COMPILING ... DONE.\n\nThe tube light steadies. Outside the window the city stays a city.\nThe feather is gone from your hand. You did not see where it went.\n\nTHANK YOU FOR PLAYING ARCADEUM.\nONEIRONAUTICS · 1984\n\nThe screen does not go dark. One more line types itself:\nSEE YOU AT THE <a href="tower.html">TOWER</a>.  — D.D.', 'sys');
+        try { const o2 = JSON.parse(localStorage.getItem('mm-opened') || '[]'); if (!o2.includes('arcadeum-won')) { o2.push('arcadeum-won'); localStorage.setItem('mm-opened', JSON.stringify(o2)); } } catch (_) {}
+        dispatchEvent(new Event('mm-unlock')); return;
+      }
+      say('ACCESS DENIED.', 'sys'); dispatchEvent(new CustomEvent('mm-door', { detail: false })); return;
+    }
+    if (v === 'help') { say('Try: look, north, south, east, west, examine (thing), take (thing), inventory, listen, type (word).', 'sys'); return; }
+    if (['xyzzy', 'plugh'].includes(v)) { say('A hollow voice says: wrong company.'); return; }
+    say('I do not know how to "' + v + '" in 1984.');
+  }
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); run(inp.value); inp.value = ''; });
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { run(b.dataset.c); inp.focus(); }));
+  say('ARCADEUM\nCopyright 1984 Oneironautics\nAll rights reversed.\n', 'sys');
+  look();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

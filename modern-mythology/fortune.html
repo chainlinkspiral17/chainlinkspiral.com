@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Arguments Against Chaos</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Erica Campbell's glass office in Houston on the afternoon a motion is denied, a wheel of everything she can't control, and a call from Alberto D'Ambrosio about a contract that is not that kind of contract.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0a0d12}
+.office{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media (max-width:620px){.office{grid-template-columns:1fr}}
+.mail{border:1px solid #2a3442;background:#0f141c;padding:16px;font:13px/1.6 "IBM Plex Mono",monospace;color:#b8c8dc}
+.mail .subj{color:#fff;font-weight:600}
+.mail .denied{font:600 40px "IBM Plex Mono",monospace;color:#e0703f;letter-spacing:.06em;margin:10px 0}
+.wheelbox{position:relative;display:flex;flex-direction:column;align-items:center}
+.wheel{width:240px;height:240px;border-radius:50%;border:6px solid #c8a44a;transition:transform 3.2s cubic-bezier(.2,.8,.2,1);background:conic-gradient(#1e2a3a 0 60deg,#2a1e2a 60deg 120deg,#1e2a3a 120deg 180deg,#2a1e2a 180deg 240deg,#1e2a3a 240deg 300deg,#2a1e2a 300deg 360deg);position:relative}
+.wheel span{position:absolute;left:50%;top:50%;font:600 10px "IBM Plex Mono",monospace;color:#f2e6c8;transform-origin:0 0;white-space:nowrap}
+.pin{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:18px solid #e0703f;margin-bottom:-6px;z-index:2}
+.spin{margin-top:12px;font:600 13px "IBM Plex Mono",monospace;background:#c8a44a;color:#120d05;border:0;padding:0 18px;min-height:44px;cursor:pointer}
+.spin[disabled]{opacity:.4;cursor:default}
+.out{margin-top:16px;min-height:3em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#e2e8f2}
+.phone{display:none;margin-top:14px;align-items:center;gap:12px;border:1px solid #2a3442;padding:12px;font:600 14px "IBM Plex Mono",monospace;color:#f2f6fa;background:#0f141c;cursor:pointer;width:100%;text-align:left;min-height:48px}
+.phone.on{display:flex;animation:bz .1s infinite}
+@keyframes bz{50%{transform:translateX(2px)}}
+.call{display:none;margin-top:14px;border-left:3px solid #c8a44a;padding:6px 0 6px 16px;font:18px/1.55 "Cormorant Garamond",serif;color:#efe6d6}
+.call.on{display:block;animation:rise .8s both}
+.call p{margin:.25em 0}
+</style>
+</head>
+<body data-mood="corporate">
+<main>
+<div class="top"><a href="wheel.html">← the other wheel</a><span>vol. V · Major Arcana · X Wheel of Fortune</span></div>
+<h1>Closing Arguments <span class="g">Against Chaos</span></h1>
+<p class="dim">Houston, late afternoon, twelve stories up. Erica Campbell’s office is a temple to control: glass walls, chrome, files indexed with obsessive precision, a teak desk paid for with her first full-equity bonus. Except the lines are blurring everywhere else.</p>
+
+<div class="office">
+<div class="mail"><div class="subj">RE: Motion</div>six weeks of arguments · late nights · one email<div class="denied">DENIED.</div>The ground gives another lurch under her ergonomic chair. The lurch is, technically, internal.</div>
+<div class="wheelbox"><div class="pin" aria-hidden="true"></div><div class="wheel" id="wheel" role="img" aria-label="A wheel of six things Erica can't control"></div><button type="button" class="spin" id="spin">spin the wheel</button></div>
+</div>
+<p class="out" id="out" aria-live="polite">This was the gamble, wasn’t it. The daily roll of the dice in the hermetically sealed halls of corporate law.</p>
+<button type="button" class="phone" id="phone">ALBERTO D. · incoming</button>
+<div class="call" id="call">
+<p>“Alberto.” “Eri. I need a favor.” “Tell me.”</p>
+<p>“I need you to look at a contract for me.” “Send it over.” “It’s not that kind of contract.”</p>
+<p>“Alberto. If this is about your brother, the answer is no.”</p>
+<p>“How did you know it was about Antonio.” “Because everything’s about Antonio with you.”</p>
+<p>“Antonio’s about to make a decision. I want to be in a position to help him after he makes it. Not before. Before, he wouldn’t take help.”</p>
+<p>“How much trouble is he in.” “Not yet enough.”</p>
+<p>“Send me what you have.” “Tonight?” “Tonight.”</p>
+<p>“Don’t thank me, Alberto. I haven’t done anything yet.” “You will.” “Maybe.”</p>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="justice.html" style="--r:-1deg">the next morning, the draft</a></li>
+<li><a href="chariot.html" style="--r:1deg">the decision Antonio makes</a></li>
+<li><a href="judgement.html" style="--r:-.5deg">the day she walks out early</a></li>
+<li><a href="wheel.html" style="--r:.5deg">the wheel of rooms</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const S = [
+    ['ALBERTO D.', 'He called twice yesterday. Once already this morning. He will call again before five. The pattern is the message. The pattern says I require you to be available.'],
+    ['THE PAINTER', 'The ex-NASA programmer turned painter of screaming canvases, calling at three AM about fractal consciousness. She still picks up. The picking up is a statement she is trying to figure out in real time.'],
+    ['PETROTEX', 'The settlement agreement on her monitor. Airtight. A masterpiece of legal architecture. Built to withstand challenge from any direction.'],
+    ['MRS. ROMERO', 'Mrs. Romero, clutching a photograph at the back of the courtroom. The brochure cropped her out four months later. It still rings, faintly, like a glass struck and waiting to crack.'],
+    ['THE BIRD', 'A single bird circling on a thermal twelve stories below. She watches it longer than she meant to. Eventually it peels away.'],
+    ['HER GUT', 'Logic dictates she cut ties. Her gut is staging a hostile takeover, filing motions her mind has not authorized. On present trends, her gut is going to win.']
+  ];
+  const w = document.getElementById('wheel');
+  S.forEach((s, i) => { const sp = document.createElement('span'); sp.textContent = s[0]; sp.style.transform = 'rotate(' + (i * 60 + 30 - 90) + 'deg) translate(28px,-5px)'; w.appendChild(sp); });
+  let rot = 0, spins = 0; const out = document.getElementById('out');
+  document.getElementById('spin').addEventListener('click', e => {
+    const b = e.currentTarget; b.disabled = true; spins++;
+    const pick = Math.floor(Math.random() * 6); rot += 1440 + (360 - (pick * 60 + 30)) - (rot % 360);
+    w.style.transform = 'rotate(' + rot + 'deg)';
+    setTimeout(() => {
+      out.textContent = S[pick][1]; b.disabled = false;
+      if (spins === 3) { out.textContent += ' Was that justice, exactly. Or was it the wheel.'; b.disabled = true; document.getElementById('phone').classList.add('on'); }
+    }, 3300);
+  });
+  document.getElementById('phone').addEventListener('click', e => {
+    e.currentTarget.classList.remove('on'); e.currentTarget.textContent = 'ALBERTO D. · connected';
+    out.textContent = 'She smooths her already immaculate jacket. The sharp-minded lawyer clicks back into place. Time to place her bet.';
+    document.getElementById('call').classList.add('on');
+    document.querySelector('.found').textContent = 'Not yet enough. → justice.html';
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

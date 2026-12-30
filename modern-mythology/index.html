@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Mythology | Chainlinkspiral Productions</title>
+<meta name="description" content="Modern Mythology: a literary metafiction visual novel told in ten volumes and assorted errata, from Chainlinkspiral Productions.">
+<meta name="theme-color" content="#0d0b10">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modern Mythology">
+<meta property="og:description" content="A literary metafiction visual novel told in ten volumes and assorted errata.">
+<meta property="og:image" content="https://chainlinkspiral.com/media/harmony-street.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/fonts.css">
+<!-- 87.9 · the moon is listening · sigils in static -->
+<style>
+:root{color-scheme:dark;--bg:#0d0b10;--bg2:#15121a;--ink:#ede3cf;--muted:#a39886;--line:#2c2632;--gold:#d4a74a;--rust:#e0703f;--green:#7fd39c;--fog:#8fb7cc;--plate:#1a1620;--shadow:rgba(0,0,0,.55)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0b10;--bg2:#15121a;--ink:#ede3cf;--muted:#a39886;--line:#2c2632;--gold:#d4a74a;--rust:#e0703f;--green:#7fd39c;--fog:#8fb7cc;--plate:#1a1620;--shadow:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--bg:#0d0b10;--bg2:#15121a;--ink:#ede3cf;--muted:#a39886;--line:#2c2632;--gold:#d4a74a;--rust:#e0703f;--green:#7fd39c;--fog:#8fb7cc;--plate:#1a1620;--shadow:rgba(0,0,0,.55)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;font-size:18px;line-height:1.6;background-image:radial-gradient(ellipse at 70% 0%,rgba(212,167,74,.12),transparent 55%),radial-gradient(ellipse at 0% 60%,rgba(143,183,204,.08),transparent 50%)}
+.sc{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 3px);animation:flick 6s steps(2) infinite}
+@keyframes flick{0%,92%,100%{opacity:.06}94%{opacity:.14}96%{opacity:.03}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glitch{0%,90%,100%{transform:none;text-shadow:none}91%{transform:translate(-3px,1px);text-shadow:3px 0 var(--rust),-3px 0 var(--fog)}93%{transform:translate(2px,-1px);text-shadow:-2px 0 var(--green),2px 0 var(--rust)}95%{transform:none;text-shadow:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.glitch{display:inline-block;animation:glitch 7s infinite}
+.ring{position:absolute;inset:-9%;width:118%;height:118%;pointer-events:none;animation:spin 90s linear infinite;opacity:.9}
+.ring text{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:3px;fill:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mood="drone">
+<header>
+<div style="max-width:1120px;margin:0 auto;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+<a href="../index.html" class="sc" style="color:var(--ink);text-decoration:none">&larr; Chainlinkspiral <span style="color:var(--gold)">Productions</span></a>
+<nav class="sc" style="display:flex;gap:18px;flex-wrap:wrap;font-size:11px"><a href="#game" style="color:var(--muted);text-decoration:none">From the game</a><a href="#volumes" style="color:var(--muted);text-decoration:none">Ten volumes</a><a href="#volume" style="color:var(--muted);text-decoration:none">Volumes V–VII</a><a href="#arcana" style="color:var(--muted);text-decoration:none">The spine</a><a href="#cast" style="color:var(--muted);text-decoration:none">Cast</a><a href="#vn" style="color:var(--muted);text-decoration:none">Visual novel</a></nav>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:64px 16px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center">
+<div>
+<p class="sc" style="margin:0 0 18px;color:var(--gold)">A cycle in ten volumes · a visual novel platform</p>
+<h1 style="margin:0;font-weight:400;font-size:clamp(46px,9vw,104px);line-height:.92;letter-spacing:-.02em">Modern<br><span class="glitch" style="font-style:italic;color:var(--gold)">Mythology</span></h1>
+<p style="margin:18px 0 0;font-style:italic;color:var(--muted);font-size:20px">a fiction by andy link</p>
+<p style="margin:26px 0 0;max-width:520px;font-size:21px">A literary metafiction visual novel told in ten volumes and assorted errata.</p>
+<p style="margin:12px 0 0;max-width:520px;font-size:19px;color:var(--muted)">A cycle that began as a book in 2010, now being built, card by card, into a playable visual novel.</p>
+<p style="margin:30px 0 0;font-style:italic;font-size:17px;border-left:2px solid var(--gold);padding-left:14px;color:var(--muted)">The cycle keeps turning. The wheel is the same wheel.<br>There is only the one wheel.</p>
+</div>
+<div style="position:relative;margin:8% 6%">
+<svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rp" d="M200,200 m-185,0 a185,185 0 1,1 370,0 a185,185 0 1,1 -370,0"/></defs><circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-opacity=".25" style="color:var(--gold)"/><circle cx="200" cy="200" r="172" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="2 6" style="color:var(--gold)"/><text><textPath href="#rp">0 FOOL · I MAGICIAN · II PRIESTESS · III EMPRESS · IV EMPEROR · V HIEROPHANT · VI LOVERS · VII CHARIOT · VIII STRENGTH · IX HERMIT · X WHEEL · XI JUSTICE · XII HANGED · XIII DEATH · XIV TEMPERANCE · XV DEVIL · XVI TOWER · XVII STAR · XVIII MOON · XIX SUN · XX JUDGEMENT · XXI WORLD ·</textPath></text></svg>
+<div style="position:relative;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--plate);box-shadow:0 24px 60px var(--shadow)">
+<div style="overflow:hidden;border-radius:3px"><img class="kb" src="img/cover-sharp.jpg" alt="Cover art for #/Sharp, volume four of Modern Mythology" width="1024" height="1280" style="display:block;width:100%;height:auto"></div>
+<p class="sc" style="margin:10px 4px 2px;color:var(--muted);font-size:10px">Cover plate · Vol. IV · #/Sharp</p>
+</div>
+</div>
+</div>
+</header>
+
+<div class="sc" aria-label="Signal ticker" style="overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#08070b;color:var(--gold);font-size:11px;white-space:nowrap">
+<div style="display:inline-block;padding:10px 0;animation:tick 60s linear infinite">◉ Now broadcasting on 87.9 · Harmony Creek Estates · NexCorp™ reminds residents the substations are perfectly safe · Graustark sinkhole status: patient · Smolvud fog advisory: indefinite · The Frog has finished his cigarette · Egretta meets Thursdays, 7:30, come around back · Slowsticks bought and sold, ask for Cale · Is your cat registered? · There is only the one wheel · ◉ Now broadcasting on 87.9 · Harmony Creek Estates · NexCorp™ reminds residents the substations are perfectly safe · Graustark sinkhole status: patient · Smolvud fog advisory: indefinite · The Frog has finished his cigarette · Egretta meets Thursdays, 7:30, come around back · Slowsticks bought and sold, ask for Cale · Is your cat registered? · There is only the one wheel · </div>
+</div>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:80px 16px}
+.band{border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.kick{margin:0 0 12px;color:var(--gold)}
+.h2{margin:0 0 18px;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.01em}
+.lede{max-width:700px;margin:0;color:var(--muted);font-size:19px}
+.vols{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.vol{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;border-left:4px solid var(--c,var(--gold))}
+.vol .n{font-size:28px;font-style:italic;color:var(--c,var(--gold));line-height:1}
+.vol h3{margin:8px 0 6px;font-size:20px;font-weight:400;line-height:1.2}
+.vol .st{color:var(--muted);font-size:10px}
+.vol.ahead{background:transparent;border-style:dashed;border-left-style:solid}
+.vol.final{border-color:var(--gold);box-shadow:0 10px 30px var(--shadow)}
+.vol{animation:rise .8s both}
+.vol:nth-child(2){animation-delay:.08s}.vol:nth-child(3){animation-delay:.16s}.vol:nth-child(4){animation-delay:.24s}.vol:nth-child(5){animation-delay:.32s}.vol:nth-child(6){animation-delay:.4s}.vol:nth-child(7){animation-delay:.48s}.vol:nth-child(8){animation-delay:.56s}.vol:nth-child(9){animation-delay:.64s}.vol:nth-child(10){animation-delay:.72s}
+.vol.final .n{animation:glitch 5s infinite;display:inline-block}
+a.n{text-decoration:none;display:inline-block}
+.vol.art{position:relative;overflow:hidden;isolation:isolate;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.vol.art::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;transition:transform 1.2s ease,filter .6s;filter:saturate(.8) brightness(.75)}
+.vol.art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,5,8,.05),rgba(6,5,8,.88) 78%)}
+.vol.art:hover::before{transform:scale(1.08);filter:saturate(1.05) brightness(.9)}
+.vol.art .st{color:var(--ink)}
+.kb{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-3%)}}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:12px;scrollbar-color:var(--gold) transparent}
+.strip figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--plate)}
+.strip .fr{overflow:hidden;aspect-ratio:4/3}
+.strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip img.px{image-rendering:pixelated}
+.strip figcaption{padding:10px 12px;font-size:10px;color:var(--muted)}
+.strip figcaption a{color:var(--muted);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.kb{animation:none}}
+</style>
+<section class="band" id="game">
+<div class="wrap">
+<p class="sc kick">From the game</p>
+<h2 class="h2">Built rooms, painted light</h2>
+<p class="lede">Scenes from the visual novel in progress: Harmony Creek Estates at dusk, Diego's room in the morning, the Pit Stop's back office, Dante's office on the river, and the town on the Magician's table.</p>
+<figure class="gamewide"><video muted loop playsinline preload="none" poster="../media/harmony-street.jpg" data-src="../media/harmony-street.mp4" aria-label="A slow walk down a wet suburban street at dusk, past a red SUV, sprinklers and the Harmony Creek water tower"></video><figcaption class="sc">Planned Community · Harmony Creek Estates</figcaption></figure>
+<div class="gamegrid">
+<figure><img src="../img/diego-room.jpg" alt="An unmade bed in warm morning light" loading="lazy"><figcaption class="sc">Planned Community · Diego's room</figcaption></figure>
+<figure><img src="../img/pit-stop-office.jpg" alt="A cramped back office, a man at a desk under a lamp" loading="lazy"><figcaption class="sc">Planned Community · The Pit Stop office</figcaption></figure>
+<figure><img src="../img/dante-office-window.jpg" alt="A wood-panelled office with a desk lamp and a rainy river view through tall windows" loading="lazy"><figcaption class="sc">Major Arcana · Dante's office</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="../media/magician-table.jpg" data-src="../media/magician-table.mp4" aria-label="A miniature town on the Magician's table, with D'Ambrosio's riverboat"></video><figcaption class="sc">Major Arcana · The Magician's table</figcaption></figure>
+</div>
+</div>
+</section>
+<style>
+#game .gamewide{margin:28px 0 0;border:1px solid var(--line);background:var(--plate)}
+#game video,#game img{width:100%;height:auto;display:block;object-fit:cover}
+#game .gamewide video{aspect-ratio:2.39/1}
+#game .gamegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+#game .gamegrid figure{margin:0;border:1px solid var(--line);background:var(--plate)}
+#game .gamegrid img,#game .gamegrid video{aspect-ratio:16/10}
+#game figcaption{padding:10px 12px;font-size:11px;color:var(--muted)}
+@media (max-width:900px){#game .gamegrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#game .gamegrid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
+var vs=document.querySelectorAll('#game video[data-src]');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(v.src)v.pause();});},{rootMargin:'200px'});
+vs.forEach(function(v){io.observe(v)});})();
+</script>
+<section class="band alt" id="volumes">
+<div class="wrap">
+<p class="sc kick">The cycle</p>
+<h2 class="h2">Ten volumes, seven so far</h2>
+<p class="lede">Modern Mythology runs from the 2010 book to a final tenth volume. Seven volumes exist now. SCUMM and Por Puesto are further along the road, and Drift Wood / ROFLCOPTR closes the cycle.</p>
+<ol class="vols">
+<li class="vol art" style="--img:url(img/vol-mm.jpg)"><span class="n">I</span><h3>Modern Mythology</h3><span class="sc st">2010</span></li>
+<li class="vol art" style="--img:url(img/cover-smallwood.jpg)"><a class="n" href="egretta.html" aria-label="II">II</a><h3>Small Wood Volumes</h3><span class="sc st">The Blue Heron</span></li>
+<li class="vol art" style="--img:url(img/cover-earthman.jpg)"><a class="n" href="pod.html" aria-label="III">III</a><h3>The Earthman Chronicles</h3></li>
+<li class="vol art" style="--img:url(img/cover-sharp.jpg)"><a class="n" href="scraps.html" aria-label="IV">IV</a><h3>#/Sharp</h3></li>
+<li class="vol art" style="--c:var(--rust);--img:url(img/vol-arcana-wheel.jpg)"><span class="n">V</span><h3>Major Arcana</h3><span class="sc st">Graustark</span></li>
+<li class="vol art" style="--c:var(--green);--img:url(img/vol-nexcorp.jpg)"><a class="n" href="nexcorp.html" aria-label="VI">VI</a><h3>Planned Community</h3><span class="sc st">Harmony Creek</span></li>
+<li class="vol art" style="--c:var(--fog);--img:url(img/lena-octopus-study.jpg)"><span class="n">VII</span><h3>Land of Milk &amp; Honey</h3><span class="sc st">Smolvud</span></li>
+<li class="vol ahead art" style="--c:var(--muted);--img:url(img/scumm-crab-dusk.jpg)"><a class="n" href="pier.html" aria-label="VIII">VIII</a><h3>SCUMM</h3><span class="sc st">Ahead</span></li>
+<li class="vol ahead art" style="--c:var(--muted);--img:url(img/vol-porpuesto.jpg)"><a class="n" href="puesto.html" aria-label="IX">IX</a><h3>Por Puesto</h3><span class="sc st">Ahead</span></li>
+<li class="vol final art" style="--img:url(img/vol-driftwood.jpg)"><a class="n" href="driftwood.html" aria-label="X">X</a><h3>Drift Wood / ROFLCOPTR</h3><span class="sc st">The final volume</span></li>
+</ol>
+<div class="strip" aria-label="Concept art plates">
+<figure><div class="fr"><img src="img/cover-smallwood.jpg" alt="A lighthouse on a dark shore, cover art for the Small Wood volumes" loading="lazy"></div><figcaption class="sc">Plate · Small Wood · the light on the point</figcaption></figure>
+<figure><div class="fr"><img src="img/cover-earthman.jpg" alt="A stone man wrapped in roots, cover art for the Earthman Chronicles" loading="lazy"></div><figcaption class="sc"><a href="pod.html">Plate · The Earthman Chronicles</a></figcaption></figure>
+<figure><div class="fr"><img class="px" src="img/scumm-crab-neon.jpg" alt="Pixel art of a roadside crab shack glowing in neon" loading="lazy"></div><figcaption class="sc"><a href="reader.html">Plate · SCUMM · the crab shack after dark</a></figcaption></figure>
+<figure><div class="fr"><img class="px" src="img/scumm-cabin.jpg" alt="Pixel art of a moonlit cabin under mountains" loading="lazy"></div><figcaption class="sc"><a href="tower.html">Plate · SCUMM · the road up</a></figcaption></figure>
+<figure><div class="fr"><img src="img/tv-film.jpg" alt="A grainy 1950s film still of a man watching his own double on a television" loading="lazy"></div><figcaption class="sc">Plate · interlude · the set is watching back</figcaption></figure>
+<figure><div class="fr"><img src="img/lena-octopus-study.jpg" alt="Watercolor study of an octopus in a tidepool with a crow on a post" loading="lazy"></div><figcaption class="sc"><a href="feather.html">Plate · Smolvud · Lena's study</a></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:80px 16px}
+.band{border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.kick{margin:0 0 12px;color:var(--gold)}
+.h2{margin:0 0 18px;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.01em}
+.lede{max-width:700px;margin:0;color:var(--muted);font-size:19px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
+.act{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:26px 24px;border-top:4px solid var(--c)}
+.act .num{color:var(--c)}
+.act h3{margin:8px 0 2px;font-size:28px;font-weight:400}
+.act .place{margin:0 0 14px;font-style:italic;color:var(--muted)}
+.act p{margin:0 0 10px}
+.act .meta{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:11px}
+.between{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.between div{border:1px dashed var(--line);border-radius:6px;padding:18px 20px;color:var(--muted)}
+.between b{color:var(--ink);font-weight:600}
+</style>
+<section class="band" id="volume">
+<div class="wrap">
+<p class="sc kick">Volumes V, VI and VII</p>
+<h2 class="h2">Three volumes, one tarot spread</h2>
+<p class="lede">Built like a tarot spread laid across three coastlines. You do not need to have read the earlier volumes. You will catch most of what matters by the time the Frog finishes his cigarette.</p>
+<div class="acts">
+<article class="act" style="--c:var(--rust)">
+<span class="sc num">Volume V</span>
+<h3>Major Arcana</h3>
+<p class="place">Graustark, Texas / Louisiana</p>
+<p>A sluggish river, a sinkhole that tried to swallow the town, and a riverboat restaurant called D'Ambrosio's. Twenty-two chapters for twenty-two cards, starting with The Fool, because everything begins with The Fool.</p>
+<p class="sc meta">22 chapters · Each opens with a card splash page</p>
+</article>
+<article class="act" style="--c:var(--green)">
+<span class="sc num">Volume VI</span>
+<h3>Planned Community</h3>
+<p class="place">Harmony Creek Estates, Texas</p>
+<p>A NexCorp™ subdivision where the lawns are too green and the substations hum into your molars. Sam Miller's boyfriend vanishes. The cards are no longer the spine. They are the weather.</p>
+<p class="sc meta">23 chapters · Screenplay headers creep onto the page · <a href="harmony.html">6:12 AM, Sunday</a></p>
+</article>
+<article class="act" style="--c:var(--fog)">
+<span class="sc num">Volume VII</span>
+<h3>Land of Milk &amp; Honey</h3>
+<p class="place">Smolvud, Oregon</p>
+<p>Fog off the Pacific that stays. Kai, Lena and Finn, trailed by a ferret, an octopus and a crow. The crow has been waiting a long time. By Archetypal Bleed-Through, the characters notice the cards themselves.</p>
+<p class="sc meta">23 chapters · The New Triumvirate</p>
+</article>
+</div>
+<div class="between">
+<div><b>Two Frequency Interludes</b> sit between these three volumes: the noise the broadcasts make against each other when no character is in the room.</div>
+<div><b>The Codex</b> closes Volume VII: people, places and shared vocabulary. Use it the way you would use a save file.</div>
+</div>
+</div>
+</section>
+
+<style>
+.spine{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:40px}
+.card{position:relative;background:var(--plate);border:1px solid var(--line);border-radius:8px;padding:16px 14px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);border-radius:5px;pointer-events:none}
+.card .rn{font-size:22px;color:var(--gold);font-style:italic}
+.card .nm{font-size:10px;margin:6px 0 4px;color:var(--ink)}
+.card .ti{font-size:14px;line-height:1.3;color:var(--muted);font-style:italic}
+.card.big{border-color:var(--gold)}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px var(--shadow);border-color:var(--gold)}
+a.card{text-decoration:none;color:inherit}
+.card.moon .ti{animation:glitch 4s infinite}
+.card.moon:hover,.card.moon:focus-visible{border-color:var(--fog);box-shadow:0 0 0 1px var(--fog),0 0 40px rgba(143,183,204,.35)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{margin-top:28px;max-width:760px;color:var(--muted)}
+</style>
+<section class="band alt" id="arcana">
+<div class="wrap">
+<p class="sc kick">The tarot spine</p>
+<h2 class="h2">Twenty-two cards. Twenty-two chapters.</h2>
+<p class="lede">In Major Arcana, the twenty-two cards are the architecture. Each card is matched to a character, or to a configuration of characters, and each chapter opens on a splash page written for two audiences at once: the reader, and the visual novel design team.</p>
+<div class="spine">
+<div class="card big"><span class="rn">0</span><div><p class="sc nm">The Fool</p><p class="ti">Between Acts</p></div></div>
+<a class="card" href="demon.html" style="text-decoration:none;color:inherit" aria-label="The Magician, Cathedral of Rust and Code"><span class="rn">I</span><div><p class="sc nm">The Magician</p><p class="ti">Cathedral of Rust and Code</p></div></a>
+<div class="card"><span class="rn">II</span><div><p class="sc nm">The High Priestess</p><p class="ti">Exit Through the Gift Shop</p></div></div>
+<div class="card"><span class="rn">III</span><div><p class="sc nm">The Empress</p><p class="ti">Static Bloom</p></div></div>
+<div class="card"><span class="rn">IV</span><div><p class="sc nm">The Emperor</p><p class="ti">Thicker Than Water, Slower Than Time</p></div></div>
+<div class="card"><span class="rn">V</span><div><p class="sc nm">The Hierophant</p><p class="ti">Sweaty Sunday Sermonettes</p></div></div>
+<div class="card"><span class="rn">VI</span><div><p class="sc nm">The Lovers</p><p class="ti">Sanctuary on Cursed Ground</p></div></div>
+<div class="card"><span class="rn">VII</span><div><p class="sc nm">The Chariot</p><p class="ti">Two Horses, One Wreck</p></div></div>
+<div class="card"><span class="rn">VIII</span><div><p class="sc nm">Strength</p><p class="ti">The Ouroboros in the Ashtray</p></div></div>
+<div class="card"><span class="rn">IX</span><div><p class="sc nm">The Hermit</p><p class="ti">Labyrinth of Scrawled Echoes</p></div></div>
+<div class="card"><span class="rn">X</span><div><p class="sc nm">Wheel of Fortune</p><p class="ti">Closing Arguments Against Chaos</p></div></div>
+<div class="card"><span class="rn">XI</span><div><p class="sc nm">Justice</p><p class="ti">Scales Already Shattered</p></div></div>
+<div class="card"><span class="rn">XII</span><div><p class="sc nm">The Hanged Man</p><p class="ti">Gravity is Optional After Midnight</p></div></div>
+<div class="card"><span class="rn">XIII</span><div><p class="sc nm">Death</p><p class="ti">Walpurgisnacht in Ward C</p></div></div>
+<div class="card"><span class="rn">XIV</span><div><p class="sc nm">Temperance</p><p class="ti">The Moderate Temperature of Tuesday</p></div></div>
+<div class="card"><span class="rn">XV</span><div><p class="sc nm">The Devil</p><p class="ti">Gumbo Limbo</p></div></div>
+<div class="card"><span class="rn">XVI</span><div><p class="sc nm">The Tower</p><p class="ti">Evangeline in Render Queue</p></div></div>
+<div class="card"><span class="rn">XVII</span><div><p class="sc nm">The Star</p><p class="ti">Glass Skin and Obsidian Ink</p></div></div>
+<a class="card moon" href="signal.html" aria-label="The Moon, Sigils in Static"><span class="rn">XVIII</span><div><p class="sc nm">The Moon</p><p class="ti">Sigils in Static</p></div></a>
+<div class="card"><span class="rn">XIX</span><div><p class="sc nm">The Sun</p><p class="ti">Pattern Recognition in Dust Motes</p></div></div>
+<div class="card"><span class="rn">XX</span><div><p class="sc nm">Judgement</p><p class="ti">The Stillness Breaks / The Sound Arrives</p></div></div>
+<div class="card big"><span class="rn">XXI</span><div><p class="sc nm">The World</p><p class="ti">Frog Knows Best, Mostly</p></div></div>
+</div>
+<p class="note">The Suits (Wands, Cups, Swords, Pentacles) are held in reserve. Major Arcana uses the trumps. The everyday cards come later, and the everyday cards, in this mythology, are where the trouble really starts.</p>
+</div>
+</section>
+
+<style>
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.who{position:relative;background:var(--plate);border:1px solid var(--gold);border-radius:10px;overflow:hidden;transition:transform .5s,box-shadow .5s}
+.who::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:7px;pointer-events:none}
+.who:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 50px var(--shadow)}
+.who .ph{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,var(--hue,#3a2a12),transparent 70%),#0b0a0e}
+.who .ph::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,230,170,.18) 50%,transparent 60%);transform:translateX(-60%);transition:transform 1.1s}
+.who:hover .ph::after{transform:translateX(60%)}
+.who .ini{font-size:clamp(90px,14vw,140px);font-style:italic;line-height:1;color:var(--gold);text-shadow:0 0 30px rgba(212,167,74,.35)}
+.who .num{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;color:var(--muted)}
+.who .tx{padding:18px 20px 22px}
+.who a{color:inherit}
+.who .tag{color:var(--gold);font-size:10px}
+.who h3{margin:6px 0 6px;font-weight:400;font-size:24px}
+.who p{margin:0;color:var(--muted);font-size:16px}
+.roll{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}
+.roll p{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+.roll b{color:var(--ink);font-weight:600}
+</style>
+<section class="band" id="cast">
+<div class="wrap">
+<p class="sc kick">Dramatis personae</p>
+<h2 class="h2">Who the cards are wearing</h2>
+<p class="lede">Three faces from the volume's quick-reference cast, dealt face up.</p>
+<div class="cast">
+<article class="who" style="--hue:#1f4a2c"><div class="ph" aria-hidden="true"><span class="sc num">VI · THE LOVERS' DAUGHTER</span><span class="ini">S</span></div><div class="tx"><span class="sc tag">Vol. VI · Harmony Creek</span><h3>Sam Miller</h3><p>The protagonist. Inmate of paradise. Her father is the face of NexCorp Security Solutions™, and he knows where Diego is.</p></div></article>
+<article class="who" style="--hue:#5a2a1c"><div class="ph" aria-hidden="true"><span class="sc num">VI · THE LOVERS</span><span class="ini">M</span></div><div class="tx"><span class="sc tag">Vol. V · VI · The Lovers</span><h3>Mackenzie Roberts</h3><p>With Philip, the volume's emotional baseline. Their sourdough starter is possibly sentient.</p></div></article>
+<article class="who" style="--hue:#1c2f4a"><div class="ph" aria-hidden="true"><span class="sc num">XVIII · THE MOON</span><span class="ini">D</span></div><div class="tx"><span class="sc tag">Off-page · Cross-volume</span><h3><a href="tower.html" style="text-decoration:none">Dickens Dean</a></h3><p>The voice in the humid air. The signature on the shadow-code. Father of Aria Moreau. Off-page here; central to the next.</p></div></article>
+</div>
+<div class="roll">
+<p><b>John Frank.</b> The Fool. Grad student, late-night waiter, witness. Carries a notebook everywhere.</p>
+<p><b>Frasier Temple.</b> The Magician. Architect of decay. Lives in a warehouse. Builds Demons.</p>
+<p><b>Nicola Greer / Aria Moreau.</b> The Empress. Two consciousnesses in one skin.</p>
+<p><b>Quentin Paul.</b> The Hierophant. Witnessed; never seen from inside.</p>
+<p><b>Maya.</b> Cosmic Comics clerk. Builds the secret history that holds the volume together.</p>
+<p><b><a href="smolvud.html" style="color:inherit;text-decoration:none">Kai, Lena, Finn.</a></b> The New Triumvirate of Smolvud: ferret, octopus, crow.</p>
+<p><b>The Frog.</b> Four feet tall. Cork hat. Voice like rocks in a tumble dryer. The same Frog, both volumes.</p>
+<p><b>Mrs. Gable.</b> Retired librarian. Knows everything. Has been waiting for someone to ask.</p>
+</div>
+</div>
+</section>
+
+<style>
+.vn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:start;margin-top:40px}
+.splash{background:var(--plate);border:1px solid var(--gold);border-radius:6px;padding:28px 26px;position:relative}
+.splash::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+.splash .rn{font-size:46px;font-style:italic;color:var(--gold);line-height:1}
+.splash h3{margin:6px 0 2px;font-weight:400;font-size:26px}
+.splash .sub{margin:0 0 14px;font-style:italic;color:var(--muted)}
+.splash .q{margin:0 0 18px;font-size:18px}
+.splash dl{margin:0}
+.splash dt{color:var(--gold);font-size:10px;margin-top:14px}
+.splash dd{margin:4px 0 0;color:var(--muted);font-size:15px}
+.prop{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#cfcfcf}
+.prop img{width:100%;height:auto}
+.cap{margin:10px 2px 0;color:var(--muted);font-size:10px}
+.prog{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.prog div{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--plate)}
+.prog b{display:block;font-weight:400;font-size:20px}
+.prog span{color:var(--muted);font-size:15px}
+</style>
+<section class="band alt" id="vn">
+<div class="wrap">
+<p class="sc kick">Pre-text for the visual novel</p>
+<h2 class="h2">Every splash page is a production plate</h2>
+<p class="lede">The book is written to become the game. Each card carries its symbolism, palette and interface notes, so the page and the playable scene grow from the same source.</p>
+<div class="vn">
+<div class="splash">
+<span class="rn">I</span>
+<h3>The Magician</h3>
+<p class="sub">Cathedral of Rust and Code · POV Frasier Temple</p>
+<p class="q">“Wakey wakey, eggs and bakey. Reality subroutine glitching.”</p>
+<dl>
+<dt class="sc">Symbolism · imagery · palette</dt>
+<dd>Soldering iron as wand. Salvaged motherboards as altar. Demons as familiars. Bomber jacket. Burnt sugar. Ozone.</dd>
+<dt class="sc">VN design notes</dt>
+<dd>Workshop scene with branching dialogue with the Demons. A Demon HUD presence persists in later Frasier scenes. Rust orange, electric green, fluorescent flicker.</dd>
+</dl>
+</div>
+<div>
+<div class="prop" style="background:#000"><img class="kb" src="img/tv-film.jpg" alt="A grainy 1950s film still of a man watching his own double on a television" width="1400" height="785" loading="lazy"></div>
+<p class="sc cap">Mood plate · the screen that watches back</p>
+</div>
+</div>
+<div class="prog">
+<div><b>Character sheets</b><span>Front, side and back views for the cast</span></div>
+<div><b>Voice files</b><span>Recorded voice work for the characters</span></div>
+<div><b>Godot builds</b><span>Playable prototype builds in progress</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.v1{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.verse{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.45;font-style:italic;border-left:2px solid var(--gold);padding-left:20px}
+.verse small{display:block;margin-top:14px;font-style:normal;color:var(--muted)}
+</style>
+<section class="band" id="volume-one">
+<div class="wrap v1">
+<div>
+<p class="sc kick">Upstream of everything</p>
+<h2 class="h2">Volume One, 2010</h2>
+<p class="lede">The original book: Faust, Wagner and Jacob, the first Triumvirate, and the first declaration about the Land of Milk and Honey. Their bargains echo through everything that follows.</p>
+</div>
+<p class="verse">A moment ago<br>I was debating<br>whether or not to begin<br>and here I am<br>starting something I should never finish.<small class="sc">The Writer · Introduction, Volume One</small></p>
+</div>
+</section>
+
+<style>
+.end{border-top:1px solid var(--line);background:var(--bg2)}
+.end .wrap{text-align:center;padding:72px 16px}
+.end p{margin:0}
+.foot{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--muted);font-size:10px}
+</style>
+<section class="end">
+<div class="wrap">
+<p class="sc" style="color:var(--gold)">Chainlinkspiral Productions</p>
+<p style="margin-top:16px;font-size:clamp(24px,4vw,36px);font-style:italic">The volume does not end. It pauses, and takes a breath.</p>
+<p class="sc" style="margin-top:26px"><a href="../index.html" style="color:var(--muted)">Chainlinkspiral Productions home</a></p>
+</div>
+</section>
+<footer class="foot sc">Modern Mythology © 2010 Andy Link · Chainlinkspiral Productions <a href="signal.html" title="87.9" style="color:var(--line);text-decoration:none">◉</a></footer>
+<link rel="stylesheet" href="arg-ui.css">
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

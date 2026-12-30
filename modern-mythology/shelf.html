@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The card catalog</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Mrs. Gable's library card catalog, drawn as paper index cards with stamps and pencil notes. The visitor finds the pattern in the overdue cards and types it into a door.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:32px}
+.ic{position:relative;background:var(--paper);color:var(--paperink);font-family:"Special Elite","IBM Plex Mono",monospace;font-size:15px;padding:18px 18px 22px;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.6);background-image:repeating-linear-gradient(transparent 0 25px,rgba(60,90,160,.18) 25px 26px);transform:rotate(var(--r,0deg));transition:transform .25s;animation:rise .6s both}
+.ic:hover{transform:rotate(0) translateY(-6px)}
+.ic::before{content:"";position:absolute;left:50%;bottom:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg)}
+.ic .no{font-size:12px;opacity:.7}
+.ic h2{font-size:17px;margin:8px 0 10px;font-weight:400;line-height:1.35}
+.ic .pen{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:#3d4a8a}
+.stamp{position:absolute;top:14px;right:10px;border:3px double #b3261e;color:#b3261e;font:700 13px "IBM Plex Mono",monospace;padding:2px 8px;transform:rotate(-12deg);opacity:.85;letter-spacing:.1em}
+.who{display:flex;gap:18px;align-items:flex-start;margin-top:20px;flex-wrap:wrap}
+.who p{margin:0;flex:1 1 300px}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>public library · catalog drawer G</span></div>
+<h1>The <span class="g">card catalog</span></h1>
+<div class="who"><p class="dim">Mrs. Gable, retired, still comes in on Thursdays. She knows everything. She has been waiting for someone to ask. When you do, she slides one drawer open and says nothing at all.</p></div>
+<div class="drawer">
+<article class="ic" style="--r:-1.5deg"><span class="stamp">OVERDUE</span><span class="no">333.33 HAR</span><h2><a href="nexcorp.html" style="color:inherit">Harmony Creek Estates: covenants, conditions and restrictions</a></h2><p class="pen">borrower: illegible</p></article>
+<article class="ic" style="--r:1deg;animation-delay:.1s"><span class="no">641.5 DAM</span><h2>Gumbo limbo: house recipes of D'Ambrosio's riverboat</h2><p class="pen">water damage, back cover</p></article>
+<article class="ic" style="--r:-.5deg;animation-delay:.2s"><span class="stamp">OVERDUE</span><span class="no">621.3 TEM</span><h2><a href="demon.html" style="color:inherit">Uncatalogued schematics, one warehouse, Graustark. Donor: F. Temple</a></h2><p class="pen">do not plug anything in</p></article>
+<article class="ic" style="--r:1.5deg;animation-delay:.3s"><span class="no">791.4 LIM</span><h2>Whispers from the Liminal</h2><p class="pen">award winner, 2022</p></article>
+<article class="ic" style="--r:-1deg;animation-delay:.4s"><span class="stamp">OVERDUE</span><span class="no">551.4 GRA</span><h2>Minutes of the Graustark Sinkhole Committee</h2><p class="pen">it was patient. we were not.</p></article>
+<article class="ic" style="--r:-.6deg;animation-delay:.45s"><span class="no">070.5 EGR</span><h2><a href="egretta.html" style="color:inherit">Egretta Society newsletter, bound volume, 1971 to present</a></h2><p class="pen">reference only. ask about Thursdays.</p></article>
+<article class="ic" style="--r:1.2deg;animation-delay:.48s"><span class="no">813.5 EAR</span><h2><a href="pod.html" style="color:inherit">The Earthman Chronicles, a complete novel, 25 cents</a></h2><p class="pen">pages 401 to 403 missing. returned anyway.</p></article>
+<article class="ic" style="--r:.8deg;animation-delay:.5s"><span class="no">597.8 FRO</span><h2>A field guide to the frogs of the Gulf Coast</h2><p class="pen">he is not in here. he would want you to know that.</p></article>
+</div>
+<p class="dim" style="margin-top:36px">A note is clipped to the front of the drawer, in her hand: <span style="color:var(--ink)">“I only worry about what never came back. Read those from the top, first letters, and listen for what lives under the lawns.”</span></p>
+<form class="door" data-h="04fb78ddc42ed5b74614607666e7180ed3c1e87c2ba111484386965dfd0c1bda">
+<label for="word">WHAT DO YOU HEAR?</label>
+<div class="row"><input id="word" name="word" autocomplete="off" spellcheck="false" placeholder="one word"><button type="submit">Ask her</button></div>
+<output aria-live="polite"></output>
+</form>
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="egretta.html" style="--r:1deg">what happens in the back room?</a></li>
+<li><a href="nexcorp.html" style="--r:-1deg">who wrote the covenants?</a></li>
+<li><a href="feather.html" style="--r:.5deg">what falls out of old books?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substation 7 log</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: a maintenance log from a substation in the fictional Harmony Creek Estates, with pulsing rings and one encoded entry. The visitor decodes the entry and types the answer into a door.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+:root{--ink:#c9f5d4;--dim:#5f8a6c}
+.core{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:32px auto}
+.core i{position:absolute;inset:0;border:1px solid #7fd39c;border-radius:50%;animation:pulse 3s ease-out infinite;opacity:0}
+.core i:nth-child(2){animation-delay:1s}.core i:nth-child(3){animation-delay:2s}
+.core b{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle,#c9f5d4,#7fd39c 40%,transparent 70%);animation:hum .12s linear infinite alternate}
+@keyframes pulse{from{transform:scale(.3);opacity:.9}to{transform:scale(1);opacity:0}}
+@keyframes hum{to{transform:scale(1.04)}}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:20px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td:first-child{color:var(--dim);white-space:nowrap;width:1%}
+.enc{color:var(--gold);overflow-wrap:anywhere}
+</style>
+</head>
+<body data-mood="hum">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>NexCorp™ Security Solutions · Harmony Creek Estates · substation 7 · fictional</span></div>
+<h1>Substation <span class="g">7</span></h1>
+<p class="dim cur">maintenance log. the lawns are green because of us. you are welcome.</p>
+<div class="core" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<table>
+<tr><td>02:11</td><td>Load nominal. Residents report humming in molars. Advised hydration.</td></tr>
+<tr><td>02:47</td><td>Second resident reports the same. Advised second hydration.</td></tr>
+<tr><td>03:03</td><td>Unscheduled packet on relay. Origin unknown. Signature: <a href="tower.html">D.D.</a></td></tr>
+<tr><td>03:03</td><td class="enc">VGhlIGZyb2cga25vd3MgdGhlIHdheTogV0hFRUw=</td></tr>
+<tr><td>03:04</td><td>Packet deleted. Packet present. Packet deleted.</td></tr>
+<tr><td>03:11</td><td>Same-frequency packet logged on a node in Graustark. <a href="demon.html">Pacific spillover</a> suspected. Not our department.</td></tr>
+<tr><td>03:19</td><td>Something four feet tall in a cork hat seen at the perimeter fence. Smoking. Did not respond to security. Security did not respond to it.</td></tr>
+<tr><td>04:00</td><td class="hot">Log rotated by order of management. Nothing happened tonight.</td></tr>
+</table>
+<p class="dim" style="margin-top:28px">Scrawled on the panel door, in marker: <span style="color:var(--ink)">D.D. never writes in plain text. He has sixty-four ways to say anything.</span></p>
+<form class="door" data-h="ba59926159d2aa256eb8739b8da7e2b574b960e1202c6d624cbe981cef996c91">
+<label for="word">WHERE DOES THE FROG POINT?</label>
+<div class="row"><input id="word" name="word" autocomplete="off" spellcheck="false" placeholder="one word"><button type="submit">Follow</button></div>
+<output aria-live="polite"></output>
+</form>
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="tower.html" style="--r:-1deg">who signs as D.D.?</a></li>
+<li><a href="nexcorp.html" style="--r:1deg">who says the hum is normal?</a></li>
+<li><a href="reader.html" style="--r:-.5deg">what else hums in B-flat?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

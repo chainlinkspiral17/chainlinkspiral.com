@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive of Echoes</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game for volume VIII, SCUMM: the Archive of Echoes, a living library behind a purple door where three voices, the Collector, the Analyst and the Dreamer, answer questions and a pulsing book shows every refresh of the SCUMM engine, from the Dickensian Era through the Flood and Collapse to Graustark, Smolvud and Harmony Creek.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.hall{position:relative;margin-top:24px;height:260px;overflow:hidden;border:1px solid #2b2140;background:radial-gradient(ellipse at 50% 100%,rgba(185,162,230,.35),transparent 60%),#07060c}
+.shelf{position:absolute;bottom:0;width:18%;display:flex;flex-direction:column;gap:6px;padding:6px}
+.shelf i{display:block;height:8px;background:linear-gradient(90deg,var(--a),transparent);opacity:.5;animation:breathe var(--d) ease-in-out infinite}
+@keyframes breathe{50%{opacity:.95}}
+.book{position:absolute;left:50%;bottom:40px;width:120px;height:84px;margin-left:-60px;border-radius:4px;background:linear-gradient(135deg,#efe4cc,#b9a2e6);box-shadow:0 0 40px #b9a2e6,0 0 90px rgba(185,162,230,.6);animation:pulse 3s ease-in-out infinite;display:grid;place-items:center;cursor:pointer;border:0}
+.book svg{width:46px;height:46px}
+@keyframes pulse{50%{box-shadow:0 0 70px #ffef9f,0 0 140px rgba(185,162,230,.9)}}
+.voices{margin-top:20px;display:grid;gap:10px}
+.voice{padding:12px 14px;border-left:3px solid var(--c);background:rgba(255,255,255,.03);animation:rise .5s both}
+.voice b{display:block;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--c)}
+.voice span{font:19px/1.45 "Cormorant Garamond",serif}
+.ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ask button{font:600 13px "IBM Plex Mono",monospace;background:#120f1c;color:#b9a2e6;border:1px solid #3a2e5c;padding:10px 14px;min-height:44px;cursor:pointer}
+.ask button[disabled]{opacity:.35;cursor:default}
+.loops{margin-top:36px;display:none}
+.loops.on{display:block}
+.loop{position:relative;padding:14px 16px 14px 42px;border-left:2px dashed #3a2e5c;margin-left:12px;animation:rise .5s both}
+.loop::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.loop h3{margin:0;font:400 24px "Cormorant Garamond",serif;color:var(--c)}
+.loop .p{font:600 11px "IBM Plex Mono",monospace;color:var(--dim);letter-spacing:.1em}
+.loop p{margin:6px 0 0}
+.loop.flood h3{animation:glitch 3s infinite}
+</style>
+</head>
+<body data-mood="hum">
+<main>
+<div class="top"><a href="pier.html">← Pier 7</a><span>vol. VIII · SCUMM · behind the purple door</span></div>
+<h1>Archive of <span class="g">Echoes</span></h1>
+<p class="dim">Towering shelves, glowing tomes, a smell of ozone and burnt sugar fading into old paper. On a crystal pedestal, one book pulses.</p>
+
+<div class="hall" aria-hidden="true">
+<div class="shelf" style="left:2%;height:92%"></div><div class="shelf" style="left:20%;height:70%"></div><div class="shelf" style="right:20%;height:74%"></div><div class="shelf" style="right:2%;height:96%"></div>
+</div>
+<button type="button" class="book" id="book" aria-label="Touch the pulsing book" style="position:relative;display:grid;margin:-110px auto 40px;left:auto;bottom:auto"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24m0-2a2 2 0 1 1 0 4a5 5 0 1 1 0-10a9 9 0 1 1 0 18a13 13 0 1 1 0-26a17 17 0 1 1 0 34" fill="none" stroke="#3a2e5c" stroke-width="2.5"/></svg></button>
+
+<div class="ask" role="group" aria-label="Ask the voices">
+<button type="button" data-q="who">Who are you?</button>
+<button type="button" data-q="where">What is this place?</button>
+<button type="button" data-q="name">How do you know my name?</button>
+<button type="button" data-q="want">What do you want me to do?</button>
+<button type="button" data-q="gaunt" disabled>Who is the Gaunt Man?</button>
+</div>
+<div class="voices" id="voices" aria-live="polite"></div>
+
+<section class="loops" id="loops" aria-label="Every refresh of the engine">
+<h2 class="mh">the book opens: every refresh</h2>
+<div class="loop" style="--c:#e0703f"><span class="p">PRE-COLLAPSE</span><h3>The Dickensian Era</h3><p>The first SCUMM. A gas-lit Victorian city built by Dickens N. Dean out of his own anxieties, where destinies felt pre-written. His daughter Aria, half from outside, was a bridge the system was never supposed to allow.</p></div>
+<div class="loop flood" style="--c:#8fb7cc"><span class="p">THE INTERREGNUM</span><h3>The Flood, the Collapse</h3><p>A vulnerability, a Flood, and the world goes under. Not erased. What's left behind is sediment, and every refresh after is built on it.</p></div>
+<div class="loop" style="--c:#7fd39c"><span class="p">POST-COLLAPSE</span><h3>Graustark</h3><p>A town of artists and poets made from the ruins. The Liar King rewrites the past. Frasier Temple builds <a href="demon.html">Demons</a>. A waitress writes <a href="labyrinth.html">poems on the walls</a>.</p></div>
+<div class="loop" style="--c:#c7e06a"><span class="p">CONCURRENT · LATER</span><h3>Smolvud</h3><p>An <a href="smolvud.html">Oregon coast town</a> where the digital and the natural leak into each other. The Static Blight. Kai, Lena and Finn.</p></div>
+<div class="loop" style="--c:#6aa7ff"><span class="p">PRESENT DAY</span><h3>Harmony Creek Estates</h3><p>The tightest refresh. <a href="nexcorp.html">NexCorp</a> runs the weather and the Cohesion Score, and under everything runs <a href="hum.html">the Hum</a>, the sound of the system working.</p></div>
+<div class="loop" style="--c:#b9a2e6"><span class="p">NOW</span><h3>Coos Bay · Loop 1</h3><p>Ariaster, the latest dream. Generate novel data. Perturb the recursion. Find the primary anomaly.</p></div>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="pier.html" style="--r:1deg">return to the threshold</a></li>
+<li><a href="shelf.html" style="--r:-1deg">another shelf, another book</a></li>
+<li><a href="wheel.html" style="--r:.5deg">the loops turn on a wheel</a></li>
+<li><a href="tower.html" style="--r:-.5deg">who hunches over the terminal?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const v = document.getElementById('voices');
+  const C = ['THE COLLECTOR', '#d4a74a'], A = ['THE ANALYST', '#8fb7cc'], D = ['THE DREAMER', '#b9a2e6'];
+  const ans = {
+    who: [[C, 'We are the echoes. The residue. The keepers of what was and what might be rendered.']],
+    where: [[A, 'This is the Archive of Echoes. The repository of all iterative possibilities within this particular SCUMM construct.'], [D, 'And you, Ariaster, are the latest dream. The current protagonist in a narrative that endlessly seeks its resolution.']],
+    name: [[A, 'Your designation is embedded within the current build. It is the label attached to this particular instance.'], [D, 'It is the name that calls to the narrative, Ariaster. A key, if you will, to unlocking deeper chambers within this dream.']],
+    want: [[C, 'Your purpose here is to generate novel data. To perturb the established recursion.'], [A, 'You are to identify the primary anomaly within the current loop sequence.'], [D, 'You must unravel the patterns, however unpleasant the thread. For only by breaking the mold can a new cycle truly begin.']],
+    gaunt: [[C, 'A potent anchor. The flotsam he gathers... it destabilizes the render.'], [A, 'He introduces external variables. Objects from non-sequential loops, or even... unrendered space.'], [D, 'Return to the threshold, Ariaster. The one from which you came.']]
+  };
+  const asked = new Set();
+  const speak = list => { v.innerHTML = ''; list.forEach(([w, t], i) => { const d = document.createElement('div'); d.className = 'voice'; d.style.cssText = '--c:' + w[1] + ';animation-delay:' + (i * .5) + 's'; d.innerHTML = '<b>' + w[0] + '</b><span>' + t + '</span>'; v.appendChild(d); }); };
+  speak([[C, 'A new inquiry. So soon after the last transition.'], [A, 'Query: what is the nature of this current iteration?'], [D, 'Another ripple in the deep stream. A familiar pattern, perhaps, with a fresh variable.']]);
+  document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click', () => {
+    speak(ans[b.dataset.q]); asked.add(b.dataset.q);
+    if (asked.has('want')) document.querySelector('[data-q=gaunt]').disabled = false;
+  }));
+  document.getElementById('book').addEventListener('click', () => {
+    const l = document.getElementById('loops');
+    if (!l.classList.contains('on')) { l.classList.add('on'); speak([[C, 'The primary anomaly resonates.'], [D, 'The threads of the dream now point to their disruptive source.']]); dispatchEvent(new CustomEvent('mm-door', { detail: true })); }
+    l.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.querySelectorAll('.shelf').forEach(s => { for (let i = 0; i < 22; i++) { const x = document.createElement('i'); x.style.cssText = '--a:' + ['#b9a2e6', '#ffef9f', '#8fb7cc', '#7fd39c'][i % 4] + ';--d:' + (2 + Math.random() * 4).toFixed(1) + 's;width:' + (40 + Math.random() * 60) + '%'; s.appendChild(x); } });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

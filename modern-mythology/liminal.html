@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whispers from the Liminal</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the archived website of Elicia Duchane's cult web series Whispers from the Liminal, with captures from each season, the Cartographer's Compass episode with Anya, the unfinished choose-your-own-adventure episode, the fan board and the final hosting notice.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.wb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;padding:8px;border:1px solid #2b2140;background:#0c0a12;font-size:12px}
+.wb b{color:#b9a2e6;letter-spacing:.12em;margin-right:6px}
+.wb button{font:600 12px "IBM Plex Mono",monospace;background:#120f1c;color:#cfc3ea;border:1px solid #3a2e5c;padding:8px 10px;min-height:40px;cursor:pointer}
+.wb button[aria-pressed=true]{background:#b9a2e6;color:#0c0a12}
+.site{position:relative;margin-top:10px;border:1px solid #2b2140;background:#050407;overflow:hidden;min-height:420px}
+.site .chrome{font-size:11px;color:#7c6f99;padding:6px 10px;border-bottom:1px solid #1c1628;display:flex;justify-content:space-between;gap:8px}
+.cap{display:none;padding:20px 18px 26px;animation:rise .6s both}
+.cap.on{display:block}
+.cap h2{font:italic 400 44px/1 "Cormorant Garamond",serif;margin:6px 0 4px;letter-spacing:.04em;color:#e9e1ff}
+.cap .tag{font:italic 20px "Cormorant Garamond",serif;color:#bfa6ff}
+.cap p{margin:10px 0}
+.rgb{background:linear-gradient(90deg,#ff4d6d,#59e37f,#4d8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.player{position:relative;margin:16px 0;aspect-ratio:16/9;max-width:620px;background:#000;border:1px solid #2b2140}
+.player canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.player .sub{position:absolute;left:6%;right:6%;bottom:8%;text-align:center;font:italic 22px/1.3 "Cormorant Garamond",serif;color:#f2ecff;text-shadow:0 0 8px #000,0 0 2px #000;min-height:1.3em}
+.player .who{position:absolute;left:10px;top:8px;font:600 11px "IBM Plex Mono",monospace;color:#ff4d6d;letter-spacing:.14em}
+.player button{position:absolute;inset:0;margin:auto;width:150px;height:56px;font:600 13px "IBM Plex Mono",monospace;background:rgba(12,10,18,.8);color:#e9e1ff;border:1px solid #b9a2e6;cursor:pointer}
+.cyoa{display:grid;gap:8px;max-width:620px}
+.cyoa button{text-align:left;font:19px/1.35 "Cormorant Garamond",serif;background:#0f0c18;color:#e9e1ff;border:1px solid #3a2e5c;padding:12px 14px;min-height:48px;cursor:pointer}
+.cyoa button b{font:600 11px "IBM Plex Mono",monospace;color:#bfa6ff;margin-right:8px}
+.cyoa output{display:block;min-height:1.6em;color:#bfa6ff;font-style:italic}
+.board{max-width:640px;border-top:1px solid #2b2140;margin-top:14px}
+.post{padding:10px 0;border-bottom:1px solid #1c1628;font-size:14px}
+.post b{color:#bfa6ff}
+.post i{color:#6f6488;font-style:normal;font-size:12px}
+.sheet{width:100%;max-width:620px;border-collapse:collapse;font-size:12px;margin:10px 0}
+.sheet td,.sheet th{border:1px solid #2b2140;padding:5px 7px;text-align:left}
+.sheet th{color:#bfa6ff;font-weight:600}
+.award{display:inline-block;margin:10px 0;padding:16px 22px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(185,162,230,.06));box-shadow:inset 0 0 18px rgba(255,255,255,.12);font:italic 18px "Cormorant Garamond",serif;transform:rotate(-1.5deg)}
+.down{display:grid;place-items:center;text-align:center;min-height:380px;padding:20px;font-size:14px}
+.down h2{font:600 22px "IBM Plex Mono",monospace;color:#ff6b6b;letter-spacing:.08em;font-style:normal}
+.mail{max-width:560px;margin:10px auto;text-align:left;border:1px solid #3a2e5c;background:#0c0a12;padding:10px 12px;font-size:13px}
+.mail .r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #1c1628}
+.mail .r:last-child{border:0}
+.mail .u{color:#e9e1ff;font-weight:600}
+.mail .a{color:#6f6488;text-decoration:line-through}
+.mirror{position:relative;display:inline-grid;grid-template-columns:repeat(4,46px);gap:3px;margin:12px 0;transform:rotate(3deg)}
+.mirror span{height:46px;background:linear-gradient(135deg,#2a2340,#0b0912);clip-path:polygon(10% 0,100% 12%,88% 100%,0 86%);display:grid;place-items:center;font:italic 15px "Cormorant Garamond",serif;color:#bfa6ff;opacity:.35;transition:opacity .4s}
+.mirror span.me{opacity:1;color:#fff;text-shadow:0 0 8px #b9a2e6}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="web.html">← the Liminal Webring</a><span>vol. V · Major Arcana · II and XVI</span></div>
+<h1>Whispers from <span class="g">the Liminal</span></h1>
+<p class="dim">The server went down a week ago. What's left is in the archive. Pick a capture.</p>
+
+<div class="wb" role="group" aria-label="Archived captures">
+<b>CAPTURES</b>
+<button type="button" data-cap="s1" aria-pressed="true">season one</button>
+<button type="button" data-cap="s2" aria-pressed="false">season two</button>
+<button type="button" data-cap="aw" aria-pressed="false">2022</button>
+<button type="button" data-cap="gr" aria-pressed="false">Graustark</button>
+<button type="button" data-cap="dn" aria-pressed="false">last capture</button>
+</div>
+
+<div class="site">
+<div class="chrome"><span>whispersfromtheliminal.net</span><span id="stamp">capture 1 of 5</span></div>
+
+<section class="cap on" id="s1" aria-label="Season one capture">
+<span class="dim" style="font-size:11px;letter-spacing:.14em">A WEB SERIES BY ELICIA DUCHANE</span>
+<h2>Whispers from the Liminal</h2>
+<p class="tag">now streaming · new episodes when the town allows it</p>
+<div class="player" id="p1"><canvas width="160" height="90"></canvas><span class="who">EP · THE CARTOGRAPHER'S COMPASS</span><span class="sub" aria-live="polite"></span><button type="button">▶ play</button></div>
+<p>Anya, the cartographer's apprentice, stares at something just off frame. Elicia's note to the actress was to imagine she had just realized the map she was following is also reading her.</p>
+<p class="dim">Click the static three times in one play to hold the frame.</p>
+</section>
+
+<section class="cap" id="s2" aria-label="Season two capture">
+<h2><span class="rgb">Season Two</span></h2>
+<p class="tag">"The map was never about finding a destination. It was about what you became along the way."</p>
+<p>Coming at last: the choose-your-own-adventure episode. You decide where Anya goes.</p>
+<div class="cyoa" role="group" aria-label="Choose an option">
+<button type="button" data-o="a"><b>OPTION A</b>Confront the shadow self in the abandoned slaughterhouse.</button>
+<button type="button" data-o="b"><b>OPTION B</b>Attend the interdimensional tea party with the sentient mannequins.</button>
+<button type="button" data-o="c"><b>OPTION C</b>Realize free will is an illusion and embrace the comforting void.</button>
+<output id="cyo" aria-live="polite"></output>
+</div>
+</section>
+
+<section class="cap" id="aw" aria-label="2022 capture">
+<h2>Thank you.</h2>
+<div class="award">Whispers from the Liminal<br><small>digital media award · 2022</small></div>
+<p>The board, after the ceremony.</p>
+<div class="board">
+<div class="post"><b>gnosis_frame</b> <i>· thread: S2E3 lighting, a complete table</i><br>Updated the sheet. The monitor glow is never the same color twice in a row. That's not an accident.</div>
+<table class="sheet"><thead><tr><th>ep</th><th>scene</th><th>key light</th><th>reading</th></tr></thead><tbody>
+<tr><td>S1E2</td><td>sinkhole lip</td><td>green</td><td>the vein is open</td></tr>
+<tr><td>S1E5</td><td>Anya, mirror</td><td>red</td><td>she is being watched back</td></tr>
+<tr><td>S2E1</td><td>bandstand</td><td>none</td><td>power cut? or the point</td></tr>
+</tbody></table>
+<div class="post"><b>threesouths</b> <i>· reply</i><br>Or she forgot to pay the electric bill.</div>
+<div class="post"><b>gnosis_frame</b> <i>· reply</i><br>Nobody forgets to pay the electric bill for three episodes.</div>
+</div>
+</section>
+
+<section class="cap" id="gr" aria-label="Graustark capture">
+<h2>Production notes</h2>
+<p>Shot on location in Graustark. The rust as existential patina. The sinkhole's lingering miasma as thematic resonance. The locals who lose an hour and get it back with the wrong shoes on.</p>
+<p>A mirror shard found near the sinkhole's edge in the first week of pre-production. Thrown out twice. Came back twice.</p>
+<div class="mirror" id="mirror" role="img" aria-label="A cracked mirror shard showing a dozen reflections"></div>
+<p class="dim" id="mtext">A dozen reflections. Find the ones that are laughing.</p>
+</section>
+
+<section class="cap down" id="dn" aria-label="Last capture">
+<div>
+<h2>503 · SERVICE SUSPENDED</h2>
+<p>This account is past due. Contact your hosting provider.</p>
+<div class="mail" aria-label="Inbox">
+<div class="r"><span class="a">FINAL NOTICE — WHISPERSFROMTHELIMINAL.NET</span><span class="dim">archived</span></div>
+<div class="r"><span class="u">MrMyst</span><span>hey</span></div>
+<div class="r"><span class="u">J.</span><span><a href="take2.html">Hi</a></span></div>
+</div>
+<p class="dim">412 unread. Two of them matter.</p>
+</div>
+</section>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="take2.html" style="--r:-1deg">Montreal, the red light</a></li>
+<li><a href="labyrinth.html" style="--r:1deg">Graustark, after the crews left</a></li>
+<li><a href="web.html" style="--r:.5deg">back to the webring</a></li>
+<li><a href="signal.html" style="--r:-.5deg">between stations</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const caps = ['s1', 's2', 'aw', 'gr', 'dn'];
+  const btns = document.querySelectorAll('.wb button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    caps.forEach(c => document.getElementById(c).classList.toggle('on', c === b.dataset.cap));
+    document.getElementById('stamp').textContent = 'capture ' + (caps.indexOf(b.dataset.cap) + 1) + ' of 5';
+  }));
+
+  // Anya player: monochrome static with editing-suite RGB bursts
+  const p = document.getElementById('p1'), cv = p.querySelector('canvas'), cx = cv.getContext('2d'), sub = p.querySelector('.sub');
+  const line = 'The map was never about finding a destination. It was about what you became along the way.';
+  let run = false, t0 = 0, held = 0, still = false;
+  const still2 = (() => { const c = document.createElement('canvas'); c.width = 160; c.height = 90; const g = c.getContext('2d');
+    g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 160, 90);
+    g.fillStyle = '#1b1b1b'; g.beginPath(); g.ellipse(80, 60, 22, 30, 0, 0, 7); g.fill();
+    g.fillStyle = '#d8d8d8'; g.fillRect(70, 52, 5, 2); g.fillRect(85, 52, 5, 2);
+    g.strokeStyle = '#555'; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(120 + i * 6, 10); g.lineTo(150 - i * 3, 80); g.stroke(); }
+    return c; })();
+  const frame = ts => {
+    if (!run) return;
+    const t = (ts - t0) / 1000, img = cx.createImageData(160, 90), d = img.data;
+    const burst = Math.random() < .06 ? [Math.random() < .33, Math.random() < .5, true] : null;
+    for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = burst && burst[0] ? 255 : v; d[i + 1] = burst && burst[1] ? v : v; d[i + 2] = v; d[i + 3] = t > 1.5 ? 70 : 255; }
+    if (t > 1.5) cx.drawImage(still2, 0, 0);
+    cx.putImageData(img, 0, 0, 0, 0, 160, t > 1.5 ? 90 : 90);
+    if (t > 1.5) { cx.globalAlpha = .75; cx.drawImage(still2, 0, 0); cx.globalAlpha = 1; }
+    const n = Math.max(0, Math.min(line.length, Math.floor((t - 2) * 18)));
+    sub.textContent = line.slice(0, n);
+    if (t < 10 || still) requestAnimationFrame(frame); else { run = false; p.querySelector('button').hidden = false; }
+  };
+  p.querySelector('button').addEventListener('click', e => { e.currentTarget.hidden = true; run = true; held = 0; still = false; t0 = performance.now(); requestAnimationFrame(frame); });
+  cv.addEventListener('click', () => {
+    if (!run) return; if (++held === 3) {
+      still = true; sub.textContent = 'imagine the map you are following is also reading you';
+      document.querySelector('.found').textContent = 'The frame holds. Somewhere off it, a red light. → take2.html';
+      dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    }
+  });
+
+  // choose-your-own-adventure
+  const out = document.getElementById('cyo');
+  const res = {
+    a: 'Episode not found. The slaughterhouse set was struck in March.',
+    b: 'Episode not found. The mannequins were returned to the store with a note.',
+    c: 'This one never tested well with focus groups. Too much of a downer. She always preferred it herself. <a href="take2.html">Continue →</a>'
+  };
+  document.querySelectorAll('.cyoa button').forEach(b => b.addEventListener('click', () => { out.innerHTML = res[b.dataset.o]; }));
+
+  // mirror shard
+  const m = document.getElementById('mirror'); let found = 0;
+  const laugh = new Set([2, 7, 9]);
+  for (let i = 0; i < 12; i++) { const s = document.createElement('span'); s.textContent = 'E'; s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'reflection ' + (i + 1));
+    const hit = () => { if (laugh.has(i) && !s.classList.contains('me')) { s.classList.add('me'); s.textContent = 'ha'; if (++found === 3) document.getElementById('mtext').innerHTML = 'Two of them, perhaps three. A flicker of mad, doomed humor. The director\'s last laugh. <a href="labyrinth.html">Someone else is still writing on the walls here →</a>'; } else if (!laugh.has(i)) { s.style.opacity = .1; } };
+    s.addEventListener('click', hit); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } });
+    m.appendChild(s); }
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

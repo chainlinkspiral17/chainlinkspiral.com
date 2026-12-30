@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substation Nine</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Planned Community, chapter twenty. Jesse's bridge becomes four chords, the band names it the song, and at The Foxhole a DJ asks him to stand against the back wall and listen to the bass.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0b0a12}
+.stage{margin-top:20px;border:1px solid #2c2846;background:#12101e;padding:16px}
+.stage .t{font:600 12px "IBM Plex Mono",monospace;color:#9d8cff;letter-spacing:.1em}
+.chords{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.chords button{min-height:64px;font:600 12px "IBM Plex Mono",monospace;background:#1c1830;color:#e6e0ff;border:1px solid #3c3466;cursor:pointer}
+.chords button.on{background:#9d8cff;color:#0b0a12}
+.chords button.sus{border-style:dashed}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{font:600 12px "IBM Plex Mono",monospace;background:#1c1830;color:#ece6ff;border:1px solid #3c3466;padding:0 14px;min-height:44px;cursor:pointer}
+.btns button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:3em;font:italic 20px/1.45 "Cormorant Garamond",serif;color:#ece8f8}
+.step{display:none}.step.on{display:block;animation:rise .7s both}
+.marquee{margin-top:12px;background:#000;border:3px solid #c9a23a;padding:12px;text-align:center;font:600 15px "IBM Plex Mono",monospace;color:#ffd75e;letter-spacing:.12em;overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;animation:crawl 12s linear infinite}
+@keyframes crawl{from{transform:translateX(60%)}to{transform:translateX(-100%)}}
+.van{display:inline-block;margin-top:10px;background:#e8e8e8;color:#1a1a1a;font:600 12px "IBM Plex Mono",monospace;padding:8px 12px;border-radius:4px}
+.room{position:relative;height:150px;margin-top:12px;background:linear-gradient(90deg,#16132a,#0e0c18);border:1px solid #2c2846;overflow:hidden}
+.room .wall{position:absolute;right:0;top:0;bottom:0;width:10px;background:#3c3466}
+.room .you{position:absolute;right:16px;bottom:16px;font:600 11px "IBM Plex Mono",monospace;color:#9d8cff}
+.room .beat{position:absolute;right:10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #9d8cff;opacity:0}
+.room .beat.go{animation:hit .5s ease-out}
+.room .beat.dbl{border-color:#ff6b8a}
+@keyframes hit{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+.knob{display:flex;align-items:center;gap:12px;margin-top:12px;font:600 12px "IBM Plex Mono",monospace;color:#cfc6ff}
+.knob input{flex:1;accent-color:#9d8cff;min-height:44px}
+</style>
+</head>
+<body data-mood="club">
+<main>
+<div class="top"><a href="garage.html">← the garage</a><span>vol. VI · Planned Community · Chapter 20</span></div>
+<h1>Substation <span class="g">Nine</span></h1>
+<p class="dim">Friday, 4:53 PM. Jesse’s garage. The bridge has been on a spiral notebook page in his back pocket since Wednesday. Three chords, the right three, have in two days become four. The fourth is a small suspended thing he wasn’t intending, that simply happened under his fingers on Thursday. Play it through.</p>
+
+<section class="stage" aria-label="The garage">
+<span class="t">GARAGE · FRIDAY · 16:53 · CARL ON SNARE · NATE ON BASS · EM ON THE MIC</span>
+<div class="chords" id="chords">
+<button type="button" data-i="0">one</button><button type="button" data-i="1">two</button><button type="button" data-i="2">three</button><button type="button" data-i="3" class="sus">the fourth</button>
+</div>
+<p class="out" id="out" aria-live="polite">Em says: “Bridge?” Jesse says: “Yeah.” Em says: “Show me.”</p>
+</section>
+
+<section class="step" id="drive" aria-label="The drive-by">
+<p class="dim" style="margin-top:22px">8:39 PM. The drive-by, on the way to nothing in particular. The Civic, slowing, at The Foxhole.</p>
+<div class="marquee"><span>SAT 8/22 — DOORS 8 — SUBURBAN BLIGHT 9 — DJ CHESS 11</span></div>
+<p class="out">In the lot, a 2019 Toyota Tacoma he has not seen before, and a smaller cargo van. The front door is propped open with a small black road case.</p>
+<span class="van">RAMÓN VARGAS LIGHTING — SAN ANTONIO</span>
+<div class="btns"><button type="button" id="enter">go in</button></div>
+</section>
+
+<section class="step" id="wall" aria-label="The back wall">
+<p class="out">She says: “Come in. Walk to the back. Stand against the back wall. Don’t move for thirty seconds.”</p>
+<div class="room" aria-hidden="true"><div class="wall"></div><div class="beat" id="beat"></div><span class="you">you, at the back wall</span></div>
+<div class="btns"><button type="button" id="run">run it again</button></div>
+<div class="knob"><label for="eq">80 Hz</label><input type="range" id="eq" min="-6" max="0" step="1" value="0"><span id="db">0 dB</span></div>
+<p class="out" id="wout" aria-live="polite"></p>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="garage.html" style="--r:-.9deg">Grid Failure, Box Fan, Blowback</a></li>
+<li><a href="redlight.html" style="--r:.6deg">his mother is out tonight</a></li>
+<li><a href="kwikstop.html" style="--r:-.5deg">the unit at the strip mall</a></li>
+<li><a href="harmony.html" style="--r:.8deg">Sunday, at the Kowalskis’</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'); let played = new Set(), pass = 0;
+  const after = [
+    'Em, when he has finished the second pass, is silent for a beat one syllable longer than the band expects. Em says: “Jess.” Jesse says: “Yeah.” Em says: “Yeah.” Carl says: “Yeah.” Nate says: “Yeah.” Em says: “Run it with the band. From the top of the song.”',
+    'The song ends. The garage, for a beat, is very quiet. Carl, behind the kit: “That’s the song.” Nate: “That’s the song.” Em: “That’s the song.” Em: “We play it second tomorrow.”'
+  ];
+  document.querySelectorAll('#chords button').forEach(b => b.addEventListener('click', () => {
+    b.classList.add('on'); played.add(b.dataset.i);
+    if (b.dataset.i === '3') out.textContent = 'The small suspended thing. He had not been intending it.';
+    if (played.size === 4) {
+      out.textContent = after[pass++]; played.clear();
+      setTimeout(() => document.querySelectorAll('#chords button').forEach(x => x.classList.remove('on')), 600);
+      if (pass === 2) {
+        setTimeout(() => { out.textContent = 'In the driveway, Em: “The bridge is yours. The bridge is the song. I told you on Wednesday what to write. You wrote it. I want you to take this one.” Jesse: “Thanks.” Em: “Don’t make it a thing. Get sleep.”'; document.getElementById('drive').classList.add('on'); }, 2600);
+      }
+    }
+  }));
+  document.getElementById('enter').addEventListener('click', e => { e.currentTarget.disabled = true; document.getElementById('wall').classList.add('on'); });
+
+  let ac, gain = 0, locked = false, tries = 0;
+  const kick = (t, lvl) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(48, t + .18);
+    g.gain.setValueAtTime(.18 * lvl, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .32);
+  };
+  const beat = document.getElementById('beat'), wout = document.getElementById('wout');
+  const eq = document.getElementById('eq');
+  eq.addEventListener('input', () => { gain = +eq.value; document.getElementById('db').textContent = gain + ' dB'; });
+  document.getElementById('run').addEventListener('click', () => {
+    if (locked) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    const dbl = gain > -3, clean = gain === -3; tries++;
+    for (let n = 0; n < 8; n++) setTimeout(() => {
+      const third = n % 4 === 2;
+      beat.classList.remove('go', 'dbl'); void beat.offsetWidth;
+      beat.classList.add('go'); if (third && dbl) beat.classList.add('dbl');
+      if (ac) { kick(ac.currentTime, 1); if (third && dbl) kick(ac.currentTime + .09, .7); }
+    }, n * 480);
+    setTimeout(() => {
+      if (clean) {
+        locked = true; eq.disabled = true;
+        wout.textContent = 'The bass, on the back wall, hits cleaner. The doubling is gone. The kick is sitting where it should. She says, to the man: “Lock it. That’s the eighty for the room.” Jesse says: “Hi, Chess.” She says: “This is Ramón. He’s my brother. He’s doing the lighting.”';
+        document.querySelector('.found').textContent = 'the kid who heard the bass on the back wall → garage.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+      } else if (dbl) {
+        wout.textContent = tries === 1 ? 'Jesse: “There’s a specific bass thing on the back wall on every third beat. It’s doubling. Not bad. Just a thing.” She says, to the man at the front: “Take three off the eighty hertz. Try it again.”' : 'Still doubling on the third beat. Three off the eighty.';
+      } else {
+        wout.textContent = 'Too much off. The kick goes thin and the room goes polite. Three, not more.';
+      }
+    }, 8 * 480 + 200);
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

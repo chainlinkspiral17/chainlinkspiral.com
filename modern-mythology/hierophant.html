@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweaty Sunday Sermonettes</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: three Sundays around Quentin Paul, seen by a seven-year-old outside a church, a waitress on the brunch shift, and a restaurateur on the phone in New Orleans.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#110d08}
+.glass{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px;padding:8px;background:#1a1208;border:2px solid #4a3a1c;border-radius:120px 120px 6px 6px}
+@media (max-width:620px){.glass{grid-template-columns:1fr;border-radius:40px 40px 6px 6px}}
+.pane{position:relative;min-height:210px;padding:18px 14px;border:3px solid #0c0804;cursor:pointer;text-align:left;font:inherit;color:inherit;overflow:hidden}
+.pane:nth-child(1){background:linear-gradient(160deg,#c8a43a,#6a8a3a 60%,#2a4a1a)}
+.pane:nth-child(2){background:linear-gradient(160deg,#a83a2a,#6a2a3a 60%,#2a1424)}
+.pane:nth-child(3){background:linear-gradient(160deg,#3a5aa8,#2a3a6a 60%,#121a3a)}
+.pane::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg,#0005 0 2px,transparent 2px 40px),repeating-linear-gradient(-60deg,#0005 0 2px,transparent 2px 40px);pointer-events:none}
+.pane b{position:relative;display:block;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#fff6e0;text-shadow:0 1px 2px #000}
+.pane span{position:relative;display:block;margin-top:8px;font:italic 20px/1.3 "Cormorant Garamond",serif;color:#fff;text-shadow:0 1px 3px #000}
+.pane.open{outline:3px solid #f2d080;outline-offset:-3px}
+.panel{display:none;margin-top:18px;border:1px solid #3a2e1a;background:#170f08;padding:16px 18px;animation:rise .6s both}
+.panel.on{display:block}
+.panel p{margin:.45em 0;font:19px/1.5 "Cormorant Garamond",serif;color:#efe2c8}
+.panel .mono{font:13px/1.6 "IBM Plex Mono",monospace;color:#d8c49a}
+.phone{display:flex;gap:10px;align-items:center;margin:.6em 0}
+.phone button{font:600 13px "IBM Plex Mono",monospace;background:#2a1e0e;color:#f2e2c0;border:1px solid #5a4422;padding:8px 12px;min-height:44px;cursor:pointer}
+.tally{font:12px "IBM Plex Mono",monospace;color:#a8946a;margin-top:10px}
+</style>
+</head>
+<body data-mood="drone">
+<main>
+<div class="top"><a href="empress.html">← the hostess stand</a><span>vol. V · Major Arcana · V The Hierophant</span></div>
+<h1>Sweaty Sunday <span class="g">Sermonettes</span></h1>
+<p class="dim">Mr. Quentin Paul wears a suit even when it feels like the inside of a dog’s mouth outside. He never really smiles. He talks about tradition and structure and the moral fabric of Graustark. Three people, three Sundays, three panes of glass. Look through each.</p>
+
+<div class="glass">
+<button type="button" class="pane" data-p="0"><b>I · MAYA, AGE 7</b><span>Outside St. Jude’s Acadian Church</span></button>
+<button type="button" class="pane" data-p="1"><b>II · GLORIA REYES</b><span>D’Ambrosio’s, brunch shift</span></button>
+<button type="button" class="pane" data-p="2"><b>III · ANTONIO</b><span>Above Ember &amp; Ash, mid-afternoon</span></button>
+</div>
+
+<div class="panel" id="p0">
+<p>The itchy Sunday dress has a tag that bites between the shoulder blades every time she breathes in. Daddy is talking to some men near the steps in the low rumble he uses for grown-ups. Then he walks out of the church, and even the cicadas seem to hush for a second.</p>
+<p>He radiates something. Hot and cold at the same time, like the metal slide at the playground: the top burns your hands, the bottom is still cold from last night’s rain.</p>
+<p>His gaze flickers toward her for just a second. Then it comes back and stays for a second second, longer than the first.</p>
+<p>She did not, at seven, know the word <i>cataloged</i>. She would learn it later.</p>
+</div>
+<div class="panel" id="p1">
+<p>Sunday brunch at D’Ambrosio’s is its own special circle of hell. The hollandaise breaks if you look at it wrong. Quentin Paul holds court at his corner booth over the muddy divide between Texas and Louisiana.</p>
+<p>His right cuff is a millimeter shorter than his left, as if his hand gripped it and twisted it down that morning without his noticing.</p>
+<p class="mono">“How long today?”<br>“He’ll be there till three. Same as last week.”<br>“He gonna eat?”<br>“He’s never gonna eat, Hector.”</p>
+<p>Hector crosses himself. Gloria does not look at Table 17. She has not, in eleven years, ever looked at Table 17 when Quentin Paul was speaking from it.</p>
+</div>
+<div class="panel" id="p2">
+<div class="phone"><button type="button" id="answer">answer Q. PAUL</button><span class="tally" id="ring">ringing</span></div>
+<div id="call" hidden>
+<p>“...simply stating that certain alliances require careful navigation, Antonio. Your father understood the nuances.”</p>
+<p>“Look, Quentin. The situation here is complex. Jimmy Daigle’s got things under control, mostly.”</p>
+<p>“Guidance. Is that what you call it. I merely offer perspective. A grounding in tradition.”</p>
+<p>“I gotta go, Quentin. Things to handle.”</p>
+<p>“Of course. Just remember who your friends are, Antonio. In these uncertain times.”</p>
+<p class="mono">voicemail to J: “Hey, J. Call me back when you got a minute. Got some weather coming in from the east. Nothing urgent. Just call me.”</p>
+</div>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="chariot.html" style="--r:-1deg">the phone keeps ringing</a></li>
+<li><a href="empress.html" style="--r:1deg">the riverboat on a Friday</a></li>
+<li><a href="judgement.html" style="--r:-.5deg">Maya, nine years later, on the phone</a></li>
+<li><a href="bbs.html" style="--r:.5deg">who keeps a booth at D’Ambrosio’s?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const opened = new Set();
+  document.querySelectorAll('.pane').forEach(p => p.addEventListener('click', () => {
+    document.querySelectorAll('.pane').forEach(q => q.classList.remove('open'));
+    document.querySelectorAll('.panel').forEach(q => q.classList.remove('on'));
+    p.classList.add('open'); document.getElementById('p' + p.dataset.p).classList.add('on');
+    opened.add(p.dataset.p);
+    if (opened.size === 3 && !document.querySelector('.found').textContent) { document.querySelector('.found').textContent = 'Weather coming in from the east. → chariot.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }
+  }));
+  document.getElementById('answer').addEventListener('click', e => { e.currentTarget.disabled = true; document.getElementById('ring').textContent = 'connected'; document.getElementById('call').hidden = false; });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumbo Limbo</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Jimmy Daigle at six in the morning in a rented New Orleans apartment, talking to his reflection in a greasy microwave door, choosing which story to tell himself while two phones ring.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#100c14}
+.kitchen{position:relative;margin-top:22px;border:1px solid #33283a;background:linear-gradient(#1b1420,#120e16);padding:18px;overflow:hidden}
+.fan{position:absolute;top:-34px;left:50%;width:120px;height:68px;margin-left:-60px;animation:wob 2.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.micro{margin:34px auto 0;width:min(340px,100%);aspect-ratio:16/10;border:10px solid #3a3a3e;border-radius:6px;background:radial-gradient(ellipse at 40% 45%,#2c3a2a,#121812 70%);position:relative;overflow:hidden}
+.micro::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff08 0 6px,transparent 6px 22px)}
+.face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:120px;height:140px;transition:filter 1.2s}
+.chain{display:flex;justify-content:center;gap:2px;margin-top:14px;min-height:24px}
+.chain i{display:block;width:22px;height:13px;border:3px solid #9a8a6a;border-radius:8px;animation:rise .4s both}
+.chain i:nth-child(even){transform:rotate(90deg) scale(.8)}
+.say{display:grid;gap:8px;margin-top:14px}
+.say button{font:18px/1.35 "Cormorant Garamond",serif;text-align:left;background:#1c1622;color:#eee4f2;border:1px solid #3e3048;padding:10px 14px;min-height:48px;cursor:pointer}
+.say button:hover{border-color:#b89a5a}
+.say button[disabled]{opacity:.3;cursor:default}
+.phones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ph{display:none;font:600 13px "IBM Plex Mono",monospace;background:#0e0a12;color:#f2eaf6;border:1px solid #5a4868;padding:0 16px;min-height:48px;cursor:pointer}
+.ph.on{display:inline-block;animation:bz .1s infinite}
+@keyframes bz{50%{transform:translateX(2px)}}
+.ph.done{display:inline-block;animation:none;opacity:.5;cursor:default}
+.out{margin-top:16px;min-height:3em;font:italic 20px/1.45 "Cormorant Garamond",serif;color:#efe4f4}
+.sax{font:12px "IBM Plex Mono",monospace;color:#8a7a98;margin-top:8px}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="justice.html">← nine-fifteen</a><span>vol. V · Major Arcana · XV The Devil</span></div>
+<h1>Gumbo <span class="g">Limbo</span></h1>
+<p class="dim">New Orleans, before dawn. The ceiling fan wobbles like a dying pelican. Jimmy Daigle, operator, catches his reflection in the greasy microwave door. The Devil, they called this card. Sounded about right.</p>
+
+<div class="kitchen">
+<svg class="fan" viewBox="0 0 120 68" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="34" stroke="#5a5060" stroke-width="3"/><ellipse cx="60" cy="38" rx="56" ry="7" fill="#3a3040"/><circle cx="60" cy="38" r="8" fill="#5a5060"/></svg>
+<div class="micro" role="img" aria-label="Jimmy's reflection in a microwave door" id="micro">
+<svg class="face" id="face" viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="62" rx="40" ry="50" fill="#5a6a4a" opacity=".55"/><path d="M30 28 l-8 -22 l18 16 M90 28 l8 -22 l-18 16" stroke="#7a8a5a" stroke-width="3" fill="none" id="horns" opacity="0"/><ellipse cx="44" cy="58" rx="7" ry="4" fill="#d8c8a0" opacity=".8"/><ellipse cx="76" cy="58" rx="7" ry="4" fill="#d8c8a0" opacity=".8"/><path id="mouth" d="M42 92 q18 12 36 0" stroke="#d8c8a0" stroke-width="3" fill="none" opacity=".8"/></svg>
+</div>
+<div class="chain" id="chain" aria-label="chain links"></div>
+<p class="sax" id="sax">below the window: a lone saxophone, one lament, no audience</p>
+</div>
+
+<p class="out" id="out" aria-live="polite">Tell the reflection something.</p>
+<div class="say" id="say">
+<button type="button" data-t="He had been telling himself, for several weeks now, that he had not yet decided. In the small persistent way a man tells himself a thing he has, in fact, already decided.">“I haven’t decided yet.”</button>
+<button type="button" data-t="Loyalty felt suspiciously like leverage now. Protection looked a lot like control. Make the world what you need it to be, Jimmy. Reality is just a poorly negotiated contract.">“I’m protecting the kid.”</button>
+<button type="button" data-t="He had stopped pretending the register was just the bourbon. The bourbon was the bourbon. The register was older.">“It’s just the bourbon talking.”</button>
+<button type="button" data-t="In this game, someone always paid the price. Better Doug than him. Forte had probably already written the letter.">“Better Doug than me.”</button>
+<button type="button" data-t="Enslavement had its perks. The chief perk was that it absolved you of decisions. The chains made the choices. You simply continued.">“The chains made the call.”</button>
+</div>
+<div class="phones">
+<button type="button" class="ph" id="qp">Q. PAUL · incoming</button>
+<button type="button" class="ph" id="ant">ANTONIO · incoming (7th ring)</button>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="strength.html" style="--r:-1deg">the letter Doug already wrote</a></li>
+<li><a href="chariot.html" style="--r:.8deg">the kid on the phone</a></li>
+<li><a href="riverboat.html" style="--r:-.5deg">the flagship, back when</a></li>
+<li><a href="judgement.html" style="--r:.6deg">10:47 AM, New Orleans</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'), chain = document.getElementById('chain');
+  let links = 0;
+  document.querySelectorAll('#say button').forEach(b => b.addEventListener('click', () => {
+    b.disabled = true; links++; chain.appendChild(document.createElement('i'));
+    out.textContent = b.dataset.t;
+    document.getElementById('horns').setAttribute('opacity', Math.min(1, links / 4));
+    if (links === 3) document.getElementById('qp').classList.add('on');
+  }));
+  document.getElementById('qp').addEventListener('click', e => {
+    const b = e.currentTarget; if (!b.classList.contains('on')) return;
+    b.classList.remove('on'); b.classList.add('done'); b.textContent = 'Q. PAUL · 3:00 · Iron Crow';
+    out.textContent = '“James. I think it’s time you and I had a conversation. There’s a bar in the Marigny called the Iron Crow. I believe you know it. Three o’clock. Don’t bring anyone.” Click. The chains just tightened, and I am, evidently, the link being adjusted.';
+    setTimeout(() => document.getElementById('ant').classList.add('on'), 1800);
+  });
+  document.getElementById('ant').addEventListener('click', e => {
+    const b = e.currentTarget; if (!b.classList.contains('on')) return;
+    b.classList.remove('on'); b.classList.add('done'); b.textContent = 'ANTONIO · warehouse · now';
+    document.querySelectorAll('#say button').forEach(x => x.disabled = true);
+    out.textContent = '“There’s a city inspector in my office and his name is not on the schedule of anyone I know who works for the city.” “Stall him. Don’t sign anything. Don’t agree to anything.” The inspector was Q. Paul’s. Jimmy had run the same play perhaps eleven times. Being on the receiving end was different.';
+    setTimeout(() => {
+      document.getElementById('mouth').setAttribute('d', 'M44 98 q16 -10 32 0');
+      document.getElementById('face').style.filter = 'brightness(1.4) saturate(.4)';
+      out.textContent = 'The Devil, this morning, did not look as confident as he had looked yesterday. The Devil looked, in fact, afraid. Doug is, in this play, the operator. I am the operated.';
+      document.getElementById('sax').textContent = 'two blocks down, the saxophone finishes the lament it plays for no audience. Jimmy walks the other way.';
+      document.querySelector('.found').textContent = 'the grift, today, was him → strength.html';
+      dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    }, 4200);
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

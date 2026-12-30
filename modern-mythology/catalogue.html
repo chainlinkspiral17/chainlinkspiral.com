@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Seen at the Circle K</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Planned Community, chapter three. Sam Miller catalogues her father's morning minute by minute for the first time, and that night a note from F.T. sits in a fireproof box under the counter at Cosmic Comics.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0e0d10}
+.kitchen{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:620px){.kitchen{grid-template-columns:1fr}}
+.scene{border:1px solid #2e2a36;background:#15131a;padding:16px;font:19px/1.5 "Cormorant Garamond",serif;color:#ece8f2;min-height:200px}
+.scene .t{font:600 12px "IBM Plex Mono",monospace;color:#a89ac8;letter-spacing:.1em}
+.scene .ph{display:inline-block;font:600 12px "IBM Plex Mono",monospace;background:#2a2636;color:#e8e2f2;padding:2px 8px;margin-top:4px}
+.scene .ph.buzz{animation:bz .1s 8}
+@keyframes bz{50%{transform:translateX(2px)}}
+.ledger{background:#f2eee2;color:#1c1a14;padding:16px;font:14px/1.6 "IBM Plex Mono",monospace;background-image:repeating-linear-gradient(#f2eee2 0 23px,#d8d0e8 23px 24px)}
+.ledger h2{font:italic 20px "Cormorant Garamond",serif;margin:0 0 6px}
+.ledger li{list-style:none;animation:rise .4s both}
+.ledger ul{padding:0;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{font:600 12px "IBM Plex Mono",monospace;background:#1e1a28;color:#ece6f8;border:1px solid #3e3658;padding:0 14px;min-height:44px;cursor:pointer}
+.btns button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:3em;font:italic 20px/1.45 "Cormorant Garamond",serif;color:#ece8f2}
+.box{display:none;margin-top:20px;border:2px solid #4a4a4a;background:#202020;padding:16px}
+.box.on{display:block;animation:rise .7s both}
+.box h2{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#c9b25a;margin:0 0 10px}
+.note{background:#e8e4d8;color:#1a1a1a;font:italic 18px/1.5 "Cormorant Garamond",serif;padding:14px 16px;transform:rotate(.5deg)}
+.items{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.items span{font:600 11px "IBM Plex Mono",monospace;border:1px solid #5a5a5a;color:#ddd;padding:6px 10px}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="nodes.html">← the word node</a><span>vol. VI · Planned Community · Chapter 3 · The High Priestess</span></div>
+<h1>Last Seen at the <span class="g">Circle K</span> <span class="dim" style="font-size:.5em">(Or Was It?)</span></h1>
+<p class="dim">Tuesday, 7:14 AM. Sam is down before her father for the first time in six months. She has decided, at about three in the morning, that her first task is to learn his morning. She has heard the grunt after his first sip every morning of her life and never registered it as information. Press the button when something happens.</p>
+
+<div class="kitchen">
+<div class="scene" id="scene" aria-live="polite"><span class="t">07:14 · 1428 MEADOWLARK · KITCHEN</span><p>He comes downstairs already in uniform. “Morning, Sammy.” “Morning, Dad.” “You’re up early.” “Couldn’t sleep.”</p><span class="ph" id="ph">his phone · face down</span></div>
+<div class="ledger"><h2>the catalogue</h2><ul id="led"></ul></div>
+</div>
+<div class="btns"><button type="button" id="note">note it</button></div>
+<p class="out" id="out"></p>
+
+<section class="box" id="box" aria-label="Rick's fireproof box">
+<h2>COSMIC COMICS · BACK OFFICE · TUESDAY · LATE</h2>
+<p class="out" style="margin-top:0">A fireproof box the store was sold with in 1984. Rick has never, in forty-two years, opened it for its official purpose. The folder holds three things.</p>
+<div class="items"><span>a hand-drawn map, one building circled in red</span><span>a Polaroid, 1974, a young man holding a camera</span><span>a note</span></div>
+<div class="note">Rick — give Maya the map on Sunday night, photograph only, not the Polaroid and not the grandmother’s note. The grandmother will tell her about Thomas herself, on her own timing. The map is all Maya needs right now.<br><br>The sedan people are handling what they need to handle. I will meet them in person when I can. Tell them I said hi if they ask.<br><br>One more thing. The kid Ben is running parallel without knowing. Do not contact Ben yet. Let Jesse bring him to the group Saturday. Ben will accept better from a peer than from us. Don’t skip this step.<br><br>The Ramos boy is alive and is in the building on the map. We have eight days before they move him. Probably less.<br><br>— F.T.</div>
+<p class="out">He thinks: Thomas. Jesus. He thinks, fifteen years. He thinks, eight days. We’re going to need everything.</p>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="redlight.html" style="--r:-1deg">bring her to the pit stop on saturday</a></li>
+<li><a href="harmony.html" style="--r:.6deg">a man in the darkroom</a></li>
+<li><a href="signal.html" style="--r:-.5deg">the hand on the phone for twenty-four years</a></li>
+<li><a href="garage.html" style="--r:.7deg">the five of them, not knowing they are five</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const E = [
+    ['07:15', 'first sip. small grunt.', 'His first sip of coffee. A small grunt. Every morning.'],
+    ['07:17', 'phone buzzes. ignores it.', 'His phone buzzes. He does not look at it. He lets it buzz itself out.', true],
+    ['07:22', 'buzz again. frowns. short reply. face down.', 'This time he looks. He frowns, briefly. He types a short response with his thumb.', true],
+    ['07:24', '1.5 sec pause at “Maya Daigle”', '“Plans today?” “Cosmic Comics with Maya Daigle.” He pauses at the sink. Maybe a second and a half. “I know who she is. She doing alright over there?”'],
+    ['07:26', 'a list: Kwik Stop, Cosmic, Pit Stop, home, Whataburger on 1604', '“Text me if you head anywhere that’s not on the list.” “Dad. I’ve never had a list.” “Today you do. Couple of weird things coming across my desk this week. Probably nothing.”'],
+    ['07:33', 'unknown number. signed M. deleted.', 'Graciela says trust Maya. Go see her. Do not tell anyone you have this number. — M.', true],
+    ['21:46', 'Jess: “both. mostly sad. sometimes scary. not at me.”', 'Sam: is he scary weird or sad weird. Jesse: both. mostly sad. sometimes scary. not at me. at himself. Sam: ok. that’s a data point. hold on to it.'],
+    ['01:17', 'through two walls: “understood.”', 'Her father’s phone vibrates through two walls. She hears him say, quietly, the word understood.', true],
+    ['03:03', 'dream: Dad at twenty-something, a uniform I don’t know', 'For the first time in her life she dreams of her father as a young man in a photograph she has never seen. She wakes at 3:04 and writes it down.']
+  ];
+  let i = 0; const led = document.getElementById('led'), sc = document.getElementById('scene');
+  document.getElementById('note').addEventListener('click', e => {
+    const [t, l, s, buzz] = E[i++];
+    const li = document.createElement('li'); li.textContent = t + ' — ' + l; led.appendChild(li);
+    sc.innerHTML = '<span class="t">' + t + '</span><p>' + s + '</p><span class="ph' + (buzz ? ' buzz' : '') + '">' + (buzz ? 'phone · buzzing' : 'phone · face down') + '</span>';
+    if (i >= E.length) {
+      e.currentTarget.disabled = true; document.getElementById('box').classList.add('on');
+      document.getElementById('out').textContent = 'The High Priestess, between her pillars, breathes. The scroll in her lap has, on its visible half, the letters B-O-O-K. The other half, for the first time, has Sam Miller’s name.';
+      document.querySelector('.found').textContent = 'eight days. probably less → redlight.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    }
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

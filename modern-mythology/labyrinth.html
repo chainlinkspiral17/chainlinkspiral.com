@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labyrinth of Scrawled Echoes</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Joanna LeMoine's chalk poems on a gutted wall in the Graustark ruin-scape, seen by flashlight, with her three-legged cat, one-eyed dog Rumpus and the crow that finds a 1987 receipt from Adelphia's Deli hidden in the plaster.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.wall{position:relative;margin-top:22px;height:min(78vh,620px);min-height:440px;border:1px solid #2a2430;overflow:hidden;cursor:crosshair;touch-action:none;
+  background:
+   radial-gradient(ellipse at 20% 30%,rgba(120,110,100,.35),transparent 40%),
+   radial-gradient(ellipse at 80% 70%,rgba(90,80,90,.3),transparent 45%),
+   repeating-linear-gradient(8deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),
+   linear-gradient(160deg,#4a443f,#2d2a29 60%,#3a3433)}
+.wall .peel{position:absolute;background:#5b5550;box-shadow:2px 3px 0 rgba(0,0,0,.4);transform-origin:top left}
+.chalk{position:absolute;font:italic 21px/1.45 "Cormorant Garamond",serif;color:#efeae0;text-shadow:0 0 1px #fff,1px 1px 0 rgba(0,0,0,.3);letter-spacing:.02em;filter:url(#rough)}
+.chalk.v3{opacity:0;transition:opacity 2.5s}
+.chalk.v3.on{opacity:1}
+.dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--r,110px) at var(--x,50%) var(--y,40%),transparent 0,rgba(4,3,6,.55) 55%,rgba(4,3,6,.97) 100%);transition:--r .2s}
+.dark.flick{animation:fl .18s steps(2) 3}
+@keyframes fl{50%{opacity:.6}}
+.beam{position:absolute;left:0;right:0;top:9%;height:18px;background:linear-gradient(#6b3b22,#3a2215);transform:rotate(-3deg);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.crow{position:absolute;width:56px;height:44px;left:62%;top:3%;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;border:0;background:none;padding:0;cursor:pointer}
+.crow svg{width:100%;height:100%}
+.crow.peck svg{animation:peck .3s 3}
+@keyframes peck{50%{transform:rotate(18deg) translateY(4px)}}
+.bulge{position:absolute;left:66%;top:56%;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6a635d,#3d3835);box-shadow:inset -3px -3px 6px rgba(0,0,0,.4);border:0;padding:0;cursor:pointer;visibility:hidden}
+.bulge.on{visibility:visible}
+.bulge.chipped{background:radial-gradient(circle,#1a1614 40%,#3d3835 41%)}
+.pets{position:absolute;bottom:8px;left:10px;display:flex;gap:14px;font:12px "IBM Plex Mono",monospace;color:#cfc6bb}
+.pets button{font:inherit;color:inherit;background:rgba(0,0,0,.35);border:1px solid #4a4440;padding:6px 8px;min-height:36px;cursor:pointer}
+.gifts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px}
+.gifts span{padding:6px 10px;border:1px dashed #4a4440;color:#cfc6bb}
+.rcpt{display:none;margin:22px auto 0;width:min(320px,100%);perspective:900px}
+.rcpt.on{display:block;animation:rise .6s both}
+.rcpt .in{position:relative;height:420px;transition:transform .9s;transform-style:preserve-3d;cursor:pointer}
+.rcpt.flip .in{transform:rotateY(180deg)}
+.rcpt .face{position:absolute;inset:0;backface-visibility:hidden;background:#efe4c4;color:#3a2f1c;padding:18px 16px;font:13px/1.55 "IBM Plex Mono",monospace;box-shadow:0 10px 30px rgba(0,0,0,.6);background-image:linear-gradient(rgba(140,110,50,.12),transparent 30%,rgba(140,110,50,.18))}
+.rcpt .face.back{transform:rotateY(180deg);display:grid;place-items:center;font:italic 34px "Cormorant Garamond",serif;color:#33406a}
+.rcpt .row{display:flex;justify-content:space-between}
+.rcpt hr{border:0;border-top:1px dashed #8a7a5a;margin:8px 0}
+.rcpt svg{display:block;margin:10px auto 0;width:200px}
+.v3out{display:none;margin-top:26px;font:italic 22px/1.5 "Cormorant Garamond",serif;color:#efeae0}
+.v3out.on{display:block;animation:rise 1s both}
+</style>
+</head>
+<body data-mood="drone">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
+<main>
+<div class="top"><a href="liminal.html">← Whispers from the Liminal</a><span>vol. V · Major Arcana · IX The Hermit</span></div>
+<h1>Labyrinth of <span class="g">Scrawled Echoes</span></h1>
+<p class="dim">The gutted shell of what might have been a haberdashery, or maybe the small library. The landmarks bleed together. Move the flashlight. The batteries are going.</p>
+
+<div class="wall" id="wall" role="img" aria-label="A dark ruined wall covered in chalk poems, lit by a small flashlight. A crow sits on a rusted I-beam above.">
+<div class="peel" style="left:4%;top:22%;width:120px;height:14px;transform:rotate(14deg)"></div>
+<div class="peel" style="left:72%;top:84%;width:90px;height:10px;transform:rotate(-20deg)"></div>
+<div class="peel" style="left:40%;top:4%;width:60px;height:9px;transform:rotate(5deg)"></div>
+<div class="beam"></div>
+<p class="chalk" style="left:6%;top:18%;transform:rotate(-2deg)">The map is not the territory.<br>The territory eats the map.<br>Lines blur — walls breathe — the sinkhole sighs.<br>Memory, a creepypasta told by ghosts<br>To ghosts.</p>
+<p class="chalk" style="left:42%;top:40%;transform:rotate(1.5deg)">Reflection in the stagnant pool<br>(Oil-slick rainbow)<br>Shows the sky — shows the void — shows the face<br>I wore before this one.</p>
+<p class="chalk v3" id="v3" style="left:8%;top:66%;transform:rotate(-1deg)">And the bird brings me the past<br>In small bright pieces.<br>And I am being asked, in language<br>I am only beginning to learn,<br>To read.</p>
+<button type="button" class="bulge" id="bulge" aria-label="A faint bulge in the plaster"></button>
+<button type="button" class="crow" id="crow" aria-label="The crow on the I-beam">
+<svg viewBox="0 0 56 44"><path d="M6 30q10-16 26-14l10-6 6 4-6 4q4 10-6 16l-4 8h-3l2-7q-12 2-25-5z" fill="#0a0a0c"/><circle cx="44" cy="12" r="1.4" fill="#cfd6ff"/><path d="M48 12l7 2-7 1z" fill="#1d1d22"/></svg>
+</button>
+<div class="dark" id="dark"></div>
+<div class="pets" aria-label="Her companions"><button type="button" data-p="cat">the calico</button><button type="button" data-p="dog">Rumpus</button></div>
+</div>
+<p class="dim" id="petout" aria-live="polite" style="min-height:1.6em">Her audience: a three-legged calico, a one-eyed shepherd mix, and a crow that refuses all names.</p>
+
+<div class="gifts" aria-label="The crow's gifts so far"><span>bottle caps</span><span>iridescent beetle wings</span><span>a small flat key · no lock found yet</span></div>
+
+<div class="rcpt" id="rcpt">
+<div class="in" id="rin" role="button" tabindex="0" aria-label="A yellowed receipt. Turn it over.">
+<div class="face">
+<div style="text-align:center;font-weight:600">ADELPHIA'S DELI</div>
+<div style="text-align:center">AUG 14 1987</div><hr>
+<div class="row"><span>EGG SALAD</span><span>—</span></div>
+<div class="row"><span>BLACK COFFEE</span><span>—</span></div>
+<div class="row"><span>PIE, SLICE</span><span>—</span></div><hr>
+<div class="row" style="font-weight:600"><span>TOTAL</span><span>$4.85</span></div>
+<div class="row"><span>CASH</span><span></span></div>
+<svg viewBox="0 0 200 110" aria-label="A ballpoint doodle: a small figure in a cork hat smoking beside a river"><g fill="none" stroke="#33406a" stroke-width="1.6" stroke-linecap="round"><path d="M10 92q30-8 60 0t60 0 60 0"/><path d="M10 100q30-8 60 0t60 0 60 0"/><ellipse cx="96" cy="50" rx="16" ry="13"/><path d="M78 40q18-14 36 0"/><path d="M80 40l-4 5M90 37l-1 6M100 37l1 6M110 40l3 5"/><circle cx="90" cy="51" r="2"/><circle cx="102" cy="51" r="2"/><path d="M90 58q6 4 12 0"/><path d="M104 58l18-4"/><path d="M124 52q4-8 0-14q-4-6 2-12"/><path d="M84 62q12 10 24 0l4 22h-32z"/><path d="M84 84l-6 4M110 84l6 4"/></g></svg>
+<div style="text-align:center;font-size:11px;opacity:.7;margin-top:4px">(tap to turn over)</div>
+</div>
+<div class="face back">See you soon.</div>
+</div>
+</div>
+
+<div class="v3out" id="v3out">
+<p>She writes, at the top of a fresh page, the date. Beneath it: <i>Today the bird brought me 1987.</i></p>
+<p>Beneath that: <i>Tomorrow I think the bird may bring me whoever sent it.</i></p>
+<p class="dim" style="font:13px 'IBM Plex Mono',monospace">Four feet tall. A cork hat. A hand-rolled cigarette by a river. She has never seen him. She recognizes him anyway. <a href="wheel.html">He sits at the centre of something →</a></p>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="hum.html" style="--r:-1deg">seen at the perimeter fence</a></li>
+<li><a href="shelf.html" style="--r:1deg">a library of infinite decaying pages</a></li>
+<li><a href="demon.html" style="--r:-.5deg">Graustark, the same ruin</a></li>
+<li><a href="liminal.html" style="--r:.5deg">someone filmed this town once</a></li>
+<li><a href="star.html" style="--r:-1deg">the second wall, under a broken moon</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const wall = document.getElementById('wall'), dark = document.getElementById('dark');
+  const move = e => { const r = wall.getBoundingClientRect(); dark.style.setProperty('--x', (e.clientX - r.left) + 'px'); dark.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
+  wall.addEventListener('pointermove', move); wall.addEventListener('pointerdown', move);
+  if (matchMedia('(hover:none)').matches) dark.style.setProperty('--r', '170px');
+  setInterval(() => { if (Math.random() < .35) { dark.classList.remove('flick'); void dark.offsetWidth; dark.classList.add('flick'); } }, 4000);
+
+  const crow = document.getElementById('crow'), bulge = document.getElementById('bulge');
+  let landed = false;
+  crow.addEventListener('click', () => {
+    if (landed) return; landed = true;
+    crow.style.left = '64%'; crow.style.top = '46%';
+    setTimeout(() => { crow.classList.add('peck'); bulge.classList.add('on'); document.getElementById('petout').textContent = 'The crow lands on the wall and pecks, twice, a few inches right of the chalk. The plaster bulges there.'; }, 1300);
+  });
+  bulge.addEventListener('click', () => {
+    if (bulge.classList.contains('chipped')) return;
+    bulge.classList.add('chipped'); bulge.setAttribute('aria-label', 'A hole in the plaster');
+    const r = document.getElementById('rcpt'); r.classList.add('on'); r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { crow.style.left = '62%'; crow.style.top = '3%'; crow.classList.remove('peck'); }, 900);
+  });
+  const rin = document.getElementById('rin'); let turned = false;
+  const turn = () => {
+    document.getElementById('rcpt').classList.toggle('flip');
+    if (!turned) { turned = true;
+      setTimeout(() => { document.getElementById('v3').classList.add('on'); document.getElementById('v3out').classList.add('on'); document.querySelector('.found').textContent = 'A third verse. This one feels like her own.'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }, 1200); }
+  };
+  rin.addEventListener('click', turn); rin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } });
+  const pet = { cat: 'The calico stops cleaning its paw, ignores the vastness, and resumes.', dog: 'Rumpus whines. Not distress, not contentment. Acknowledgment. The faded brown collar, no tag.' };
+  document.querySelectorAll('.pets button').forEach(b => b.addEventListener('click', () => { document.getElementById('petout').textContent = pet[b.dataset.p]; }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

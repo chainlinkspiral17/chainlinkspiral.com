@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>87.9 · Frequency interlude</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: an intercepted numbers-station broadcast on 87.9 with a cipher of tarot numerals. The visitor decodes the numbers and types the answer into a door to go deeper.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.wave{display:flex;align-items:flex-end;gap:3px;height:80px;margin:28px 0}
+.wave i{flex:1;background:var(--ink);opacity:.7;animation:bar 1.2s ease-in-out infinite alternate}
+@keyframes bar{from{height:8%}to{height:100%}}
+.nums{font-size:clamp(28px,7vw,54px);letter-spacing:.08em;color:var(--gold);margin:24px 0;font-weight:600}
+.nums span{display:inline-block;animation:glitch 5s infinite}
+.nums span:nth-child(2){animation-delay:.7s}.nums span:nth-child(3){animation-delay:1.4s}.nums span:nth-child(4){animation-delay:2.1s}.nums span:nth-child(5){animation-delay:2.8s}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>freq 87.9 · harmony creek relay · signal weak</span></div>
+<h1><span class="g">Frequency</span> interlude</h1>
+<p class="dim cur">intercepted between broadcasts. no character is in the room.</p>
+<div class="wave" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.7s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.55s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.65s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.25s"></i></div>
+<p class="line">[00:00:03] ...this is not a station. this is the noise the stations make against each other...</p>
+<p class="line" style="animation-delay:.3s">[00:00:11] ...the woman at the desk says the books know where you have been...</p>
+<p class="line" style="animation-delay:.6s">[00:00:19] ...repeating. repeating. the cards will read it to you:</p>
+<p class="nums" aria-label="Eight, two, three, six, zero"><span>VIII</span> · <span>II</span> · <span>III</span> · <span>VI</span> · <span>0</span></p>
+<p class="line dim" style="animation-delay:.9s">[00:00:31] every card exhales once. drop the article. keep only the first breath of each name.</p>
+<p class="line dim" style="animation-delay:1.05s">[00:00:35] ...a girl's voice, young, dry, somewhere south: <a href="smolvud.html">help me find them</a>...</p>
+<p class="line dim" style="animation-delay:1.2s">[00:00:38] ...where she keeps them. where she keeps them. where she...</p>
+<p class="line dim" style="animation-delay:1.35s">[00:00:41] ...interference on the relay. <a href="nexcorp.html">a corporate jingle</a>, played backwards...</p>
+<p class="line hot" style="animation-delay:1.5s">[00:00:44] carrier lost.</p>
+<form class="door" data-h="3eefa42d52064c480030a45d5813c250a9d15aeb1e6296eae68ca401e6bb1e6f">
+<label for="word">SPEAK THE WORD AND THE DOOR OPENS</label>
+<div class="row"><input id="word" name="word" autocomplete="off" spellcheck="false" placeholder="one word"><button type="submit">Tune</button></div>
+<output aria-live="polite"></output>
+</form>
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="nexcorp.html" style="--r:-1deg">who is jamming the relay?</a></li>
+<li><a href="reader.html" style="--r:1deg">who else listens after midnight?</a></li>
+<li><a href="egretta.html" style="--r:-.5deg">who meets on Thursdays?</a></li>
+<li><a href="cosmic.html" style="--r:-.7deg">a Speak &amp; Spell that does what it does</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

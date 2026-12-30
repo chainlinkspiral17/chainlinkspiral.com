@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Oh Seven</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Natalie David's apartment in Simons before dawn, where a turntable that is switched off plays three words and says a visitor is coming, and a woman named Miriam arrives with a crow.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0d0a12}
+.room{position:relative;margin-top:22px;height:420px;border:1px solid #2a2033;overflow:hidden;background:radial-gradient(ellipse at 30% 90%,#3a2a1c 0,#1a1220 45%,#0a0810 85%)}
+.clock{position:absolute;right:18px;top:14px;font:600 34px "IBM Plex Mono",monospace;color:#ff6a4a;text-shadow:0 0 12px #ff4a2a99;letter-spacing:2px}
+.window{position:absolute;right:8%;top:24%;width:120px;height:150px;border:3px solid #2c2436;background:linear-gradient(#141228,#2a2440);transition:background 4s}
+.window.dawn{background:linear-gradient(#c9b98a,#8a8070)}
+.candle{position:absolute;left:46%;bottom:22%;width:10px;height:34px;background:#e8dcc0}
+.candle::after{content:"";position:absolute;left:1px;top:-14px;width:8px;height:14px;border-radius:50% 50% 40% 40%;background:#ffcf6a;box-shadow:0 0 22px #ffb04a;animation:fl 1.4s infinite alternate}
+@keyframes fl{to{transform:scaleY(.8) translateX(1px)}}
+.deck{position:absolute;left:4%;bottom:6%;display:flex;gap:8px}
+.card{width:58px;height:92px;border:1px solid #6a5a7a;border-radius:4px;background:repeating-linear-gradient(45deg,#2a1e3a 0 6px,#221830 6px 12px);cursor:pointer;padding:0;font:600 10px "IBM Plex Mono",monospace;color:#f0e6d0;transition:transform .5s}
+.card.up{background:#efe6d0;color:#1a1422;transform:translateY(-10px)}
+.player{position:absolute;left:8%;top:16%;width:170px;height:110px;background:#2a2026;border:1px solid #4a3a44;border-radius:4px}
+.platter{position:absolute;left:18px;top:12px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#c43a3a 0 14%,#111 15% 100%)}
+.platter.spin{animation:sp 1.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:22px;top:10px;width:6px;height:80px;background:#bbb;transform-origin:top center;transform:rotate(8deg);transition:transform 3s}
+.arm.down{transform:rotate(34deg)}
+.lamp{position:absolute;left:128px;top:86px;width:8px;height:8px;border-radius:50%;background:#220}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{font:600 13px "IBM Plex Mono",monospace;background:#1c1424;color:#f0e2ff;border:1px solid #3e2e52;padding:10px 14px;min-height:44px;cursor:pointer}
+.tools button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:2.6em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#e6d8f2}
+.visitor{display:none;margin:20px 0 0;padding:18px 20px;border-left:3px solid #8a7aa0;background:#160f1e;font:19px/1.5 "Cormorant Garamond",serif;color:#efe6f6;animation:rise .8s both}
+.visitor.on{display:block}
+.visitor p{margin:.4em 0}
+.car{display:none;margin-top:18px;font:12px "IBM Plex Mono",monospace;color:#a89cbc}
+.car.on{display:block;animation:rise 1s both}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="hanged.html">← the Hanged Man</a><span>vol. V · Major Arcana · XVIII The Moon</span></div>
+<h1>Five <span class="g">Oh Seven</span></h1>
+<p class="dim">Simons, late April, before dawn. Natalie David has been up all night with the cards. The patterns were not random. The patterns had a sender. Turn the cards and wait for the room to answer.</p>
+
+<div class="room" id="room" role="img" aria-label="A small apartment before dawn. A turntable with its power light off, a candle burning low, tarot cards on a rug, a window still dark.">
+<div class="clock" id="clock">4:58</div>
+<div class="window" id="win"></div>
+<div class="player"><div class="platter" id="platter"></div><div class="arm" id="arm"></div><div class="lamp"></div></div>
+<div class="candle"></div>
+<div class="deck" id="deck"></div>
+</div>
+<div class="tools">
+<button type="button" id="intercom" disabled>press the intercom</button>
+<button type="button" id="pocket" disabled>take the card off the windowsill</button>
+</div>
+<p class="out" id="out" aria-live="polite">Three cards face down on the rug. She counts things. She was a dancer.</p>
+
+<div class="visitor" id="visitor">
+<p>Not a man in a charcoal suit. A woman, mid-sixties. Silver hair in a loose braid, a grey wool coat, a canvas bag. On her shoulder, still and bright-eyed, a crow with a small chip in its left wing.</p>
+<p>“I’m sorry about the hour. I’m Miriam. I’ve been driving all night. I think you were told I was coming.”</p>
+<p>“I was told a visitor was coming.”</p>
+<p>“Close enough.” A pause. “I’m a friend of Joanna LeMoine’s.”</p>
+<p>“You don’t have to come. I’m not going to force you. This is a ride, not a collection.”</p>
+</div>
+<p class="car" id="car">05:31 · 2009 Subaru wagon, dark green, immaculate · thermos of coffee, folded blanket · one passenger riding on the roof</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="star.html" style="--r:-1deg">who sent the letter</a></li>
+<li><a href="hanged.html" style="--r:1deg">the card in her pocket</a></li>
+<li><a href="smolvud.html" style="--r:-.5deg">a town that smells of cedar</a></li>
+<li><a href="world.html" style="--r:.5deg">where the ride ends</a></li>
+<li><a href="judgement.html" style="--r:-1deg">the same morning, everywhere</a></li>
+<li><a href="harmony.html" style="--r:-.7deg">a gravel turnout past the last named road</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out');
+  const clock = document.getElementById('clock');
+  const deck = document.getElementById('deck');
+  const cards = [
+    ['THE MOON', 'The Moon, upright. The road you can see only by the light that is not quite there.'],
+    ['THE CHARIOT', 'The Chariot. Somebody is already moving. Somebody has been driving for hours.'],
+    ['THE HANGED MAN', 'Not in the deck. She looks at the windowsill. The Hanged Man is there, where it has been all night, out of the deck of its own accord.']
+  ];
+  let turned = 0;
+  cards.forEach((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.setAttribute('aria-label', 'Face-down card ' + (i + 1));
+    b.addEventListener('click', () => {
+      if (b.classList.contains('up')) return;
+      b.classList.add('up'); b.textContent = c[0]; b.setAttribute('aria-label', c[0]); out.textContent = c[1]; turned++;
+      clock.textContent = ['5:01', '5:04', '5:07'][turned - 1];
+      if (turned === 3) setTimeout(play, 1800);
+    });
+    deck.appendChild(b);
+  });
+  function play() {
+    out.textContent = 'At five oh-seven the record player clicks. The power light is dark. The tonearm lifts itself anyway.';
+    document.getElementById('arm').classList.add('down');
+    setTimeout(() => {
+      document.getElementById('platter').classList.add('spin');
+      out.textContent = 'The needle kisses the vinyl. Three words of I Put a Spell on You, and then a voice that is not quite Nina’s: Natalie. You have a visitor coming. Wake the girl. Both of her.';
+    }, 3200);
+    setTimeout(() => {
+      document.getElementById('platter').classList.remove('spin');
+      document.getElementById('arm').classList.remove('down');
+      clock.textContent = '5:14';
+      out.textContent = '“Thank you,” she says to the room. The under-cabinet light dims by one small degree. At five fourteen the bell at the street door rings.';
+      const ic = document.getElementById('intercom'); ic.disabled = false; ic.focus();
+    }, 11000);
+  }
+  document.getElementById('intercom').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    out.textContent = 'She does not ask who it is. She has already, in some sense, been told. Slow feet on the stair, and behind them something lighter, a step behind.';
+    setTimeout(() => { document.getElementById('visitor').classList.add('on'); document.getElementById('pocket').disabled = false; }, 2600);
+  });
+  document.getElementById('pocket').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    clock.textContent = '5:31';
+    document.getElementById('win').classList.add('dawn');
+    out.textContent = 'The cards on the table she leaves spread. They have done their work. The Hanged Man goes in her coat pocket. She does not argue with a card that asks to come along. She leaves the light on, so the apartment stays open.';
+    setTimeout(() => { document.getElementById('car').classList.add('on'); document.querySelector('.found').textContent = 'The crow does not ride inside. It rides above. → world.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }, 2600);
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity is Optional After Midnight</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Natalie David's apartment in Simons after a shift at D'Ambrosio's, where the Hanged Man card turns the room upside down, the Wheel of Fortune keeps rising to the top of the deck, and a call comes in after midnight.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.apt{position:relative;margin-top:22px;height:440px;border:1px solid #2a2433;overflow:hidden;background:linear-gradient(#141020 0 62%,#2a1f2a 62%);transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+.apt.flip{transform:rotate(180deg)}
+.apt .blind{position:absolute;left:8%;top:8%;width:22%;height:40%;background:repeating-linear-gradient(#cfd6ff33 0 3px,transparent 3px 10px),#0c0a14;border:2px solid #2f2840}
+.apt .moon{position:absolute;left:10%;top:44%;width:40%;height:60%;background:linear-gradient(160deg,rgba(207,214,255,.14),transparent 60%);clip-path:polygon(0 0,40% 0,100% 100%,30% 100%);pointer-events:none}
+.apt .books{position:absolute;right:6%;bottom:38%;display:flex;align-items:flex-end;gap:2px}
+.apt .books i{display:block;width:12px;background:var(--c);transform:rotate(var(--t));transform-origin:bottom}
+.apt .stool{position:absolute;right:20%;bottom:38%;width:40px;height:22px;background:#3a2c2a;border-radius:3px}
+.apt .player{position:absolute;left:38%;bottom:30%;width:120px;height:60px;background:#2c2232;border:1px solid #4a3c55}
+.apt .player .rec{position:absolute;left:12px;top:-14px;width:84px;height:84px;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#1d1d1d 2px 4px);transform:scaleY(.3);animation:spin 1.8s linear infinite paused}
+.apt.play .player .rec{animation-play-state:running}
+.apt .rug{position:absolute;left:24%;bottom:6%;width:52%;height:18%;border-radius:50%;background:radial-gradient(#5a3a4a,#2a1f2a 70%)}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#efe4cc;opacity:.5;animation:float var(--d) ease-in-out infinite}
+@keyframes float{50%{transform:translate(var(--dx),-30px);opacity:.15}}
+.card{position:absolute;left:46%;bottom:9%;width:46px;height:74px;border:0;padding:0;cursor:pointer;background:#efe4cc;border-radius:4px;box-shadow:0 0 18px rgba(239,228,204,.6);transform:rotate(-12deg);display:grid;place-items:center}
+.card svg{width:34px;height:60px}
+.deck{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.deck button{font:600 13px "IBM Plex Mono",monospace;background:#16121f;color:#e6dcf5;border:1px solid #3c3150;padding:10px 14px;min-height:44px;cursor:pointer}
+.deck output{font:italic 19px "Cormorant Garamond",serif;color:#cdbfe6}
+.phone{display:none;margin-top:24px;padding:16px;border:1px solid #3c3150;background:#0e0b15;animation:rise .5s both}
+.phone.on{display:block}
+.phone .scr{font:600 16px "IBM Plex Mono",monospace;color:#e6dcf5;animation:blink 1s steps(1) infinite}
+.phone.ans .scr{animation:none}
+.phone .lines p{margin:6px 0;font:19px/1.4 "Cormorant Garamond",serif}
+.phone .lines b{font:600 11px "IBM Plex Mono",monospace;color:#9c8cb8;margin-right:8px}
+.clock{font:600 13px "IBM Plex Mono",monospace;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="take2.html">← Take Two</a><span>vol. V · Major Arcana · XII The Hanged Man</span></div>
+<h1>Gravity is Optional <span class="g">After Midnight</span></h1>
+<p class="dim">Simons. Same stale air as the flagship, different zip code. The uniform is on the back of the bathroom door. Inside: the refrigerator hum, dust in the moonlight, a needle about to drop.</p>
+
+<div class="apt" id="apt" role="img" aria-label="Natalie's apartment at night: blinds, a record player, leaning books, a step-stool, a rug, and one tarot card glowing on the floor">
+<div class="blind"></div><div class="moon"></div>
+<div class="books" id="books"></div>
+<div class="stool" title="no one is standing here"></div>
+<div class="player"><div class="rec"></div></div>
+<div class="rug"></div>
+<button type="button" class="card" id="card" aria-label="A tarot card face up on the rug">
+<svg viewBox="0 0 34 60" aria-hidden="true"><g stroke="#3a2a4a" stroke-width="1.4" fill="none"><path d="M4 6h26"/><path d="M17 6v14"/><circle cx="17" cy="44" r="6" fill="#d4a74a" stroke="none" opacity=".5"/><circle cx="17" cy="44" r="4"/><path d="M17 20v20M11 28h12M17 28l-6-8M17 28l6-8"/></g></svg>
+</button>
+</div>
+<div class="deck">
+<button type="button" id="needle">drop the needle</button>
+<button type="button" id="shuffle">shuffle the deck</button>
+<output id="dout" aria-live="polite"></output>
+</div>
+<p class="clock" id="clock">11:58 PM · Tuesday nearing Wednesday</p>
+
+<div class="phone" id="phone">
+<div class="scr" id="scr">NICOLA G. · calling</div>
+<button type="button" id="answer" style="margin-top:10px;font:600 13px 'IBM Plex Mono',monospace;background:#e6dcf5;color:#0e0b15;border:0;padding:10px 14px;min-height:44px;cursor:pointer">answer</button>
+<div class="lines" id="lines" aria-live="polite"></div>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="wheel.html" style="--r:-1deg">the wheel kept turning</a></li>
+<li><a href="pier.html" style="--r:1deg">two of us, arriving somewhere else</a></li>
+<li><a href="labyrinth.html" style="--r:-.5deg">another D'Ambrosio's waitress</a></li>
+<li><a href="liminal.html" style="--r:.5deg">liminal ground</a></li>
+<li><a href="moon.html" style="--r:-1deg">the card she keeps</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const apt = document.getElementById('apt'), out = document.getElementById('dout');
+  const books = document.getElementById('books');
+  ['#6a4a6a', '#3e5a6a', '#8a6a3a', '#4a3a5a', '#6a3a3a', '#3a5a4a'].forEach((c, i) => { const b = document.createElement('i'); b.style.cssText = '--c:' + c + ';--t:' + ((i % 3) - 1) * 9 + 'deg;height:' + (40 + i * 7) + 'px'; books.appendChild(b); });
+  for (let i = 0; i < 14; i++) { const d = document.createElement('span'); d.className = 'dust'; d.style.cssText = 'left:' + (14 + Math.random() * 30) + '%;top:' + (40 + Math.random() * 40) + '%;--d:' + (4 + Math.random() * 5) + 's;--dx:' + (Math.random() * 30 - 15) + 'px'; apt.appendChild(d); }
+  let step = 0;
+  document.getElementById('needle').addEventListener('click', () => { apt.classList.add('play'); out.textContent = 'She doesn\'t dance, not the way the world means it. She moves. The sound is coming, faintly, from behind her right shoulder. About the height of someone on the step-stool. No one is on the step-stool.'; });
+  const card = document.getElementById('card');
+  card.addEventListener('click', () => {
+    apt.classList.add('flip');
+    out.textContent = 'The Hanged Man. The floor becomes the ceiling. The record player is up there now, cord trailing toward a wall that was a floor ten seconds ago.';
+    setTimeout(() => { apt.classList.remove('flip'); out.textContent = 'The room corrects itself. Trick of tired eyes. Probably. She sets the card face up on the windowsill. Cards that come out face up on their own are not returned to the deck.'; card.hidden = true; step = Math.max(step, 1); }, 2600);
+  });
+  let tries = 0;
+  document.getElementById('shuffle').addEventListener('click', () => {
+    tries++;
+    if (tries < 3) { out.textContent = 'The Wheel of Fortune tries to slide to the top under her thumb.' + (tries === 2 ? ' Again.' : ''); return; }
+    out.textContent = 'Third time, she allows it. The Wheel sits on top, face down. She taps it once. The cards mostly want, like everyone else, only to be noticed.';
+    if (step >= 1 && !document.getElementById('phone').classList.contains('on')) {
+      document.getElementById('clock').textContent = '12:41 AM';
+      setTimeout(() => document.getElementById('phone').classList.add('on'), 1500);
+    }
+  });
+  const lines = document.getElementById('lines');
+  const conv = [
+    ['NATALIE', 'Nic.'], ['NICOLA', 'Did I wake you.'], ['NATALIE', 'No. What\'s going on.'],
+    ['NICOLA', 'Nat. I think I need a reading.'], ['NATALIE', 'You\'re in Graustark. I\'m in Simons. That\'s three hours.'],
+    ['NICOLA', 'I\'m in my car. I\'m halfway.'], ['NATALIE', 'Come. I\'ll be here. Park on Magnolia. Don\'t bring anyone else.'],
+    ['', '3:42 AM. The bell rings.'],
+    ['NATALIE', 'Before we start. How many of you came in just now.'],
+    ['NICOLA', 'Two. There are two of us. Which one of us would you like to read.'],
+    ['NATALIE', 'Both. I\'ll read for both. We\'ll do it twice.']
+  ];
+  document.getElementById('answer').addEventListener('click', e => {
+    e.currentTarget.hidden = true; document.getElementById('phone').classList.add('ans'); document.getElementById('scr').textContent = 'NICOLA G. · connected';
+    conv.forEach(([w, t], i) => setTimeout(() => {
+      const p = document.createElement('p'); p.innerHTML = (w ? '<b>' + w + '</b>' : '') + (w ? '' : '<i>') + t + (w ? '' : '</i>'); lines.appendChild(p);
+      if (i === 9) p.style.color = '#7fd39c';
+      if (i === conv.length - 1) { document.getElementById('clock').textContent = '3:42 AM · the kettle begins to sing'; document.querySelector('.found').textContent = 'Two of them. One is called Aria. → pier.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }
+    }, i * 1400));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

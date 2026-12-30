@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftnet feed</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Driftnet, a social feed where characters from across the volumes post, from Gully at the Small Wood crab shack and Lena above The Salty Tome to Maya in the back room of Cosmic Comics and John Frank on the late shift in Graustark.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.chips button{font:600 12px "IBM Plex Mono",monospace;background:#000;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fog);color:#071016;border-color:var(--fog)}
+.feed{display:grid;gap:14px;max-width:620px}
+.post{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;animation:rise .5s both}
+.post[hidden]{display:none}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace;color:#071016;background:var(--c,var(--fog))}
+.hd{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:13px}
+.hd b{color:var(--ink)}
+.hd span{color:var(--dim);font-size:12px}
+.hd em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#071016;background:var(--dim);border-radius:3px;padding:1px 6px}
+.tx{margin:6px 0 0;font-size:15px;line-height:1.55}
+.tx a{color:var(--fog)}
+.post img{display:block;width:100%;height:auto;margin-top:10px;border-radius:8px;border:1px solid var(--line)}
+.act{display:flex;gap:16px;margin-top:8px}
+.act button{font:12px "IBM Plex Mono",monospace;background:none;border:0;color:var(--dim);min-height:36px;padding:0 4px;cursor:pointer}
+.act button[aria-pressed=true]{color:var(--hot)}
+.gone{opacity:.5;font-style:italic}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>driftnet · everyone, all volumes, right now</span></div>
+<h1>Drift<span class="g">net</span></h1>
+<p class="dim">Where everybody went after the board went quiet.</p>
+
+<div class="chips" role="group" aria-label="Filter by volume">
+<button type="button" data-v="all" aria-pressed="true">everyone</button>
+<button type="button" data-v="II" aria-pressed="false">Small Wood</button>
+<button type="button" data-v="V" aria-pressed="false">Major Arcana</button>
+<button type="button" data-v="VI" aria-pressed="false">Planned Community</button>
+<button type="button" data-v="VII" aria-pressed="false">Milk &amp; Honey</button>
+<button type="button" data-v="X" aria-pressed="false">Drift Wood</button>
+</div>
+
+<section class="feed" aria-label="Posts">
+<article class="post" data-v="X"><div class="av" style="--c:#d4a74a">G</div><div><div class="hd"><b>gully</b><span>@crabshack_sw · 2h</span><em>X</em></div><p class="tx">twenty-two flyers on the wall now. same crab. still twenty bucks. he still won't sign the new ones.</p><img src="img/dw-flyer.jpg" alt="An old Drift Wood strip of Gully hanging crab flyers on the shack wall" loading="lazy"><div class="act"><button type="button" aria-pressed="false" data-n="41">♥ 41</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="VI"><div class="av" style="--c:#8fb7cc">M</div><div><div class="hd"><b>maya</b><span>@cosmic_backroom · 3h</span><em>VI</em></div><p class="tx">The Monolith is dead. Fried itself on a file path. Before it died it said NINE. LOCUST. SEVENTEEN. DOOR. If you know what that means, the <a href="bbs.html">87.9 board</a> still answers.</p><div class="act"><button type="button" aria-pressed="false" data-n="88">♥ 88</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="VII"><div class="av" style="--c:#7fd39c">L</div><div><div class="hd"><b>lena</b><span>@above_the_salty_tome · 6:42 AM</span><em>VII</em></div><p class="tx">Up at 6:42 again. Drew the octopus again. Something happens at this minute and I keep almost seeing it. <a href="smolvud.html">same minute, three places</a>.</p><img src="img/lena-octopus-study.jpg" alt="An octopus study in Lena's sketchbook" loading="lazy"><div class="act"><button type="button" aria-pressed="false" data-n="27">♥ 27</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="V"><div class="av" style="--c:#e0703f">J</div><div><div class="hd"><b>John Frank</b><span>@jfrank · 3:47 AM or 3:48</span><em>V</em></div><p class="tx">Updated the oddities log. Three hits this month, two are me. If you're the third, <a href="web.html#oddities">hi</a>.</p><div class="act"><button type="button" aria-pressed="false" data-n="2">♥ 2</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="VI"><div class="av" style="--c:#b9a2e6">J</div><div><div class="hd"><b>jesse</b><span>@not_the_darkroom · 5h</span><em>VI</em></div><p class="tx">Dad labeled the downstairs bathroom The Darkroom. The prints come out wrong. The hallway bends in them. Not posting them. Not posting them.</p><div class="act"><button type="button" aria-pressed="false" data-n="14">♥ 14</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="II"><div class="av" style="--c:#c9b98a">E</div><div><div class="hd"><b>Egretta Society</b><span>@blueheron_books · 1d</span><em>II</em></div><p class="tx">New newsletter is out. Minutes, current issues and the book of the month. <a href="egretta.html">read it at the shop</a>.</p><div class="act"><button type="button" aria-pressed="false" data-n="19">♥ 19</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="V"><div class="av" style="--c:#555">E</div><div><div class="hd"><b>Elicia Duchane</b><span>@whispersliminal · account deactivated</span><em>V</em></div><p class="tx gone">This account is no longer active. Its <a href="web.html#liminal">last site</a> is past due.</p></div></article>
+
+<article class="post" data-v="V"><div class="av" style="--c:#e0703f">ꙮ</div><div><div class="hd"><b>demon_01</b><span>@temple_warehouse · now</span><em>V</em></div><p class="tx">YOU SCROLLED PAST THREE POSTS TO GET HERE. WE NOTICED. <a href="demon.html">TELEMETRY</a>.</p><div class="act"><button type="button" aria-pressed="false" data-n="666">♥ 666</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="X"><div class="av" style="--c:#efe4cc">A</div><div><div class="hd"><b>a_finch</b><span>@a_finch · 1999</span><em>X</em></div><p class="tx">I'm working.</p><div class="act"><button type="button" aria-pressed="false" data-n="1">♥ 1</button><button type="button">↺ reply</button></div></div></article>
+
+<article class="post" data-v="VI"><div class="av" style="--c:#8fb7cc">N</div><div><div class="hd"><b>NexCorp™ Harmony Creek</b><span>@nexcorp · promoted</span><em>VI</em></div><p class="tx">Your neighbors care about your optimization. Please review this week's <a href="nexcorp.html">community notices</a>. Stay optimized.</p><div class="act"><button type="button" aria-pressed="false" data-n="0">♥ 0</button><button type="button">↺ reply</button></div></div></article>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="driftwood.html" style="--r:-1deg">who drew the crab?</a></li>
+<li><a href="bbs.html" style="--r:1deg">what does NINE LOCUST SEVENTEEN open?</a></li>
+<li><a href="web.html" style="--r:-.5deg">whose sites are still up?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const chips = document.querySelectorAll('.chips button');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    document.querySelectorAll('.post').forEach(p => { p.hidden = c.dataset.v !== 'all' && p.dataset.v !== c.dataset.v; });
+  }));
+  document.querySelectorAll('.act button[data-n]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true', n = +b.dataset.n + (on ? 1 : 0);
+    b.setAttribute('aria-pressed', on); b.textContent = '♥ ' + n;
+    dispatchEvent(new CustomEvent('mm-door', { detail: on }));
+  }));
+  document.querySelectorAll('.act button:not([data-n])').forEach(b => b.addEventListener('click', () => { b.textContent = '↺ replies are closed'; }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

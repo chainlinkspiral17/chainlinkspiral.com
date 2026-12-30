@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Station Oracles</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Planned Community, chapter two. A Monday in Harmony Creek where every tool knows what it is for, and Sam and Maya start drawing the network they have been inserted into, one node at a time.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0a0f12}
+.board{position:relative;margin-top:20px;border:1px solid #20323a;background:radial-gradient(#12222a 1px,transparent 1px) 0 0/18px 18px,#0c161b}
+.board svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node circle{fill:#14262e;stroke:#3a6a7a;stroke-width:2;transition:fill .3s,stroke .3s}
+.node.open circle{fill:#2a5a68;stroke:#7fd8e8}
+.node.hidden{display:none}
+.node text{font:600 10px "IBM Plex Mono",monospace;fill:#cfeaf2;pointer-events:none}
+.node:focus{outline:none}
+.node:focus circle{stroke:#f2e6a8;stroke-width:3}
+.edge{stroke:#7fd8e8;stroke-width:1.5;stroke-dasharray:4 4;opacity:0;transition:opacity .8s}
+.edge.on{opacity:.7}
+.card{margin-top:14px;border-left:3px solid #7fd8e8;padding:6px 0 6px 16px;min-height:7em}
+.card h2{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#7fd8e8;margin:0 0 6px}
+.card p{font:19px/1.5 "Cormorant Garamond",serif;color:#e6f0f2;margin:.3em 0}
+.card .sms{font:13px/1.5 "IBM Plex Mono",monospace;background:#16262c;color:#d8f0f6;padding:8px 10px;display:inline-block}
+.weather{font:12px "IBM Plex Mono",monospace;color:#6a9aa8;margin-top:8px}
+</style>
+</head>
+<body data-mood="corporate">
+<main>
+<div class="top"><a href="kwikstop.html">← chapter one</a><span>vol. VI · Planned Community · Chapter 2 · The Magician, reversed</span></div>
+<h1>Gas Station Oracles &amp; <span class="g">Slushie Futures</span></h1>
+<p class="dim">Monday, 9:04 AM. The Kwik Stop thermometer has been stuck at 97 for three summers. The actual temperature is 89. By one PM it will be 104. Every tool in Harmony Creek knows what it is for. None of them has asked the question back. Open a node; it shows you who it touches.</p>
+<p class="weather" id="wx">97°F (actually 89°F)</p>
+
+<div class="board">
+<svg viewBox="0 0 640 400" id="svg" role="group" aria-label="Network of people in Harmony Creek">
+<g id="edges"></g><g id="nodes"></g>
+</svg>
+</div>
+<div class="card" id="card" aria-live="polite"><h2>08:15 · PSA DATABASE</h2><p>Diego Ramos: unreachable at scheduled workplace, contact pending. Cross-referenced to Chief Miller’s office at 08:15. He does not act on it. He archives it in a folder labeled PENDING — R. The oldest notification in that folder dates to 2019.</p></div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="catalogue.html" style="--r:-1deg">Tuesday: a list she never had</a></li>
+<li><a href="cosmic.html" style="--r:.7deg">tap the glass twice with your key</a></li>
+<li><a href="labyrinth.html" style="--r:-.5deg">Labyrinths, third shelf from the top</a></li>
+<li><a href="harmony.html" style="--r:.6deg">a woman with a cardboard tube</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const N = {
+    chief: { x: 110, y: 90, l: 'CHIEF MILLER', to: ['psa', 'sam'], h: '08:15 · CHIEF MILLER', p: ['He receives the notification. He archives it in PENDING — R. Four other notifications are already in there.'] },
+    psa: { x: 110, y: 230, l: 'PSA', to: ['skip'], h: '08:14 · THE PSA', p: ['Skip Donnelly files the notation at 8:14. The small checkbox field is cross-referenced, per NexCorp HR protocol, to the Chief at 8:15.'] },
+    skip: { x: 110, y: 340, l: 'SKIP', to: [], h: 'SKIP DONNELLY', p: ['Thirty-nine, shift supervisor, vaping, reading his phone more or less continuously. A node that does not know it is one.'] },
+    rick: { x: 330, y: 200, l: 'RICK', to: ['reporter', 'maya', 'hal', 'ft'], h: '11:38 · COSMIC COMICS', p: ['A woman in a HOUSTON CHRONICLE lanyard: “Tell him it’s the friend of the friend. From the piece.” Rick does not look up for two full seconds. “If anybody else walks in while she’s here, tap the glass twice with your key.”', '“Has F.T. talked to you yet?” “Yeah.” “Yes. All three. Your dad is not in a good place, Maya. But before he wasn’t, he spent a long time making sure there would be people around you.”'] },
+    reporter: { x: 470, y: 90, l: 'THE REPORTER', to: ['sedan'], h: 'THE FRIEND OF THE FRIEND', p: ['Maybe thirty. Dark hair pulled back with the tension of somebody who does not like it in her face. Twenty minutes in the back office. She nods at Maya on the way out and does not speak.'] },
+    maya: { x: 330, y: 340, l: 'MAYA', to: ['sam', 'ft'], h: '12:02 · MAYA', p: ['“Rick is a node. My grandmother is a node. F.T. is a node. Whatever the network is, it was already running in this town before I got here. I have been inserted into it. I do not yet know what my own position is.”'] },
+    hal: { x: 470, y: 340, l: 'HAL · THE BINDERY', to: [], h: 'NEW AUBURN · THE BINDERY', p: ['“Go in. Ask for the Borges section. Pick up the copy of Labyrinths on the third shelf from the top.” Forty minutes each way. Rick gives her the afternoon and a twenty.'] },
+    ft: { x: 560, y: 200, l: 'F.T.', to: [], h: 'F.T.', p: ['“That’s a question you’re going to have to ask him yourself, kiddo. I can tell you he’s a friend.” “Where is he.” “Same answer.”', '“Just keep noticing.” “That’s what he said, too.” “Yeah. He would.”'] },
+    sam: { x: 220, y: 120, l: 'SAM', to: ['sedan', 'graciela'], h: '13:47 · KWIK STOP', p: ['The golf-shirt man again. “You working tomorrow? Morning or evening?” “Morning,” she lies. “Six to two.” She is off until Wednesday.'] },
+    sedan: { x: 360, y: 60, l: 'THE SEDAN', to: ['graciela'], h: 'THE WHITE SEDAN', p: ['He gets in the passenger side. There is a woman in the driver’s seat. She is wearing a press lanyard. It still has no front plate.'] },
+    graciela: { x: 220, y: 290, l: 'GRACIELA', to: ['maya'], h: '13:59 · GRACIELA RAMOS', p: ['Sam: <span class="sms">the sedan came back. two people this time. i think they are watching me.</span>', 'Forty seconds later: <span class="sms">Mija. They are not watching you. They are protecting you. Do not approach them. Do not avoid them. Continue as you have been. — G.</span>', 'Graciela knew the sedan. Graciela is a node.'] }
+  };
+  const NS = 'http://www.w3.org/2000/svg', ng = document.getElementById('nodes'), eg = document.getElementById('edges');
+  const shown = new Set(['chief', 'rick', 'sam']), opened = new Set();
+  Object.entries(N).forEach(([k, n]) => {
+    n.to.forEach(t => { const e = document.createElementNS(NS, 'line'); e.setAttribute('class', 'edge'); e.setAttribute('x1', n.x); e.setAttribute('y1', n.y); e.setAttribute('x2', N[t].x); e.setAttribute('y2', N[t].y); e.dataset.a = k; e.dataset.b = t; eg.appendChild(e); });
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'node' + (shown.has(k) ? '' : ' hidden')); g.setAttribute('tabindex', shown.has(k) ? '0' : '-1'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', n.l);
+    g.innerHTML = '<circle cx="' + n.x + '" cy="' + n.y + '" r="26"/><text x="' + n.x + '" y="' + (n.y + 42) + '" text-anchor="middle">' + n.l + '</text>';
+    n.el = g; ng.appendChild(g);
+    const go = () => open(k);
+    g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  const wx = ['97°F (actually 89°F)', '97°F (actually 94°F)', '97°F (actually 99°F)', '97°F (actually 104°F)'];
+  function open(k) {
+    const n = N[k]; opened.add(k); n.el.classList.add('open');
+    document.getElementById('card').innerHTML = '<h2>' + n.h + '</h2>' + n.p.map(x => '<p>' + x + '</p>').join('');
+    n.to.forEach(t => { N[t].el.classList.remove('hidden'); N[t].el.setAttribute('tabindex', '0'); });
+    eg.querySelectorAll('.edge').forEach(e => { if (e.dataset.a === k) e.classList.add('on'); });
+    document.getElementById('wx').textContent = wx[Math.min(3, Math.floor(opened.size / 3))];
+    if (opened.size === Object.keys(N).length) {
+      document.getElementById('card').innerHTML += '<p>She does not, until this moment, have the word node for what she is beginning to map. Maya will give it to her in late June over two iced coffees. Today Sam has only the small word inside. She notes the deficit for future correction.</p>';
+      document.querySelector('.found').textContent = 'a list she never had → catalogue.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+    }
+  }
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The one wheel</title>
+<meta name="claude:search" content="The last hidden page of the Modern Mythology alternate reality game: a turning wheel of the twenty-two major arcana around the ten volumes of the cycle, with the Frog at the centre and a closing verse.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+:root{--ink:#ede3cf;--dim:#a39886}
+body{background:radial-gradient(circle at 50% 38%,#2a1f10 0%,#060508 60%)}
+.wh{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:24px auto 8px}
+.o,.n{position:absolute;inset:0;border-radius:50%}
+.o{border:1px solid rgba(212,167,74,.5);animation:spin 120s linear infinite}
+.n{inset:22%;border:1px dashed rgba(212,167,74,.4);animation:spin 70s linear infinite reverse}
+.o span,.n span{position:absolute;left:50%;top:0;height:50%;transform-origin:0 100%}
+.o em,.n em{position:absolute;left:0;top:6px;transform:translateX(-50%);font:600 clamp(11px,2.4vw,15px) "IBM Plex Mono",monospace;font-style:normal;color:var(--gold)}
+.n em{color:var(--fog)}
+.o span::after{content:"";position:absolute;left:0;top:32px;width:1px;height:calc(100% - 32px);background:linear-gradient(rgba(212,167,74,.35),transparent 60%)}
+.hub{position:absolute;inset:38%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#3b2a10,#0d0b10 70%);box-shadow:0 0 60px rgba(212,167,74,.35)}
+.hub svg{width:62%;height:auto}
+.verse{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,5vw,38px);line-height:1.25;text-align:center;margin:28px 0}
+.trail{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0;font-size:13px}
+.trail span{border:1px solid var(--line);padding:6px 12px;color:var(--dim)}
+.trail span b{color:var(--gold);font-weight:600}
+.mh{margin:44px 0 10px;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:28px;color:var(--gold)}
+.map{width:100%;max-width:640px;display:block;margin:0 auto}
+.map line{stroke:#5a1f1f;stroke-width:1.2;stroke-dasharray:3 4}
+.map circle{fill:var(--bg);stroke:var(--dim);stroke-width:2;transition:fill .3s}
+.map text{fill:var(--dim);font:12px "IBM Plex Mono",monospace;text-anchor:middle}
+.map a:hover circle{fill:var(--hot)}
+.map a.lit circle{fill:var(--gold);stroke:var(--gold)}
+.map a.lit text{fill:var(--ink)}
+</style>
+</head>
+<body data-mood="wheel">
+<main style="text-align:center">
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>you came in through the back</span></div>
+<div class="wh" role="img" aria-label="A wheel of the twenty-two major arcana turning around the ten volumes, with a frog at the centre">
+<div class="o"><span style="transform:rotate(0.000deg)"><em>0</em></span><span style="transform:rotate(16.364deg)"><em>I</em></span><span style="transform:rotate(32.727deg)"><em>II</em></span><span style="transform:rotate(49.091deg)"><em>III</em></span><span style="transform:rotate(65.455deg)"><em>IV</em></span><span style="transform:rotate(81.818deg)"><em>V</em></span><span style="transform:rotate(98.182deg)"><em>VI</em></span><span style="transform:rotate(114.545deg)"><em>VII</em></span><span style="transform:rotate(130.909deg)"><em>VIII</em></span><span style="transform:rotate(147.273deg)"><em>IX</em></span><span style="transform:rotate(163.636deg)"><em>X</em></span><span style="transform:rotate(180.000deg)"><em>XI</em></span><span style="transform:rotate(196.364deg)"><em>XII</em></span><span style="transform:rotate(212.727deg)"><em>XIII</em></span><span style="transform:rotate(229.091deg)"><em>XIV</em></span><span style="transform:rotate(245.455deg)"><em>XV</em></span><span style="transform:rotate(261.818deg)"><em>XVI</em></span><span style="transform:rotate(278.182deg)"><em>XVII</em></span><span style="transform:rotate(294.545deg)"><em>XVIII</em></span><span style="transform:rotate(310.909deg)"><em>XIX</em></span><span style="transform:rotate(327.273deg)"><em>XX</em></span><span style="transform:rotate(343.636deg)"><em>XXI</em></span></div>
+<div class="n"><span style="transform:rotate(0deg)"><em>I</em></span><span style="transform:rotate(36deg)"><em>II</em></span><span style="transform:rotate(72deg)"><em>III</em></span><span style="transform:rotate(108deg)"><em>IV</em></span><span style="transform:rotate(144deg)"><em>V</em></span><span style="transform:rotate(180deg)"><em>VI</em></span><span style="transform:rotate(216deg)"><em>VII</em></span><span style="transform:rotate(252deg)"><em>VIII</em></span><span style="transform:rotate(288deg)"><em>IX</em></span><span style="transform:rotate(324deg)"><em>X</em></span></div>
+<div class="hub"><svg viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="20" rx="22" ry="6" fill="#b98a4a"/><rect x="34" y="6" width="32" height="15" rx="5" fill="#c99a58"/><ellipse cx="50" cy="56" rx="34" ry="26" fill="#4f7a3a"/><circle cx="36" cy="38" r="9" fill="#4f7a3a"/><circle cx="64" cy="38" r="9" fill="#4f7a3a"/><circle cx="36" cy="38" r="5" fill="#f3e9c8"/><circle cx="64" cy="38" r="5" fill="#f3e9c8"/><circle cx="37" cy="39" r="2.5" fill="#111"/><circle cx="63" cy="39" r="2.5" fill="#111"/><path d="M34 60 Q50 70 66 60" stroke="#1d2a14" stroke-width="2.5" fill="none"/><rect x="64" y="61" width="20" height="3" rx="1.5" fill="#efe6d4"/><circle cx="85" cy="62.5" r="2" fill="#e0703f"/></svg></div>
+</div>
+<p class="verse">The cycle keeps turning.<br>The wheel is the same wheel.<br>There is only the one wheel.</p>
+<p class="dim">The Frog stubs out his cigarette. He says this is as far as the map goes, for now. Ten volumes. Seven turned. The last one is driftwood.</p>
+<h2 class="mh">the web so far</h2>
+<svg class="map" viewBox="0 0 640 700" role="img" aria-label="A map of the twenty-two hidden pages and the threads between them">
+<line x1="120" y1="60" x2="300" y2="40"/>
+<line x1="120" y1="60" x2="250" y2="250"/>
+<line x1="300" y1="40" x2="90" y2="200"/>
+<line x1="300" y1="40" x2="470" y2="80"/>
+<line x1="300" y1="40" x2="250" y2="250"/>
+<line x1="470" y1="80" x2="430" y2="260"/>
+<line x1="470" y1="80" x2="560" y2="200"/>
+<line x1="470" y1="80" x2="190" y2="150"/>
+<line x1="470" y1="80" x2="90" y2="200"/>
+<line x1="430" y1="260" x2="250" y2="250"/>
+<line x1="430" y1="260" x2="190" y2="150"/>
+<line x1="430" y1="260" x2="120" y2="60"/>
+<line x1="250" y1="250" x2="90" y2="200"/>
+<line x1="90" y1="200" x2="360" y2="160"/>
+<line x1="90" y1="200" x2="190" y2="150"/>
+<line x1="560" y1="200" x2="430" y2="260"/>
+<line x1="190" y1="150" x2="360" y2="160"/>
+<line x1="90" y1="330" x2="90" y2="200"/><line x1="90" y1="330" x2="300" y2="40"/><line x1="90" y1="330" x2="560" y2="320"/><line x1="560" y1="320" x2="560" y2="200"/><line x1="560" y1="320" x2="430" y2="260"/><line x1="560" y1="320" x2="120" y2="60"/><line x1="330" y1="360" x2="190" y2="150"/><line x1="330" y1="360" x2="470" y2="80"/><line x1="330" y1="360" x2="560" y2="320"/>
+<line x1="190" y1="420" x2="330" y2="360"/><line x1="190" y1="420" x2="90" y2="330"/><line x1="190" y1="420" x2="300" y2="40"/><line x1="470" y1="420" x2="190" y2="420"/><line x1="470" y1="420" x2="430" y2="260"/><line x1="470" y1="420" x2="190" y2="150"/><line x1="470" y1="420" x2="560" y2="200"/><line x1="470" y1="420" x2="330" y2="360"/>
+<line x1="250" y1="500" x2="330" y2="360"/><line x1="250" y1="500" x2="190" y2="150"/><line x1="250" y1="500" x2="430" y2="500"/><line x1="430" y1="500" x2="430" y2="260"/><line x1="430" y1="500" x2="90" y2="200"/><line x1="430" y1="500" x2="560" y2="200"/><line x1="430" y1="500" x2="90" y2="330"/><line x1="430" y1="500" x2="190" y2="420"/>
+<line x1="90" y1="500" x2="470" y2="80"/><line x1="90" y1="500" x2="250" y2="500"/><line x1="90" y1="500" x2="250" y2="590"/><line x1="560" y1="500" x2="120" y2="60"/><line x1="560" y1="500" x2="560" y2="320"/><line x1="560" y1="500" x2="430" y2="590"/><line x1="560" y1="500" x2="250" y2="250"/><line x1="250" y1="590" x2="90" y2="330"/><line x1="250" y1="590" x2="430" y2="590"/><line x1="430" y1="590" x2="560" y2="320"/><line x1="430" y1="590" x2="250" y2="250"/>
+<line x1="170" y1="670" x2="470" y2="670"/><line x1="170" y1="670" x2="250" y2="590"/><line x1="170" y1="670" x2="430" y2="260"/><line x1="170" y1="670" x2="90" y2="500"/><line x1="470" y1="670" x2="560" y2="320"/><line x1="470" y1="670" x2="330" y2="360"/><line x1="470" y1="670" x2="560" y2="500"/><line x1="470" y1="670" x2="560" y2="200"/>
+<a href="signal.html" data-node="signal"><circle cx="120" cy="60" r="9"/><text x="120" y="86">87.9</text></a>
+<a href="shelf.html" data-node="shelf"><circle cx="300" cy="40" r="9"/><text x="300" y="66">the shelf</text></a>
+<a href="egretta.html" data-node="egretta"><circle cx="470" cy="80" r="9"/><text x="470" y="106">egretta</text></a>
+<a href="feather.html" data-node="feather"><circle cx="560" cy="200" r="9"/><text x="560" y="226">feather</text></a>
+<a href="reader.html" data-node="reader"><circle cx="430" cy="260" r="9"/><text x="430" y="286">slowsticks</text></a>
+<a href="nexcorp.html" data-node="nexcorp"><circle cx="250" cy="250" r="9"/><text x="250" y="276">nexcorp</text></a>
+<a href="hum.html" data-node="hum"><circle cx="90" cy="200" r="9"/><text x="90" y="226">substation 7</text></a>
+<a href="tower.html" data-node="tower"><circle cx="190" cy="150" r="9"/><text x="190" y="176">the tower</text></a>
+<a href="wheel.html" data-node="wheel"><circle cx="360" cy="160" r="9"/><text x="360" y="186">wheel</text></a>
+
+<a href="demon.html" data-node="demon"><circle cx="90" cy="330" r="9"/><text x="90" y="356">graustark</text></a>
+<a href="smolvud.html" data-node="smolvud"><circle cx="560" cy="320" r="9"/><text x="560" y="346">6:42</text></a>
+<a href="arcadeum.html" data-node="arcadeum"><circle cx="330" cy="360" r="9"/><text x="330" y="386">arcadeum</text></a>
+<a href="pod.html" data-node="pod"><circle cx="190" cy="420" r="9"/><text x="190" y="446">earthman</text></a>
+<a href="jaunt.html" data-node="jaunt"><circle cx="470" cy="420" r="9"/><text x="470" y="446">1945</text></a>
+<a href="club.html" data-node="club"><circle cx="250" cy="500" r="9"/><text x="250" y="526">club #</text></a>
+<a href="scraps.html" data-node="scraps"><circle cx="430" cy="500" r="9"/><text x="430" y="526">scraps</text></a>
+<a href="driftwood.html" data-node="driftwood"><circle cx="90" cy="500" r="9"/><text x="90" y="526">drift wood</text></a>
+<a href="bbs.html" data-node="bbs"><circle cx="560" cy="500" r="9"/><text x="560" y="526">87.9 bbs</text></a>
+<a href="web.html" data-node="web"><circle cx="250" cy="590" r="9"/><text x="250" y="612">webring</text></a>
+<a href="feed.html" data-node="feed"><circle cx="430" cy="590" r="9"/><text x="430" y="612">driftnet</text></a>
+<a href="puesto.html" data-node="puesto"><circle cx="170" cy="670" r="9"/><text x="170" y="692">por puesto</text></a>
+<a href="parade.html" data-node="parade"><circle cx="470" cy="670" r="9"/><text x="470" y="692">quincena</text></a>
+</svg>
+<p class="dim" style="font-size:13px">lit threads are ones you have pulled. there is no right order. some rooms were built before the wheel and are <a href="archive.html" style="color:var(--dim)">not on it</a>.</p>
+<h2 class="mh">the vault</h2>
+<div class="vault">
+<div class="reel" data-id="intro" data-need="2" data-title="Intro scene" data-tease="transmission pending" data-src=""><p><b>Intro scene</b>locked</p></div>
+<div class="reel" data-id="balthazar" data-need="4" data-title="Balthazar scene" data-tease="transmission pending" data-src=""><p><b>Balthazar scene</b>locked</p></div>
+<div class="reel" data-id="ralf" data-need="6" data-title="Ralf Stern scene" data-tease="transmission pending" data-src=""><p><b>Ralf Stern scene</b>locked</p></div>
+<div class="reel" data-id="opera" data-need="9" data-title="The Static Opera at Zone Gamma" data-tease="transmission pending" data-src=""><p><b>The Static Opera at Zone Gamma</b>locked</p></div>
+<div class="reel" data-id="trailer" data-need="22" data-title="Modern Mythology trailer" data-tease="transmission pending" data-src=""><p><b>Modern Mythology trailer</b>locked</p></div>
+</div>
+<nav class="threads" aria-label="Loose threads" style="text-align:left">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="tower.html" style="--r:-1deg">who is still up in the tower?</a></li>
+<li><a href="feather.html" style="--r:1deg">where does the feather end up?</a></li>
+<li><a href="nexcorp.html" style="--r:-.5deg">who owns the hum?</a></li>
+<li><a href="world.html" style="--r:.5deg">a frog on a wreck, waiting</a></li>
+<li><a href="fortune.html" style="--r:-.8deg">a teak desk, twelve stories up</a></li>
+</ul>
+</nav>
+<p class="dim" style="margin-top:36px;font-size:13px">[Sign-up for the next transmission: link goes here]</p>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

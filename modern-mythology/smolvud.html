@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6:42 AM</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: three things that happen at the same minute, 6:42 AM Pacific, to Finn on the Cape Perpetua trail, Lena above The Salty Tome in Smolvud, and Maya's Speak and Spell in Harmony Creek, ending in a word to finish at a door.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.clock{margin:26px 0 0;text-align:center;font-family:"VT323",monospace;font-size:clamp(64px,16vw,120px);line-height:1;color:var(--hot);text-shadow:0 0 22px rgba(224,112,63,.45)}
+.clock span{animation:blink 1s steps(1) infinite}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.pane{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:4px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;isolation:isolate;animation:rise .7s both}
+.pane::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bgimg);opacity:.9}
+.pane h2{margin:0 0 6px;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.pane p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.fog{--bgimg:linear-gradient(180deg,#9fb2b8 0%,#4d5f66 45%,#101618 100%)}
+.fog::after{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.5),transparent 55%),radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.35),transparent 50%);animation:fogdrift 14s ease-in-out infinite alternate}
+@keyframes fogdrift{to{transform:translateX(12%)}}
+.char{--bgimg:radial-gradient(circle at 70% 20%,#3b3430,#0d0b0a 70%)}
+.char .sun{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:64px;line-height:1;color:#1b1714;text-shadow:0 0 1px #6b6158,1px 1px 0 #4a423b;letter-spacing:.12em;transform:rotate(-8deg);margin:0 0 18px;display:inline-block;background:#c9b59a;padding:4px 14px;border-radius:40% 50% 45% 55%}
+.sas{--bgimg:linear-gradient(180deg,#d4442c,#7a1e12)}
+.sas .lcd{font-family:"VT323",monospace;font-size:26px;background:#1a2412;color:#9be06a;padding:8px 10px;border-radius:3px;letter-spacing:.08em;box-shadow:inset 0 0 12px rgba(0,0,0,.6);word-break:break-all;margin-bottom:10px}
+.sas .lcd i{font-style:normal;animation:blink .8s steps(1) infinite}
+.crow{position:absolute;top:18px;right:18px;width:46px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.clock span,.fog::after,.sas .lcd i{animation:none}}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>land of milk &amp; honey · frequency interlude II · same minute, three places</span></div>
+<div class="clock" aria-label="6:42 AM">6<span>:</span>42</div>
+<p class="dim cur" style="text-align:center">pacific time. three months after the Static Opera at Zone Gamma.</p>
+
+<section class="tri">
+<article class="pane fog">
+<svg class="crow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30 L22 18 L30 6 L36 18 L56 22 L40 26 L34 36 L28 26 Z" fill="#0b0b0d"/><circle cx="31" cy="11" r="1.4" fill="#d4a74a"/></svg>
+<h2>FINN · CAPE PERPETUA TRAIL</h2>
+<p>The emergency radio does the patterned-static thing again. Briefly, distantly, a girl's voice, young, dry, somewhere south: <em>help me find them.</em></p>
+<p>He marks the coordinate. He does not know why. The crow has been waiting.</p>
+</article>
+<article class="pane char" style="animation-delay:.15s">
+<span class="sun" aria-label="S U N in charcoal">SUN</span>
+<h2>LENA · ABOVE THE SALTY TOME</h2>
+<p>Awake before her alarm, with charcoal on her thigh in the shape of three letters. She has never used charcoal.</p>
+<p>The <a href="demon.html">charcoal is from a wall in Graustark</a> she has never seen.</p>
+</article>
+<article class="pane sas" style="animation-delay:.3s">
+<div class="lcd" aria-label="T R I U M V I R A T E. Correct. Try again. A R C, then the screen goes blank">T-R-I-U-M-V-I-R-A-T-E<br>CORRECT. TRY AGAIN.<br>A-R-C-<i>_</i></div>
+<h2>MAYA · COSMIC COMICS</h2>
+<p>The Speak &amp; Spell transmits without being asked. She writes the word four times and circles the last one. Underneath, very small: <em>who else.</em></p>
+<p>This morning it spells something new, and stops halfway.</p>
+</article>
+</section>
+
+<form class="door" data-h="26f563e7cd8849ab3597291142c75b40a0091547d42eb3b276cc3135d2f8af82">
+<label for="word">FINISH THE WORD</label>
+<div class="row"><input id="word" name="word" autocomplete="off" spellcheck="false" placeholder="A-R-C-…"><button type="submit">Try again</button></div>
+<output aria-live="polite"></output>
+</form>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="feed.html" style="--r:.8deg">is Lena posting about 6:42?</a></li>
+<li><a href="demon.html" style="--r:1deg">who is watching both coasts?</a></li>
+<li><a href="feather.html" style="--r:-1deg">what else turns up in Smolvud?</a></li>
+<li><a href="reader.html" style="--r:.5deg">what did Wren hear about the substrate?</a></li>
+<li><a href="parade.html" style="--r:1deg">payday is a parade somewhere south</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

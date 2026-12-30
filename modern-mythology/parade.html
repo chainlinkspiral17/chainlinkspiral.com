@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopover 1</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game for volume IX, Por Puesto: Stopover 1, where Maribel photographs a piano by long exposure in her father's house above the payday parade, with parade and jungle video, a lollipop-wrapper ticket to La Tierra de Leche y Miel and a TropiArepa flyer.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.exp{position:relative;margin-top:24px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#000}
+.exp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.exp .ghost{position:absolute;inset:0;background:inherit}
+.exp.long video{filter:blur(2px) brightness(1.35) saturate(1.4);transition:filter 6s}
+.shutter{display:flex;gap:10px;align-items:center;margin-top:12px;font:600 13px "IBM Plex Mono",monospace}
+.shutter button{font:600 13px "IBM Plex Mono",monospace;background:#120f0a;color:var(--gold);border:1px solid var(--gold);padding:10px 16px;min-height:44px;cursor:pointer}
+.notes{margin-top:28px;border-left:2px solid var(--line);padding-left:16px}
+.notes p{font:19px/1.55 "Cormorant Garamond",serif;margin:0 0 14px}
+.notes .t{font:600 11px "IBM Plex Mono",monospace;color:var(--dim);letter-spacing:.1em;display:block}
+.chant{margin:30px 0;text-align:center;font:clamp(15px,3.6vw,22px)/1.5 "Bungee",sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #c2185b}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.wrapper{position:relative;padding:20px;background:repeating-linear-gradient(45deg,#ff5fa2 0 14px,#ffd23f 14px 28px);color:#1a0f12;border-radius:6px;transform:rotate(-2deg);cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.wrapper .in{background:#fff8e8;padding:14px;font:600 13px "IBM Plex Mono",monospace;text-align:center}
+.wrapper .in b{display:block;font:20px "Bungee",sans-serif;color:#c2185b;margin:6px 0}
+.wrapper .back{display:none}
+.wrapper.flip .front{display:none}.wrapper.flip .back{display:block}
+.flyer{background:#1b5e20;color:#fff8e8;padding:18px;transform:rotate(1.5deg);box-shadow:0 10px 24px rgba(0,0,0,.5);font:13px/1.5 "IBM Plex Mono",monospace}
+.flyer h3{margin:0;font:clamp(22px,5vw,30px) "Bungee",sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #e94f37}
+.flyer .stamp{display:inline-block;margin-top:10px;border:2px solid #ffd23f;padding:4px 8px;transform:rotate(-4deg);color:#ffd23f}
+</style>
+</head>
+<body data-mood="puesto">
+<main>
+<div class="top"><a href="puesto.html">← the van</a><span>vol. IX · Por Puesto · stopover 1</span></div>
+<h1>Stopover <span class="g">1</span></h1>
+
+<div class="exp" id="exp"><video src="vid/pp-parade.mp4" poster="img/pp-parade.jpg" autoplay muted loop playsinline aria-label="Masks and costumes moving through the payday parade"></video></div>
+<div class="shutter"><button type="button" id="hold">hold the shutter open</button><span id="secs" class="dim" aria-live="polite">0.0 s</span></div>
+
+<div class="notes">
+<p><span class="t">MARIBEL · LONG EXPOSURE · THE PIANO</span>She holds the camera to the piano and does not let go of the shutter. Whatever stays still stays. Whatever moves becomes light. Downstairs, the house is full of strangers.</p>
+<p><span class="t">OUTSIDE THE WINDOW · QUINCENA</span>Payday comes every two weeks, the accursed fortnight, and when it comes the street turns into a parade. Diesel caravan buses held together with chickenwire. Overpass highways that stop in the air.</p>
+<p><span class="t">HER FATHER · AT THE DOOR</span>This is Mark. He came for the books. He's going to be living here until his work is complete.</p>
+</div>
+
+<p class="chant">Carnival, carne calle valle.<br>The valley, the street, of meat and meet and beat and heat and peat.<br>Born to live and laid to rest.</p>
+
+<h2 class="mh">what the camera caught</h2>
+<div class="reels">
+<div class="reel" data-id="pp-parade" data-need="1" data-title="Quincena parade" data-tease="masks on the payday street" data-src="vid/pp-parade.mp4" data-poster="img/pp-parade.jpg"><p><b>Quincena parade</b>locked</p></div>
+<div class="reel" data-id="pp-jungle-a" data-need="3" data-title="The carved ones" data-tease="totems past the last bus stop" data-src="vid/pp-jungle-a.mp4" data-poster="img/pp-jungle-a.jpg"><p><b>The carved ones</b>locked</p></div>
+<div class="reel" data-id="pp-jungle-b" data-need="5" data-title="Through the window" data-tease="the falls behind the city" data-src="vid/pp-jungle-b.mp4" data-poster="img/pp-jungle-b.jpg"><p><b>Through the window</b>locked</p></div>
+</div>
+
+<div class="row">
+<div class="wrapper" id="wrap" role="button" tabindex="0" aria-label="A lollipop wrapper. Tap to turn it over.">
+<div class="in front">LOLLIPOP · SABOR MANGO<br><b>¡SIGUE BUSCANDO!</b>tap to turn it over</div>
+<div class="in back">BOLETO MÁGICO<br><b>LA TIERRA DE LECHE Y MIEL</b>admits one skater · no legs required<br><a href="reader.html">where is it? →</a></div>
+</div>
+<div class="flyer">
+<h3>TropiArepa</h3>
+<p>Arepas off the grill till the last bus. Quincena special: two for one when you show your pay stub. Live band Fridays, if the band is back from the road.</p>
+<span class="stamp">ASK FOR TIMTAM</span>
+</div>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="puesto.html" style="--r:1deg">who was left on the curb?</a></li>
+<li><a href="smolvud.html" style="--r:-1deg">every town has a payday</a></li>
+<li><a href="bbs.html" style="--r:.5deg">the board for IX is open now</a></li>
+<li><a href="arcadeum.html" style="--r:-.5deg">Timtam's band played here once</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const exp = document.getElementById('exp'), b = document.getElementById('hold'), s = document.getElementById('secs');
+  let t0 = 0, raf = 0;
+  const tick = () => { s.textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s'; raf = requestAnimationFrame(tick); };
+  const down = e => { e.preventDefault(); t0 = performance.now(); exp.classList.add('long'); tick(); };
+  const up = () => { if (!t0) return; cancelAnimationFrame(raf); const d = (performance.now() - t0) / 1000; t0 = 0; exp.classList.remove('long'); if (d > 4) { s.textContent = d.toFixed(1) + ' s · somebody stood still the whole time. they were not there before.'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); } };
+  b.addEventListener('pointerdown', down); addEventListener('pointerup', up); b.addEventListener('keydown', e => { if (e.key === ' ' && !t0) down(e); }); b.addEventListener('keyup', e => { if (e.key === ' ') up(); });
+  const w = document.getElementById('wrap'), flip = () => w.classList.toggle('flip');
+  w.addEventListener('click', e => { if (e.target.tagName !== 'A') flip(); }); w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

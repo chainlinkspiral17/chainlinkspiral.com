@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stillness Breaks</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: one Tuesday morning in late April when the ground under Graustark gives way and everyone in the story feels it at once, from Houston to Montreal to a post office on Elm Street.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0c0808}
+body.quake main{animation:shake .12s 18}
+@keyframes shake{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+.seis{position:relative;margin-top:22px;height:150px;border:1px solid #3a1e1a;background:#100a0a;overflow:hidden}
+.seis canvas{width:100%;height:100%;display:block}
+.seis .lbl{position:absolute;left:10px;top:8px;font:600 11px "IBM Plex Mono",monospace;color:#c86a4a;letter-spacing:.08em}
+.go{margin-top:14px;font:600 14px "IBM Plex Mono",monospace;background:#c8442a;color:#120806;border:0;padding:0 20px;min-height:48px;cursor:pointer}
+.go[disabled]{opacity:.4;cursor:default}
+.feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:20px}
+.feed{border:1px solid #2e1c1a;background:#140c0c;padding:14px 16px;opacity:.15;transition:opacity 1s,border-color 1s}
+.feed.on{opacity:1;border-color:#6a2e24;animation:rise .7s both}
+.feed h2{margin:0 0 8px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#e0703f}
+.feed p{margin:.35em 0;font:17px/1.45 "Cormorant Garamond",serif;color:#eadcd6}
+.feed .mono{font:12px/1.6 "IBM Plex Mono",monospace;color:#9fd8a8}
+.feed .sms{display:inline-block;background:#3a6ad8;color:#fff;border-radius:12px;padding:4px 10px;font:13px "IBM Plex Mono",monospace;margin:2px 0}
+.feed .sms.in{background:#2a2e36}
+.chorus{display:none;margin-top:26px;text-align:center;font:italic 21px/1.6 "Cormorant Garamond",serif;color:#f2e2da}
+.chorus.on{display:block;animation:rise 1.2s both}
+</style>
+</head>
+<body data-mood="drone">
+<main>
+<div class="top"><a href="wheel.html">← the wheel</a><span>vol. V · Major Arcana · XX Judgement</span></div>
+<h1>The Stillness <span class="g">Breaks</span></h1>
+<p class="dim">A single Tuesday morning in late April. The same morning Joanna walked to the post office on Elm, the same morning Miriam drove south in a green Subaru. It is, in every other sense, a morning. Then it isn’t.</p>
+
+<div class="seis" role="img" aria-label="A seismograph trace, flat at first."><span class="lbl" id="lbl">GRAUSTARK · SALT DOME · 10:46 AM CENTRAL</span><canvas id="cv" aria-hidden="true"></canvas></div>
+<button type="button" class="go" id="go">10:47 AM</button>
+
+<div class="feeds" id="feeds" aria-live="polite">
+<section class="feed"><h2>§§ LOG OF AZRAEL, ANGEL OF TRANSITIONS</h2><p>The letter from the Hermit arrived at its addressee at 10:47 AM Central. He read it once, refolded it, and placed it in the breast pocket of his charcoal jacket. Then he stood up from the desk he had been sitting at since 1987.</p><p>The reply had taken thirty-nine years. The addressee did not consider this unusual.</p></section>
+<section class="feed"><h2>§§ NODE TX-LA-01</h2><p class="mono">System instability critical. Probability of structural collapse: 99.987%.<br>Sub-note: silver-spoon riverboat model in primary operator’s workshop has, without external stimulus, walked itself to the designated river position. Will not be moved.<br>Sub-sub-note: it is humming. We did not make it hum.<br>Query to operator: advise.</p></section>
+<section class="feed"><h2>HOUSTON</h2><p>The marble floor under Erica Campbell’s shoes shudders. The Wheel has flown off its axle entirely.</p><p>“Jordan.” “Eri. I’m here.” “I need to come over.” “Come over.”</p><p>For the first time in fourteen years she walks out before the close of business.</p></section>
+<section class="feed"><h2>MONTREAL</h2><p>Not terror. A terrible resonant click. Temperance was the balance before the pouring.</p><p><span class="sms in">did you feel it</span><br><span class="sms">yes. i’m coming.</span><br><span class="sms in">good. take your time. she’s okay for now. but soon.</span></p><p>The narwhal mug looks back, cheerfully, with its tiny accordion. He is going to Texas.</p></section>
+<section class="feed"><h2>ELM STREET POST OFFICE</h2><p>The floor tiles crack in one precise line from the outgoing bin to Joanna’s feet, between her shoes, to the door. The door opens of its own accord.</p><p>The clerk, twenty-six years at this counter: “Go, Joanna. Go now.”</p><p>The dog, the cat and the crow are waiting in the alley. She does not, this morning, run.</p></section>
+<section class="feed"><h2>NEW ORLEANS</h2><p>Jimmy Daigle turns around on the sidewalk. The room above the laundromat is empty, the bed made, one envelope on the desk addressed to J. He reads it twice.</p><p>“Maya. Stay inside today. I’m going to send someone to get you. His name is Philip Roberts.” “Dad. I’m sixteen.” “Do it anyway. Please.” “Okay, Dad. I will.”</p></section>
+<section class="feed"><h2>SIMONS</h2><p>The cards on Natalie’s floor fly up and spin, every face at once. The Hanged Man rises out of her coat, turns once at shoulder height, and lands face-up on the reading table. Smiling.</p><p>“Okay. I hear you. Tell me where.”</p></section>
+</div>
+
+<p class="chorus" id="chorus">Fractured narratives bleed together.<br>The lawyer sees the scales shatter,<br>the builder feels his foundations crumble,<br>the dancer’s suspension ends in a jarring fall,<br>the Fool understands nothing, and everything.</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="star.html" style="--r:-1deg">the letter, the night before</a></li>
+<li><a href="demon.html" style="--r:1deg">node TX-LA-01, earlier</a></li>
+<li><a href="moon.html" style="--r:-.5deg">the green Subaru</a></li>
+<li><a href="world.html" style="--r:.5deg">after the dust settles</a></li>
+<li><a href="justice.html" style="--r:-.8deg">a card left at a lobby desk</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+  let amp = 2, t = 0, xs = [];
+  function size() { const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; xs = []; }
+  size(); addEventListener('resize', size);
+  function draw() {
+    t++; xs.push((Math.random() - .5) * amp + Math.sin(t / 6) * amp * .3); if (xs.length > cv.width / 2) xs.shift();
+    cx.fillStyle = '#100a0a'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.strokeStyle = '#e0703f'; cx.lineWidth = 1.4; cx.beginPath();
+    xs.forEach((v, i) => { const y = cv.height / 2 + v; i ? cx.lineTo(i * 2, y) : cx.moveTo(0, y); }); cx.stroke();
+    requestAnimationFrame(draw);
+  }
+  draw();
+  const feeds = [...document.querySelectorAll('.feed')];
+  document.getElementById('go').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    document.getElementById('lbl').textContent = 'GRAUSTARK · SALT DOME · 10:47 AM CENTRAL · FAILURE CASCADING';
+    amp = 110; document.body.classList.add('quake');
+    setTimeout(() => document.body.classList.remove('quake'), 2400);
+    feeds.forEach((f, i) => setTimeout(() => f.classList.add('on'), 600 + i * 1700));
+    setTimeout(() => { amp = 14; document.getElementById('chorus').classList.add('on'); document.querySelector('.found').textContent = 'The scales tilted. The mail was received. The next movement began. → world.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }, 600 + feeds.length * 1700 + 800);
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title># scraps</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: a corkboard of scraps from Volume IV, #/Sharp, where the reader ties red string between pieces to find hidden connections to other pages.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.how{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-style:italic;color:#e8d9bd;margin:6px 0 0}
+.board{position:relative;margin-top:26px;padding:22px 14px;border-radius:4px;background:#6b4a2b;background-image:radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.5px),radial-gradient(rgba(255,220,160,.12) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 0 10px #2c1d10;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.board line{stroke:#c3261e;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
+.sc{position:relative;z-index:2;text-align:left;font:15px/1.5 "Special Elite","Courier New",monospace;color:#2a2016;background:#f1e8d2;border:0;padding:20px 16px 14px;box-shadow:0 10px 18px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));cursor:pointer;transition:transform .2s,box-shadow .2s;animation:rise .6s both}
+.sc::before{content:"";position:absolute;top:6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6e,#9c1a14);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.sc small{display:block;margin-bottom:6px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#8a5a2a}
+.sc:hover{transform:rotate(0) translateY(-2px)}
+.sc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sc[aria-pressed=true]{box-shadow:0 0 0 3px #c3261e,0 10px 18px rgba(0,0,0,.45);transform:rotate(0)}
+.sc.big{font:44px "Special Elite",monospace;text-align:center;padding-top:28px}
+.notes{margin-top:30px;border:1px solid var(--line);padding:16px 18px}
+.notes p{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0}
+.tries{font-size:13px;color:var(--hot);min-height:1.5em;margin-top:10px}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>vol. IV · #/Sharp · pp. 601–677</span></div>
+<h1># <span class="g">scraps</span></h1>
+<p class="how">Sometimes, to help myself, I draw lines between the disparate associations, to try and make sense of it all.</p>
+<p class="dim" style="font-size:13px">Tap one scrap, then another, to tie string between them. Some pairs mean something.</p>
+
+<section class="board" aria-label="Corkboard of scraps">
+<svg aria-hidden="true"></svg>
+<button type="button" class="sc" data-k="mail" style="--r:-1.4deg"><small>P. 605 · MAILBOX (SECOND)</small>expecting words to fall out of so small a space. sometimes it does and all falls away. names that aren't mine lost in these hands.</button>
+<button type="button" class="sc" data-k="fountain" style="--r:1deg;animation-delay:.06s"><small>P. 605 · THE ART OF THE PUBLIC SANCTUARY</small>to fountains that exist as monuments to idleness, broken marble laid comfortably askew. a camera crew filming at the base of a fountain because it adds slight motion to an otherwise still frame.</button>
+<button type="button" class="sc big" data-k="hash" style="--r:-.6deg;animation-delay:.12s"><small>P. 603</small># with odd strokes.</button>
+<button type="button" class="sc" data-k="pine" style="--r:1.6deg;animation-delay:.18s"><small>PINECONE (FIRST)</small>armored and pronged waiting to drop, packed tight like a hand grenade, to only explode in a forest fire when everything else has fled for dear life.</button>
+<button type="button" class="sc" data-k="letter" style="--r:-.8deg;animation-delay:.24s"><small>P. 675</small>I blow up letters. Reduction is good for abstraction before re-enlargement. The letter e, lower case, filling eight and a half by eleven. It hardly looks perfect, inelegant but beautiful.</button>
+<button type="button" class="sc" data-k="city" style="--r:.7deg;animation-delay:.3s"><small>P. 677</small>Javier once told me that all cities are one city. That in your head exist all your ancestors, alive and fighting to live a new life through you.</button>
+<button type="button" class="sc" data-k="beach" style="--r:-1.2deg;animation-delay:.36s"><small>P. 677</small>There is a beach I visit where the waves crash thick white and the sand is blue. The kelp ropes around my ankles and black green crabs pump across the surface sideways.</button>
+<button type="button" class="sc" data-k="garage" style="--r:1.1deg;animation-delay:.42s"><small>P. 677</small>The parking garage is the color of honeydew. The hum in the air is like electricity on the teeth.</button>
+<button type="button" class="sc" data-k="turtle" style="--r:-.4deg;animation-delay:.48s"><small>A DREAM</small>Rusted, run aground cruiseliners in a bleak bit of Caribbean keys. A massive sea turtle kept breaching the surface, staring at us. The head was the size of a trailer home.</button>
+<button type="button" class="sc" data-k="wip" style="--r:1.3deg;animation-delay:.54s"><small>NOTHING DOING</small>I went live before feature complete, but oh well. My justification is that life is a work in progress.</button>
+</section>
+<p class="tries" aria-live="polite"></p>
+
+<section class="notes" aria-label="Connections found">
+<p>STRING THAT HELD · <span id="cnt">0</span> / 5</p>
+<ol id="found"><li class="dim" style="list-style:none;margin-left:-20px">nothing tied yet.</li></ol>
+</section>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="club.html" style="--r:-1deg">where else is the # the logo?</a></li>
+<li><a href="pod.html" style="--r:1deg">what was the pulp thing he was writing fast and furious?</a></li>
+<li><a href="smolvud.html" style="--r:-.5deg">which city are all cities?</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const board = document.querySelector('.board'), svg = board.querySelector('svg');
+  const tries = document.querySelector('.tries'), list = document.getElementById('found'), cnt = document.getElementById('cnt');
+  const pairs = {
+    'hash|letter': ['Blow the # up big enough and it becomes a sign.', 'club.html', 'Club #'],
+    'beach|city': ['Every blue beach with crabs is the same beach. Someone sells bait there.', 'reader.html', 'the crab shack'],
+    'fountain|garage': ['Both hum. The fountain is on the same grid as Substation 7.', 'hum.html', 'Substation 7'],
+    'pine|wip': ['Something waits for the fire before it starts. Someone is still building it.', 'demon.html', 'Graustark telemetry'],
+    'mail|turtle': ['Names that aren\'t mine, washed up with the wreck. A feather came in the same mail.', 'feather.html', 'the feather']
+  };
+  const nope = ['the string slips.', 'nothing there. yet.', 'the pin won\'t hold.', 'try a different pair.'];
+  let pick = null, n = 0, got = [];
+  const strings = [];
+  const key = (a, b) => [a, b].sort().join('|');
+  function draw() {
+    const r = board.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+    svg.innerHTML = strings.map(([a, b]) => {
+      const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+      return `<line x1="${p.left - r.left + p.width / 2}" y1="${p.top - r.top + 12}" x2="${q.left - r.left + q.width / 2}" y2="${q.top - r.top + 12}"/>`;
+    }).join('');
+  }
+  addEventListener('resize', draw);
+  board.querySelectorAll('.sc').forEach(s => s.addEventListener('click', () => {
+    if (!pick) { pick = s; s.setAttribute('aria-pressed', 'true'); return; }
+    if (pick === s) { s.setAttribute('aria-pressed', 'false'); pick = null; return; }
+    const k = key(pick.dataset.k, s.dataset.k), hit = pairs[k];
+    pick.setAttribute('aria-pressed', 'false');
+    if (hit) {
+      if (!got.includes(k)) {
+        got.push(k); strings.push([pick, s]); draw();
+        if (got.length === 1) list.innerHTML = '';
+        const li = document.createElement('li');
+        li.innerHTML = hit[0] + ' <a href="' + hit[1] + '">' + hit[2] + ' →</a>';
+        list.appendChild(li); cnt.textContent = got.length;
+        tries.textContent = got.length === 5 ? 'every string holds. the board is a map now.' : 'the string holds.';
+        dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+      } else tries.textContent = 'already tied.';
+    } else { tries.textContent = nope[n++ % nope.length]; dispatchEvent(new CustomEvent('mm-door', { detail: false })); }
+    pick = null;
+  }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

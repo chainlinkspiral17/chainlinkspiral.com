@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moderate Temperature of Tuesday</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: John Frank's Montreal apartment years after Graustark, a narwhal mug, a drainpipe the light hits a certain way, and a four-word text from a Texas number.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0e0f12}
+.desk{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:22px}
+@media (max-width:640px){.desk{grid-template-columns:1fr}}
+.win{position:relative;height:330px;border:6px solid #2a2a30;background:linear-gradient(#6c7a86,#4a5560 60%,#3a3a3e 60%);overflow:hidden}
+.brick{position:absolute;right:0;top:0;bottom:0;width:42%;background:repeating-linear-gradient(0deg,#5a3a2e 0 14px,#3a2620 14px 16px),#5a3a2e}
+.moss{position:absolute;right:12%;top:44%;width:48px;height:30px;border-radius:40%;background:#4e6a32;opacity:.85}
+.pipe{position:absolute;left:30%;top:0;bottom:0;width:12px;background:#3a3e44;border-left:2px solid #555;transition:box-shadow 1s,background 1s}
+.pipe.lit{background:#c9b98a;box-shadow:0 0 30px #f2e2a6}
+.beam{position:absolute;left:-10%;top:-20%;width:60%;height:150%;background:linear-gradient(100deg,transparent 40%,#f2e6c033 50%,transparent 60%);transform:rotate(14deg);pointer-events:none}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;opacity:.7}
+.right{display:flex;flex-direction:column;gap:12px}
+.mug{display:flex;align-items:center;gap:12px;border:1px solid #2a2a30;background:#15161a;padding:12px;font:13px "IBM Plex Mono",monospace;color:#b8c0c8;cursor:pointer;text-align:left;min-height:44px}
+.mug svg{flex:0 0 56px}
+.phone{border:1px solid #2a2a30;border-radius:14px;background:#08090c;padding:14px;min-height:150px;font:14px "IBM Plex Mono",monospace}
+.phone .from{font-size:11px;color:#6a7480;margin-bottom:8px}
+.bub{display:inline-block;max-width:85%;padding:8px 12px;border-radius:14px;margin:4px 0;animation:rise .5s both}
+.in{background:#22262e;color:#e6eaf0}
+.mine{background:#3a6ad8;color:#fff;float:right;clear:both}
+.phone .read{clear:both;text-align:right;font-size:10px;color:#6a7480;opacity:0;transition:opacity 1s}
+.phone .read.on{opacity:1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{font:600 13px "IBM Plex Mono",monospace;background:#16181e;color:#e2e6ee;border:1px solid #32363e;padding:10px 14px;min-height:44px;cursor:pointer}
+.tools button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:2.6em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#d6dce4}
+.note{display:none;margin:22px auto 0;width:min(460px,96%);padding:20px 22px;background:#f2ecd8;color:#1c1a16;font:19px/1.5 "Cormorant Garamond",serif;transform:rotate(.8deg);box-shadow:0 8px 30px #000a}
+.note.on{display:block;animation:rise .7s both}
+.note u{text-decoration-thickness:2px}
+.selves{margin-top:18px;font:12px/1.7 "IBM Plex Mono",monospace;color:#7c8794;border-top:1px dashed #2a2e36;padding-top:10px}
+</style>
+</head>
+<body data-mood="hum">
+<main>
+<div class="top"><a href="take2.html">← Montreal, a red light</a><span>vol. V · Major Arcana · XIV Temperance</span></div>
+<h1>The Moderate <span class="g">Temperature of Tuesday</span></h1>
+<p class="dim">Montreal, years after the Graustark event. John Frank has a freelance piece three weeks late, a folder called gtk_drft_v6_FINAL_actual he hasn’t opened in eleven months, and a mug he can’t remember buying. It’s just an alley now. Mostly.</p>
+
+<div class="desk">
+<div class="win" id="win" role="img" aria-label="A window onto a Montreal alley: a brick wall with a patch of moss, and a drainpipe. A shaft of sunlight with dust floating in it.">
+<div class="brick"></div><div class="moss"></div><div class="pipe" id="pipe"></div><div class="beam"></div>
+</div>
+<div class="right">
+<button type="button" class="mug" id="mug"><svg viewBox="0 0 56 48" aria-hidden="true"><rect x="6" y="6" width="34" height="38" rx="4" fill="#e8eef4"/><path d="M40 14 q12 0 12 10 q0 10 -12 10" fill="none" stroke="#e8eef4" stroke-width="4"/><ellipse cx="23" cy="28" rx="10" ry="6" fill="#7aa8c8"/><path d="M14 24 L6 14" stroke="#7aa8c8" stroke-width="2"/><rect x="20" y="31" width="8" height="5" fill="#c84a4a"/></svg><span>the narwhal mug</span></button>
+<div class="phone" id="phone" aria-live="polite"><div class="from">messages</div></div>
+</div>
+</div>
+<div class="tools">
+<button type="button" id="watch">watch the drainpipe</button>
+<button type="button" id="reply" disabled>reply</button>
+<button type="button" id="drawer" disabled>open the kitchen-drawer notebook</button>
+</div>
+<p class="out" id="out" aria-live="polite">Middle age is largely about developing a tolerance for ambiguity and lukewarm coffee. The first one is harder.</p>
+
+<div class="note" id="note">Hum returning. Different vector. Note: not Graustark. Somewhere — newer. Cleaner. <u>Worse.</u></div>
+<div class="selves" id="selves" hidden>Self 1: The Fool, earnest documentarian, slightly panicked. Self 2: Faustian bargainer, possibly trading soul for decent Wi-Fi. Self 3: Hardboiled investigator (never quite took hold, frankly). Self 4: This guy. The one with the coffee. Self 5, possibly: the one who picks the phone back up.</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="sun.html" style="--r:-1deg">same city, a café on Tuesdays</a></li>
+<li><a href="judgement.html" style="--r:1deg">the second time the text comes</a></li>
+<li><a href="hum.html" style="--r:-.5deg">the hum, the first time</a></li>
+<li><a href="web.html" style="--r:.5deg">his page nobody reads</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const win = document.getElementById('win');
+  for (let i = 0; i < 26; i++) { const m = document.createElement('i'); m.className = 'mote'; m.style.left = (5 + Math.random() * 50) + '%'; m.style.top = Math.random() * 90 + '%'; win.appendChild(m); m.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + (Math.random() * 30 - 15) + 'px,' + (Math.random() * 30 - 15) + 'px)' }], { duration: 4000 + Math.random() * 5000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }); }
+  const out = document.getElementById('out'), phone = document.getElementById('phone');
+  function bub(t, c) { const b = document.createElement('div'); b.className = 'bub ' + c; b.textContent = t; phone.appendChild(b); return b; }
+  let stage = 0;
+  document.getElementById('mug').addEventListener('click', () => { out.textContent = 'A narwhal with a single horn, a small benevolent smile, and a tiny accordion. Ridiculous by any aesthetic measure. Also, by some less aesthetic measure, perfect.'; });
+  document.getElementById('watch').addEventListener('click', e => {
+    if (stage) return; stage = 1; e.currentTarget.disabled = true;
+    document.getElementById('pipe').classList.add('lit');
+    out.textContent = 'The light hits the drainpipe in the particular way. Just the light. He has been noting the dates anyway. The dates cluster.';
+    setTimeout(() => {
+      const f = phone.querySelector('.from'); f.textContent = 'unknown · Texas area code · first in six years';
+      bub('did you feel it', 'in');
+      out.textContent = 'He had felt something, just before the coffee maker gurgled. A small sub-bass shift, in his molars before his ears. A passing truck. A passing truck that wasn’t there.';
+      document.getElementById('reply').disabled = false;
+    }, 2600);
+  });
+  document.getElementById('reply').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    bub('yes.', 'mine');
+    out.textContent = 'Forty-seven seconds. Fifty. Sixty. The phone does not reply. Temperance is the small private discipline of knowing a thing while letting it stay not yet known.';
+    setTimeout(() => {
+      const r = document.createElement('div'); r.className = 'read'; r.textContent = 'read'; phone.appendChild(r); requestAnimationFrame(() => r.classList.add('on'));
+      document.getElementById('drawer').disabled = false;
+    }, 3200);
+  });
+  document.getElementById('drawer').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    document.getElementById('pipe').classList.remove('lit');
+    document.getElementById('note').classList.add('on');
+    document.getElementById('selves').hidden = false;
+    out.textContent = 'He rinses the mug. The drainpipe is just a drainpipe again. The mapping had not, in the end, ever quite stopped. It had just, for a season, been temperate.';
+    document.querySelector('.found').textContent = 'The thread pulses once. Read, on the other end. → sun.html';
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

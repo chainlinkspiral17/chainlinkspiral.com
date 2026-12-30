@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Horses, One Wreck</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: Antonio D'Ambrosio's hot office above his unfinished New Orleans restaurant, a phone he lets ring for twenty-seven seconds, a man across the street, and Jimmy Daigle's four options.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#120c08}
+.office{position:relative;margin-top:22px;height:300px;border:1px solid #4a3418;overflow:hidden;background:linear-gradient(#3a2414,#24160c)}
+.path{position:absolute;left:10%;right:30%;bottom:22%;height:20px;background:repeating-linear-gradient(90deg,#5a3e22 0 22px,#4a321a 22px 44px);opacity:.6}
+.me{position:absolute;left:10%;bottom:28%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#c8a46a;transition:left .35s}
+.desk{position:absolute;left:38%;bottom:16%;width:150px;height:40px;background:#6a4422;border-top:4px solid #8a5a2e}
+.bottle{position:absolute;left:calc(38% + 108px);bottom:calc(16% + 44px);width:12px;height:30px;background:#c87a2a;border-radius:3px 3px 1px 1px;opacity:.85}
+.plans{position:absolute;left:calc(38% + 16px);bottom:calc(16% + 44px);width:70px;height:10px;border-radius:5px;background:#e8e2cc}
+.window{position:absolute;right:6%;top:14%;width:130px;height:150px;border:5px solid #8a6a3a;background:linear-gradient(#e8a85a,#a85a3a 70%,#3a2a1a 70%);cursor:pointer;padding:0}
+.figure{position:absolute;right:20%;bottom:6%;width:10px;height:26px;background:#1a1414;border-radius:5px 5px 1px 1px;opacity:0;transition:opacity 1s}
+.figure.on{opacity:1}
+.smoke{position:absolute;right:16%;bottom:30%;width:4px;height:14px;background:#cfc8bc;opacity:0;filter:blur(1px)}
+.figure.on~.smoke{opacity:.6;animation:puff 3s infinite}
+@keyframes puff{to{transform:translateY(-16px);opacity:0}}
+.unit{position:absolute;left:4%;top:10%;font:600 10px "IBM Plex Mono",monospace;color:#9a7a4a}
+.phone{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px solid #4a3418;background:#170f08;padding:12px;font:14px "IBM Plex Mono",monospace;color:#f2dcc0}
+.phone .who{font-weight:600}
+.phone.buzz{animation:bz .08s infinite}
+@keyframes bz{50%{transform:translateX(2px)}}
+.phone .t{margin-left:auto;color:#c87a2a}
+.vm{font:12px "IBM Plex Mono",monospace;color:#8a7258;margin-top:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{font:600 13px "IBM Plex Mono",monospace;background:#1e140a;color:#f2e2c8;border:1px solid #5a3e1e;padding:10px 14px;min-height:44px;cursor:pointer}
+.tools button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:2.6em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#f2e4cc}
+.opts{display:none;margin-top:16px;gap:8px;flex-direction:column}
+.opts.on{display:flex;animation:rise .6s both}
+.opts button{text-align:left;font:15px/1.4 "IBM Plex Mono",monospace;background:#170f08;color:#f2dcc0;border:1px solid #4a3418;padding:10px 14px;min-height:44px;cursor:pointer}
+.opts button b{color:#e0703f}
+.dad{display:none;margin-top:18px;border:1px solid #4a3418;padding:14px;font:15px "IBM Plex Mono",monospace;color:#f2dcc0}
+.dad.on{display:block;animation:rise .6s both}
+.hold{font-size:28px;color:#e0703f;font-weight:600}
+</style>
+</head>
+<body data-mood="radio">
+<main>
+<div class="top"><a href="hierophant.html">← three Sundays</a><span>vol. V · Major Arcana · VII The Chariot</span></div>
+<h1>Two Horses, <span class="g">One Wreck</span></h1>
+<p class="dim">A girlfriend once told Antonio D’Ambrosio he had two speeds: gone and about to be gone. He took it as a compliment. He was twenty-three. Now it’s August in New Orleans, the office above Ember &amp; Ash is twelve feet by ten, and the window unit Jimmy installed runs, technically.</p>
+
+<div class="office" role="img" aria-label="A cramped, hot office: a desk with rolled plans and a bottle, a worn path in the carpet, and a window onto a street at dusk.">
+<span class="unit" id="unit">window unit: on</span>
+<div class="path"></div><div class="me" id="me"></div>
+<div class="desk"></div><div class="plans"></div><div class="bottle"></div>
+<button type="button" class="window" id="win" aria-label="The window onto the street corner"><div class="figure" id="fig"></div><div class="smoke"></div></button>
+</div>
+<div class="phone" id="phone"><span class="who">Q. PAUL</span><span>calling</span><span class="t" id="t">0s</span></div>
+<p class="vm" id="vm">voicemails not listened to: 0</p>
+<div class="tools">
+<button type="button" id="pace">pace (8 strides)</button>
+<button type="button" id="let">let it ring</button>
+</div>
+<p class="out" id="out" aria-live="polite">The beam downstairs is not going up straight. The foreman says it’s straight enough. It needs to be straight, not straight enough.</p>
+
+<div class="opts" id="opts">
+<button type="button" data-o="1"><b>One.</b> You wait him out.</button>
+<button type="button" data-o="2"><b>Two.</b> You go out and say hello.</button>
+<button type="button" data-o="3"><b>Three.</b> You call your dad.</button>
+<button type="button" data-o="4"><b>Four.</b> You let me handle it.</button>
+</div>
+<div class="dad" id="dad">contacts · DAD<br>thumb above the number: <span class="hold" id="hold">0</span>s<br><button type="button" id="down" style="margin-top:10px;font:600 13px 'IBM Plex Mono',monospace;background:#1e140a;color:#f2e2c8;border:1px solid #5a3e1e;padding:10px 14px;min-height:44px;cursor:pointer">set the phone down</button></div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="hierophant.html" style="--r:-1deg">who is calling</a></li>
+<li><a href="riverboat.html" style="--r:1deg">the number he doesn’t dial</a></li>
+<li><a href="judgement.html" style="--r:-.5deg">an envelope addressed to J.</a></li>
+<li><a href="star.html" style="--r:.5deg">a charcoal suit, a long errand</a></li>
+<li><a href="devil.html" style="--r:-.8deg">the operator, before dawn</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out'), me = document.getElementById('me');
+  let strides = 0, laps = 0, ringing = null, sec = 0, vms = 0, stage = 0;
+  document.getElementById('pace').addEventListener('click', () => {
+    laps++; strides += 8; let i = 0;
+    const go = setInterval(() => { i++; me.style.left = (10 + (i % 2 ? 50 : 0)) + '%'; if (i >= 4) { clearInterval(go); me.style.left = '10%'; } }, 380);
+    out.textContent = laps === 1 ? 'Eight strides. Over three months, perhaps six thousand laps. The carpet under the route shows the path.' : 'Strides today: ' + strides + '. The office gets, in the course of the cycle, half a degree cooler, then a full degree hotter.';
+  });
+  document.getElementById('let').addEventListener('click', e => {
+    if (ringing) return; e.currentTarget.disabled = true; sec = 0;
+    const ph = document.getElementById('phone'); ph.classList.add('buzz');
+    ringing = setInterval(() => {
+      sec++; document.getElementById('t').textContent = sec + 's';
+      if (sec >= 27) {
+        clearInterval(ringing); ringing = null; ph.classList.remove('buzz');
+        document.getElementById('t').textContent = 'voicemail'; vms++;
+        document.getElementById('vm').textContent = 'voicemails not listened to: ' + vms + ' · experiment: do not listen, see if the world ends. So far it hasn’t.';
+        if (stage === 0) { stage = 1; out.textContent = 'He looks out the window again. He had not registered that he was about to.'; document.getElementById('fig').classList.add('on'); }
+        else document.getElementById('let').disabled = false;
+      }
+    }, 140);
+  });
+  document.getElementById('win').addEventListener('click', () => {
+    if (stage !== 1) { out.textContent = 'Dusk on the corner. Nobody there. Yet.'; return; }
+    stage = 2;
+    out.textContent = 'Jimmy slips in with two coffees. “Okay. Sit down. Don’t look out the window. He’s Q. Paul’s. He’s the guy Q. Paul sends when he wants to be seen sending somebody. The message is I sent a guy. The guy doesn’t have to do anything.”';
+    setTimeout(() => document.getElementById('opts').classList.add('on'), 2400);
+  });
+  const replies = {
+    '1': 'He’s there to be seen, you let him be seen, he leaves, you don’t react. Costs you nothing today and probably a little something later.',
+    '2': 'This is the ballsy move. It tells Paul you’re not scared, which has the disadvantage of being a lie.',
+    '3': '“Three is not on the table.” “I know it’s not on the table. I’m just telling you it’s an option in the abstract.”',
+    '4': '“What does that mean.” A pause. Then, very gently: “It means you don’t ask me what it means.”'
+  };
+  document.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
+    out.textContent = replies[b.dataset.o];
+    if (b.dataset.o === '4' && stage === 2) {
+      stage = 3;
+      setTimeout(() => { out.textContent = '“Option four.” “You sure.” “No.” “You sure?” “Yeah, Jimmy. Option four.” Stay upstairs another twenty minutes. Don’t look out the window.'; document.getElementById('opts').classList.remove('on'); document.getElementById('dad').classList.add('on'); startHold(); }, 2600);
+    }
+  }));
+  let hold = null, h = 0;
+  function startHold() { hold = setInterval(() => { h++; document.getElementById('hold').textContent = h; if (h >= 11) clearInterval(hold); }, 900); }
+  document.getElementById('down').addEventListener('click', e => {
+    e.currentTarget.disabled = true; clearInterval(hold);
+    document.getElementById('fig').classList.remove('on');
+    out.textContent = 'He did not call. Around the corner, a man in a charcoal suit flicks a cigarette into the gutter and drives away. He was seen. The message was delivered. For the first time in eleven years, Antonio did not feel he had two speeds. He had only one. The remaining speed was gone.';
+    document.querySelector('.found').textContent = 'The chariot, drawn by its two horses, kept moving. → riverboat.html';
+    dispatchEvent(new CustomEvent('mm-door', { detail: true }));
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

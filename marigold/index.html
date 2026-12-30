@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marigold's Last Payout | Chainlinkspiral Productions</title>
+<meta name="description" content="Marigold's Last Payout: a 1969 travel and casino mystery for Android phones, with match 3, slots, object hunts and a train full of secrets. From Chainlinkspiral Productions.">
+<meta name="theme-color" content="#2a0f17">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marigold's Last Payout">
+<meta property="og:description" content="Summer, 1969. Marigold rang 312 jackpots and paid 311. A travel and casino mystery for Android phones.">
+<meta property="og:image" content="https://chainlinkspiral.com/marigold/img/platform.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#1c0a10;--wine:#2a0f17;--plum:#3b1424;--card:#4a1a2c;--gold:#f2c45a;--cream:#fbefd9;--rose:#e2577a;--soft:#e7cdb4;--line:rgba(242,196,90,.28);--wrap:min(1120px,92vw)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font:500 19px/1.55 'Cormorant Garamond',Georgia,serif;background-image:radial-gradient(ellipse at 80% -10%,rgba(242,196,90,.16),transparent 55%),radial-gradient(ellipse at 0% 70%,rgba(226,87,122,.12),transparent 50%)}
+img,video{display:block;max-width:100%}
+a{color:var(--gold)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:var(--wrap);margin:0 auto}
+.tag{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top a{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.top a span{color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(40px,7vw,96px) 0}
+.hero h1{font:600 clamp(48px,7.5vw,104px)/.95 'Cormorant Garamond',serif;margin:14px 0 0;letter-spacing:-.01em}
+.hero h1 em{color:var(--gold);font-weight:500}
+.hero .pitch{font-size:clamp(21px,1.8vw,26px);margin:22px 0 0;max-width:30em}
+.hero .pitch2{color:var(--soft);margin:14px 0 0;max-width:30em}
+.ticket{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(242,196,90,.08)}
+.ticket img{width:100%;height:auto;aspect-ratio:9/12;object-fit:cover;object-position:50% 40%}
+.ticket::after{content:"ADMIT ONE · PARIS";position:absolute;left:16px;bottom:14px;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--wine);background:var(--gold);padding:6px 10px;border-radius:999px}
+section{padding:clamp(56px,8vw,110px) 0}
+h2{font:600 clamp(36px,4.6vw,64px)/1 'Cormorant Garamond',serif;margin:10px 0 18px}
+.lede{font-size:clamp(20px,1.6vw,24px);max-width:36em;margin:0}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px}
+.game h3{font:600 26px/1.1 'Cormorant Garamond',serif;margin:6px 0 8px;color:var(--cream)}
+.game p{margin:0;color:var(--soft);font-size:18px}
+.phones{display:flex;gap:18px;overflow-x:auto;padding:10px 4px 22px;margin-top:34px;scroll-snap-type:x mandatory}
+.phone{flex:0 0 auto;width:min(240px,62vw);scroll-snap-align:start;margin:0}
+.phone .glass{border-radius:28px;padding:8px;background:#0c0507;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.phone img,.phone video{border-radius:21px;width:100%;height:auto;aspect-ratio:9/20;object-fit:cover;object-position:top}
+.phone figcaption{margin-top:10px;color:var(--soft);font:400 13px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+@media(min-width:900px){.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:22px}.phone{width:auto}}
+.paris{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.paris figure{margin:0}
+.paris img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.paris figcaption{margin-top:8px;color:var(--soft);font:400 13px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.band{background:var(--wine);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.facts div{border-left:2px solid var(--gold);padding-left:14px}
+.facts b{display:block;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+footer{padding:36px 0 56px;color:var(--soft);font:400 13px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media (min-width:2200px){:root{--wrap:min(1600px,80vw)}body{font-size:22px}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.games{grid-template-columns:1fr 1fr}.paris{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
+@media (max-width:520px){.games{grid-template-columns:1fr}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../index.html">&larr; Chainlinkspiral <span>Productions</span></a></div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="tag">A travel and casino mystery for Android phones</p>
+    <h1>Marigold&rsquo;s <em>Last Payout</em></h1>
+    <p class="pitch">Summer, 1969. Marigold rang 312 jackpots and paid 311.</p>
+    <p class="pitch2">Now she&rsquo;s riding the rails with a porter who can&rsquo;t sit down on duty and a carriage full of friends who each have something to hide. In Paris, something small has gone missing from the Tower, and nobody is quite who they say.</p>
+  </div>
+  <div class="ticket"><img src="img/platform.jpg" alt="A painted Paris station at night, a red steam train by the platform and the Eiffel Tower lit beyond" width="900" height="1600" fetchpriority="high"></div>
+</div>
+
+<section class="band" aria-labelledby="play">
+  <div class="wrap">
+    <p class="tag">How it plays</p>
+    <h2 id="play">Games inside a mystery</h2>
+    <p class="lede">Each day of the story is told in short parts. Between them, play your way to the coins the casino games run on, and pick up clues as you go.</p>
+    <div class="games">
+      <div class="game"><p class="tag">Match 3</p><h3>Match &amp; Spin</h3><p>Swap and match on boards that tighten as the week goes on. It&rsquo;s where your first coins come from.</p></div>
+      <div class="game"><p class="tag">Slots</p><h3>The Reels</h3><p>Animated reels with progressive jackpots, bonus rounds and Marigold herself, holding her breath on the last reel.</p></div>
+      <div class="game"><p class="tag">Object hunts</p><h3>Lost &amp; Found</h3><p>Search painted rooms around Paris for what&rsquo;s been misplaced.</p></div>
+      <div class="game"><p class="tag">Cards</p><h3>Tower Patience</h3><p>A game of patience, played one card at a time.</p></div>
+      <div class="game"><p class="tag">Every morning</p><h3>The Little Gossip</h3><p>The day&rsquo;s paper, with the odd clue tucked into the small ads and a hint of what&rsquo;s coming.</p></div>
+      <div class="game"><p class="tag">The dining car</p><h3>Dinner for two</h3><p>Buy a fellow passenger dinner. Everyone has a favorite, if you listen for it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="look">
+  <div class="wrap">
+    <p class="tag">On the phone</p>
+    <h2 id="look">Pull the lever</h2>
+    <p class="lede">A slot machine with opinions, a bonus round with lipstick, and a porter who will not sit down.</p>
+    <div class="phones">
+      <figure class="phone"><div class="glass"><video muted loop playsinline preload="none" poster="media/reels.jpg" data-src="media/reels.mp4" aria-label="The Reels: five reels spinning to a stop under the jackpot meters"></video></div><figcaption>The Reels</figcaption></figure>
+      <figure class="phone"><div class="glass"><img src="img/screen-home.jpg" alt="The home screen, with Marigold, Bernard the porter and the games" loading="lazy"></div><figcaption>All aboard</figcaption></figure>
+      <figure class="phone"><div class="glass"><img src="img/screen-bonus.jpg" alt="Marigold's bonus round, three red lips lined up on her reels" loading="lazy"></div><figcaption>Marigold's bonus</figcaption></figure>
+      <figure class="phone"><div class="glass"><img src="img/screen-porter.jpg" alt="Bernard the porter beside the slot machine, saying he can't sit down on duty" loading="lazy"></div><figcaption>Bernard, on duty</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="paris">
+  <div class="wrap">
+    <p class="tag">Book one</p>
+    <h2 id="paris">Paris, one week</h2>
+    <p class="lede">The first book runs from Sunday to Saturday in a hand-painted Paris. More cities are on the line.</p>
+    <div class="paris">
+      <figure><img src="img/cafe.jpg" alt="A rainy Paris café at night with an accordion on a chair" loading="lazy"><figcaption>The café</figcaption></figure>
+      <figure><img src="img/casino.jpg" alt="An empty casino hall with slot machines and a chandelier" loading="lazy"><figcaption>The casino</figcaption></figure>
+      <figure><img src="img/car-full.jpg" alt="A cozy train compartment with an armchair, a stove and a sleeping cat" loading="lazy"><figcaption>Your car</figcaption></figure>
+      <figure><img src="img/shop.jpg" alt="A crowded curiosity shop full of clocks, trunks and vases" loading="lazy"><figcaption>The curiosity shop</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><b>Made for</b>Android phones</div>
+      <div><b>Coins</b>Play money only. Nothing in the game is sold for real money.</div>
+      <div><b>Status</b>In testing</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Chainlinkspiral Productions</span><a href="../index.html">Chainlinkspiral home</a></div></footer>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var vs=document.querySelectorAll('video[data-src]');
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.src=v.dataset.src;});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(v.src)v.pause();});},{rootMargin:'200px'});
+vs.forEach(function(v){io.observe(v)});})();
+</script>
+</body>
+</html>

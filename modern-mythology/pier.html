@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pier 7</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game for volume VIII, SCUMM: a point-and-click adventure scene on Pier 7 at Coos Bay where Ariaster washes ashore, meets the Gaunt Man, opens a barnacled chest with a spiral latch and finds the Flicker Compass.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.game{margin-top:24px;border:4px solid #2b2140;background:#0b0a14;box-shadow:0 0 0 2px #000,0 20px 40px rgba(0,0,0,.6)}
+.scene{position:relative;aspect-ratio:16/10;overflow:hidden;image-rendering:pixelated}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .hs{cursor:crosshair}
+.scene .hs:hover>*,.scene .hs:focus>*{filter:brightness(1.4)}
+.scene .hs:focus{outline:none}
+.fogb{animation:drift 18s linear infinite}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.glitch .scene{animation:shake .5s steps(4)}
+.glitch .scene::after{content:"";position:absolute;inset:0;background:url(img/scumm-fog.jpg) center/cover;mix-blend-mode:screen;opacity:.85;animation:flash 1.6s steps(6) forwards}
+@keyframes shake{25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,0)}}
+@keyframes flash{0%{opacity:0}20%{opacity:.9;filter:hue-rotate(80deg)}60%{opacity:.6}100%{opacity:0}}
+.say{min-height:3.4em;padding:10px 14px;font:11px/1.8 "Press Start 2P",monospace;color:#ffef9f;background:#000;border-top:2px solid #2b2140}
+.say .who{color:#7fd3ff}
+.ui{display:grid;grid-template-columns:3fr 2fr;gap:8px;padding:10px;background:#140f22}
+.verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.verbs button{font:10px "Press Start 2P",monospace;color:#5fd38c;background:transparent;border:0;text-align:left;padding:8px 4px;min-height:40px;cursor:pointer}
+.verbs button[aria-pressed=true]{color:#fff;text-shadow:0 0 6px #5fd38c}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.inv button{aspect-ratio:1;background:#221a38;border:1px solid #3a2e5c;color:#ffd23f;font:20px/1 sans-serif;cursor:pointer;min-height:44px}
+.inv button:empty{cursor:default}
+.status{display:flex;justify-content:space-between;gap:8px;padding:6px 14px;font:10px "Press Start 2P",monospace;color:#b9a2e6;background:#0b0a14}
+.line2{font:10px "Press Start 2P",monospace;color:#fff;padding:6px 14px;background:#140f22;min-height:28px}
+.exit{display:none;margin-top:18px;text-align:center}
+.exit.on{display:block;animation:rise .6s both}
+.exit a{font:12px "Press Start 2P",monospace;color:#ffd23f}
+@media (max-width:520px){.ui{grid-template-columns:1fr}.verbs button{font-size:9px}}
+</style>
+</head>
+<body data-mood="pixel">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>vol. VIII · SCUMM · loop 1</span></div>
+<h1>Pier <span class="g">7</span></h1>
+<p class="dim">You wake on wet sand. Pick a verb, then tap something in the scene.</p>
+
+<div class="game" id="game">
+<div class="status"><span>COOS BAY · LOOP 1</span><span id="clock">09:15 AM</span><span>INTROSPECTION <b id="score">0</b></span></div>
+<div class="scene">
+<svg viewBox="0 0 320 200" shape-rendering="crispEdges" role="img" aria-label="A foggy pier at dawn. A sign swings from a post, a tall thin man stands at the far end, and a barnacled chest sits on the planks.">
+<rect width="320" height="200" fill="#2a3550"/>
+<rect y="0" width="320" height="40" fill="#3b4566"/><rect y="40" width="320" height="30" fill="#4d5a7e"/>
+<circle cx="250" cy="44" r="14" fill="#e8d9a8" opacity=".5"/>
+<rect y="95" width="320" height="105" fill="#1d2a3c"/>
+<g fill="#2f4058"><rect x="0" y="100" width="320" height="3"/><rect x="10" y="112" width="60" height="2"/><rect x="200" y="120" width="80" height="2"/><rect x="40" y="140" width="50" height="2"/></g>
+<g class="fogb" fill="#c9d3e6" opacity=".14"><rect x="-40" y="70" width="200" height="14"/><rect x="150" y="84" width="220" height="10"/><rect x="20" y="150" width="180" height="12"/></g>
+<rect x="0" y="160" width="320" height="40" fill="#c2a878"/><rect x="0" y="160" width="320" height="4" fill="#d9c18f"/>
+<g fill="#7a5a3a"><rect x="60" y="118" width="260" height="10"/></g>
+<g fill="#4e3825"><rect x="80" y="128" width="5" height="40"/><rect x="150" y="128" width="5" height="34"/><rect x="220" y="128" width="5" height="30"/><rect x="290" y="128" width="5" height="26"/></g>
+<g fill="#5d4330"><rect x="60" y="118" width="260" height="2"/></g>
+<g class="hs" data-t="sign" tabindex="0" role="button" aria-label="the sign"><rect x="96" y="78" width="3" height="40" fill="#4e3825"/><rect x="86" y="84" width="38" height="16" fill="#a88b5c"/><rect x="88" y="88" width="34" height="2" fill="#6b4f2f"/><rect x="88" y="93" width="24" height="2" fill="#6b4f2f"/></g>
+<g class="hs" data-t="man" tabindex="0" role="button" aria-label="the gaunt man"><rect x="268" y="78" width="9" height="10" fill="#c9b79a"/><rect x="266" y="76" width="13" height="4" fill="#3a3a44"/><rect x="266" y="88" width="13" height="22" fill="#2d2f3a"/><rect x="263" y="90" width="3" height="16" fill="#2d2f3a"/><rect x="279" y="90" width="3" height="16" fill="#2d2f3a"/><rect x="267" y="110" width="4" height="8" fill="#1c1d24"/><rect x="274" y="110" width="4" height="8" fill="#1c1d24"/><rect x="270" y="82" width="2" height="1" fill="#7fd3ff"/><rect x="274" y="82" width="2" height="1" fill="#7fd3ff"/></g>
+<g class="hs" data-t="chest" tabindex="0" role="button" aria-label="the chest"><rect x="200" y="104" width="26" height="14" fill="#5b3d22"/><rect x="200" y="100" width="26" height="6" fill="#6e4b2a" id="lid"/><g fill="#8fa39a"><rect x="202" y="108" width="3" height="2"/><rect x="218" y="112" width="4" height="2"/><rect x="209" y="114" width="2" height="2"/></g><rect x="211" y="106" width="4" height="4" fill="#e6e1cf"/><rect x="212" y="107" width="2" height="2" fill="#b9a2e6" id="spiral"/></g>
+<g class="hs" data-t="sea" tabindex="0" role="button" aria-label="the sea"><rect x="0" y="70" width="60" height="25" fill="transparent"/></g>
+<g class="hs" data-t="path" tabindex="0" role="button" aria-label="the path inland"><rect x="0" y="164" width="40" height="36" fill="transparent"/><rect x="6" y="176" width="12" height="3" fill="#9d8560"/><rect x="14" y="184" width="12" height="3" fill="#9d8560"/></g>
+<g fill="#e9e9f0"><rect x="120" y="50" width="4" height="1"/><rect x="124" y="49" width="3" height="1"/><rect x="170" y="58" width="3" height="1"/><rect x="173" y="57" width="3" height="1"/></g>
+<g fill="#c2a878"><rect x="30" y="172" width="2" height="2"/><rect x="150" y="186" width="3" height="1"/></g>
+<rect x="34" y="168" width="18" height="3" fill="#6e5a42"/><rect x="38" y="166" width="10" height="2" fill="#6e5a42"/>
+</svg>
+</div>
+<div class="line2" id="line" aria-live="polite">walk to</div>
+<div class="say" id="say" aria-live="polite">The digital static fades. Pacific surf. Pixelated mist. Somewhere up the pier, something clanks.</div>
+<div class="ui">
+<div class="verbs" role="group" aria-label="Verbs">
+<button type="button" data-v="walk" aria-pressed="true">Walk to</button><button type="button" data-v="look" aria-pressed="false">Look at</button><button type="button" data-v="talk" aria-pressed="false">Talk to</button>
+<button type="button" data-v="open" aria-pressed="false">Open</button><button type="button" data-v="pick" aria-pressed="false">Pick up</button><button type="button" data-v="use" aria-pressed="false">Use</button>
+</div>
+<div class="inv" aria-label="Inventory"><button type="button" id="inv0" aria-label="empty slot"></button><button type="button" aria-label="empty slot" disabled></button><button type="button" aria-label="empty slot" disabled></button></div>
+</div>
+</div>
+<div class="exit" id="exit"><a href="archive.html">a door glows purple on the street inland →</a></div>
+
+<h2 class="mh">found in the attract mode</h2>
+<div class="reels" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<div class="reel" data-id="scumm-fog" data-need="2" data-title="The town proper" data-tease="Coos Bay, inland, in the mist" data-src="vid/scumm-2.mp4" data-poster="img/scumm-fog.jpg"><p><b>The town proper</b>locked</p></div>
+<div class="reel" data-id="scumm-alley" data-need="4" data-title="Under the sign" data-tease="somebody waits outside every loop" data-src="vid/scumm-1.mp4" data-poster="img/scumm-alley.jpg"><p><b>Under the sign</b>locked</p></div>
+</div>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="arcadeum.html" style="--r:-1deg">the cabinet that plays this loop</a></li>
+<li><a href="smolvud.html" style="--r:1deg">another Oregon coast town</a></li>
+<li><a href="driftwood.html" style="--r:-.5deg">driftwood and digital flotsam</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const say = document.getElementById('say'), line = document.getElementById('line'), sc = document.getElementById('score'), clock = document.getElementById('clock'), inv0 = document.getElementById('inv0');
+  const names = { sign: 'the sign', man: 'the Gaunt Man', chest: 'the chest', sea: 'the sea', path: 'the path inland', compass: 'Flicker Compass' };
+  let watch = () => {};
+  let verb = 'walk', score = 0, talk = 0, open = false, have = false, held = null, glitches = 0, min = 15;
+  const tell = (t, who) => { say.innerHTML = who ? '<span class="who">' + who + ':</span> ' + t : t; };
+  const tick = n => { min += n; clock.textContent = '09:' + String(min).padStart(2, '0') + ' AM'; };
+  const gain = n => { score += n; sc.textContent = score; };
+  document.querySelectorAll('.verbs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.verbs button').forEach(x => x.setAttribute('aria-pressed', x === b)); verb = b.dataset.v; held = null; line.textContent = b.textContent.toLowerCase();
+  }));
+  const gaunt = [
+    'Another one washed ashore, I see. Always more flotsam in the current.',
+    'This coast, it collects things. People. Memories. Echoes of old code.',
+    'We are all waiting, aren\'t we? Waiting for the next cycle to begin, for the script to turn over. Or perhaps, waiting for it to finally break.',
+    'It\'s all about the loops, you see. And what you choose to do within them.',
+    'This old thing? It holds potential. Its hinges are stiff, but sometimes, a bit of faith, or just the right touch, is all it takes.'];
+  const act = t => {
+    if (held === 'compass') return useCompass(t);
+    const k = verb + ':' + t;
+    switch (k) {
+      case 'look:sign': case 'walk:sign': tick(0); return tell('COOS BAY · GATEWAY TO THE ... ░▒▓ ... DEEP BLUE.<br>Carved underneath: "Mind the Gulls. And your mind."');
+      case 'look:man': return tell('Tall, gaunt. His eyes seem to bore into your very code.');
+      case 'talk:man': { const l = gaunt[Math.min(talk, gaunt.length - 1)]; talk++; return tell(l, 'GAUNT MAN'); }
+      case 'look:chest': return open ? tell('Empty now, except for a bed of swirling, inky black.') : tell('Barnacle-crusted. The latch is strangely clean. A small spiral glows on it.');
+      case 'open:chest': if (open) return tell('It\'s already open.'); if (talk < 2) return tell('It won\'t budge. Maybe ask about it first.'); return tell('The hinges are stiff. The spiral on the latch is pulsing.');
+      case 'use:chest': case 'pick:chest':
+        if (open) return tell('Nothing else in there.');
+        if (talk < 2) return tell('The man is watching you. Talk to him first.');
+        open = true; document.getElementById('lid').setAttribute('y', 92); document.getElementById('spiral').setAttribute('fill', '#ffef9f'); tick(3); gain(10); watch();
+        return tell('You press the spiral. It flares. A soft digital click, a low hum, and the lid creaks open.<br>Inside: a compass, its brass casing pixelated, needle twitching.');
+      case 'pick:compass': case 'look:compass': return tell('It points to echoes, not directions.', 'GAUNT MAN');
+      case 'walk:path': return glitches ? (document.getElementById('exit').classList.add('on'), tell('Inland, the street is cobbled from every era at once. A door glows purple.')) : tell('Inland, there\'s the town proper. But something here isn\'t finished.', 'GAUNT MAN');
+      case 'look:sea': case 'walk:sea': return tell('Hazy ocean. The surf hisses like a cassette left running.');
+      case 'talk:sea': return tell('The sea does not answer. It hums.');
+    }
+    if (t === 'compass') return tell('Pick up the compass first. Then pick it from your inventory with Use.');
+    if (k.startsWith('pick:') && open && t === 'chest') return;
+    return tell(['That doesn\'t work.', 'I can\'t do that.', 'Not in this loop.'][Math.floor(Math.random() * 3)]);
+  };
+  const useCompass = t => {
+    held = null; line.textContent = verb;
+    const g = document.getElementById('game'); g.classList.remove('glitch'); void g.offsetWidth; g.classList.add('glitch');
+    glitches++; tick(2);
+    if (glitches === 1) { gain(15); tell('Static. The world shimmers. For a split second: a dim room, blinking server racks, someone hunched over a terminal. Then mist.'); }
+    else { tell('Playing with the edges can be costly. Some paths lead only to static. Time to choose your next drift.', 'GAUNT MAN'); document.getElementById('exit').classList.add('on'); dispatchEvent(new CustomEvent('mm-door', { detail: true })); }
+  };
+  document.querySelectorAll('.hs').forEach(h => {
+    h.addEventListener('click', () => act(h.dataset.t));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(h.dataset.t); } });
+    h.addEventListener('mouseenter', () => { line.textContent = (held ? 'use Flicker Compass with ' : document.querySelector('.verbs [aria-pressed=true]').textContent.toLowerCase() + ' ') + names[h.dataset.t]; });
+  });
+  watch = () => { if (open && !have) { have = true; inv0.textContent = '🧭'; inv0.setAttribute('aria-label', 'Flicker Compass'); } };
+  inv0.addEventListener('click', () => {
+    if (!have) return;
+    if (verb === 'use') { held = 'compass'; line.textContent = 'use Flicker Compass with ...'; tell('The needle spins between symbols nobody can read.'); }
+    else tell('A useful tool, that. For finding the cracks in the veneer.', 'GAUNT MAN');
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

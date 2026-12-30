@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Universe Takin' a Breath</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the Frog and the Child at the wreck of the Minstral's Green, a warm onyx doohickey, and short glimpses of where everyone lands before the next round.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+body{background:#0b100c}
+.bank{position:relative;margin-top:22px;height:400px;border:1px solid #23352a;overflow:hidden;background:linear-gradient(#2c3a2e 0,#1b2a20 46%,#3a3320 47%,#2a2618 62%,#1a2a24 63%,#0d1814 100%)}
+.wreck{position:absolute;left:8%;top:30%;width:52%;height:34%;background:linear-gradient(170deg,#4a3a2a,#2a2018);clip-path:polygon(0 40%,14% 0,90% 8%,100% 60%,86% 100%,6% 92%);opacity:.9}
+.wheel{position:absolute;left:46%;top:22%;width:110px;height:110px;border:8px solid #5a4632;border-radius:50%;opacity:.8}
+.wheel::before,.wheel::after{content:"";position:absolute;left:50%;top:-8px;width:6px;height:calc(100% + 16px);background:#5a4632;margin-left:-3px}
+.wheel::after{transform:rotate(90deg)}
+.frog{position:absolute;left:54%;top:16%;font:600 12px "IBM Plex Mono",monospace;color:#9ccf7a}
+.child{position:absolute;left:24%;bottom:18%;font:600 12px "IBM Plex Mono",monospace;color:#f2a6c4}
+.smoke{position:absolute;left:58%;top:12%;width:22px;height:22px;border:2px solid #c8d0c4;border-radius:50%;opacity:0}
+.smoke.go{animation:ring 5s ease-out forwards}
+@keyframes ring{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-160px,170px) scale(2.4)}}
+.flower{position:absolute;left:30%;bottom:30%;width:12px;height:12px;border-radius:50%;background:#f28ab8;box-shadow:0 0 10px #f28ab8;opacity:0;transition:opacity 2s}
+.flower.on{opacity:1}
+.onyx{position:absolute;left:18%;bottom:8%;width:56px;height:40px;border-radius:40% 50% 45% 55%;border:1px solid #445;background:radial-gradient(circle at 35% 30%,#3a3a4a,#06060a);cursor:pointer;padding:0}
+.onyx.warm{box-shadow:0 0 0 2px #f2a6c455,0 0 26px #f2a6c4;animation:hum .25s infinite alternate}
+@keyframes hum{to{transform:translate(.6px,-.4px)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{font:600 13px "IBM Plex Mono",monospace;background:#132018;color:#dff2e2;border:1px solid #2e4a36;padding:10px 14px;min-height:44px;cursor:pointer}
+.tools button[disabled]{opacity:.35;cursor:default}
+.out{margin-top:14px;min-height:2.6em;font:italic 20px/1.4 "Cormorant Garamond",serif;color:#d8ecd8}
+.glimpses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.gl{border:1px solid #2a3a30;background:#0f1812;padding:14px 16px;font:17px/1.45 "Cormorant Garamond",serif;color:#d6e4d4;opacity:.12;filter:blur(2px);transition:opacity 1.2s,filter 1.2s}
+.gl.on{opacity:1;filter:none}
+.gl b{display:block;font:600 11px "IBM Plex Mono",monospace;color:#9ccf7a;letter-spacing:1px;margin-bottom:6px}
+.case{font:600 13px "IBM Plex Mono",monospace;color:#f2e6c8;border:1px solid #6a5a3a;padding:6px 8px;display:inline-block;margin-top:6px}
+.last{display:none;margin-top:22px;font:italic 24px/1.4 "Cormorant Garamond",serif;color:#eef6ee;text-align:center}
+.last.on{display:block;animation:rise 1.2s both}
+</style>
+</head>
+<body data-mood="wheel">
+<main>
+<div class="top"><a href="wheel.html">← the wheel</a><span>vol. V · Major Arcana · XXI The World</span></div>
+<h1>The Universe <span class="g">Takin’ a Breath</span></h1>
+<p class="dim">The wreck of the Minstral’s Green, on the sluggish brown water below Graustark. A Frog in a cork hat sits on the rusted paddlewheel cover. A small pink figure pokes at the mud with a stick. Something black and smooth sits in the Child’s pocket.</p>
+
+<div class="bank" id="bank" role="img" aria-label="A rusted riverboat wreck on a muddy river bank. A frog sits on the broken paddlewheel, a small child stands in the mud below, and a smooth black stone lies near the water.">
+<div class="wreck"></div>
+<div class="wheel"></div>
+<span class="frog">frog</span>
+<span class="child">child</span>
+<div class="smoke" id="smoke"></div>
+<div class="flower" id="flower"></div>
+<button type="button" class="onyx" id="onyx" aria-label="The onyx doohickey"></button>
+</div>
+<div class="tools">
+<button type="button" id="poke">poke the hole harder</button>
+<button type="button" id="look">look upstream at the town</button>
+<button type="button" id="ready" disabled>“Don’t feel finished, Frog.”</button>
+</div>
+<p class="out" id="out" aria-live="polite">“Poke that hole much harder, pink one,” the Frog croaks. Voice like rocks in a tumble dryer.</p>
+
+<div class="glimpses" id="glimpses" aria-live="polite">
+<div class="gl"><b>THE RUINS</b>Joanna LeMoine slept fourteen hours, the first real sleep in three years. On waking, she began planting. The crow rests on the patched roof. It flew a lot of miles last week. It is entitled.</div>
+<div class="gl"><b>THE WORKSHOP</b>The silver-spoon riverboat walked itself to its place on the model river, hummed for three days, and stopped. Frasier built a glass case around it and sealed it.<span class="case">D’AMBROSIO’S. 1983–2026. REST.</span></div>
+<div class="gl"><b>THE ROAD</b>Douglas Forte walked five days from New Orleans. Philip saw him coming and went out to meet him halfway. They walked the last quarter mile together in silence. Then iced tea, three glasses, and sleep.</div>
+<div class="gl"><b>BROOKLYN</b>Elicia Duchane did not go home. She is at a cousin’s, editing the footage. The film will be small and fierce and honest. It will be, for the first time, enough.</div>
+<div class="gl"><b>HOUSTON</b>John Frank walks off the jetway into a terminal he has not been in for six years. He does not know yet where he is going. His molars hum. He lets them.</div>
+</div>
+<p class="last" id="last">“It ain’t an ending. It’s just the universe takin’ a deep breath, before the next chapter starts.”<br><br>Seven years. Pfft. I can do seven years standing on my head.</p>
+
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="riverboat.html" style="--r:-1deg">the riverboat before the glass case</a></li>
+<li><a href="wheel.html" style="--r:1deg">back to the wheel</a></li>
+<li><a href="nexcorp.html" style="--r:-.5deg">the logo that follows someone around</a></li>
+<li><a href="smolvud.html" style="--r:.5deg">a cabin above the coast</a></li>
+<li><a href="lovers.html" style="--r:1deg">the Roberts place, before</a></li>
+<li><a href="strength.html" style="--r:-.8deg">an ouroboros in an ashtray</a></li>
+</ul>
+</nav>
+</main>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const out = document.getElementById('out');
+  const gls = [...document.querySelectorAll('.gl')];
+  let opened = 0, poked = false, looked = false;
+  function openNext() { if (opened < gls.length) { gls[opened].classList.add('on'); opened++; } if (opened === gls.length) document.getElementById('ready').disabled = false; }
+  document.getElementById('poke').addEventListener('click', e => {
+    if (poked) return; poked = true; e.currentTarget.disabled = true;
+    out.textContent = '“Ain’t scared.” “Course not.” He strikes a long match on the paddlewheel. “Ignorance is bliss, ain’t it? Why d’you think folks build towns on sinkholes to begin with?”';
+  });
+  document.getElementById('look').addEventListener('click', () => {
+    if (!looked) { looked = true; out.textContent = '“World’s done turnin’ its page, seems like. Folks integratin’. Completing their arcs.” A slow exhale. “Wholesome nonsense.”'; }
+    else if (opened === 2) out.textContent = '“See,” the Frog says. “Completion. Integration. Everyone findin’ their slot in the grand design.” He snorts. “Makes ya wanna puke, don’t it.”';
+    else if (opened === 3) out.textContent = 'But it ain’t all sunshine and rehabilitated archetypes. This is still Graustark. Shadows got teeth here.';
+    openNext();
+  });
+  document.getElementById('onyx').addEventListener('click', e => {
+    e.currentTarget.classList.add('warm');
+    out.textContent = 'The Child touches the onyx doohickey. It feels warm now, humming faintly against the skin.';
+  });
+  document.getElementById('ready').addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    out.textContent = '“Never is, pink one. That’s the cosmic punchline.” Tsss, the butt goes into the brown water. He tips the cork hat back. “Ready for the next round?”';
+    document.getElementById('onyx').classList.add('warm');
+    setTimeout(() => {
+      document.getElementById('smoke').classList.add('go');
+      document.getElementById('flower').classList.add('on');
+      out.textContent = 'A smoke ring drifts over the water and passes through a single pink wildflower where no wildflower grew a week ago. The flower does not move. The smoke does not bend. Both, in the Frog’s opinion, are behaving correctly.';
+    }, 2400);
+    setTimeout(() => { document.getElementById('last').classList.add('on'); document.querySelector('.found').textContent = 'The old one has two more errands. One short. One long. → wheel.html'; dispatchEvent(new CustomEvent('mm-door', { detail: true })); }, 6000);
+  });
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

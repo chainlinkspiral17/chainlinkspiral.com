@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Wood, the back page</title>
+<meta name="claude:search" content="A hidden page of the Modern Mythology alternate reality game: the back page of the Small Wood Senior High newspaper, collecting the Drift Wood strips A. Finch drew there from 1997 to 1999, from a vending machine to his last issue.">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="arg.css">
+<style>
+.mast{margin:28px 0 0;background:var(--paper);color:var(--paperink);padding:18px 18px 12px;text-align:center;border-top:6px double var(--paperink);border-bottom:2px solid var(--paperink);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.mast b{display:block;font:400 clamp(28px,7vw,52px)/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.mast span{display:block;margin-top:8px;font:12px "Special Elite",monospace;letter-spacing:.12em}
+.yr{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.yr button{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;background:#000;color:var(--dim);border:1px solid var(--line);padding:0 14px;min-height:40px;cursor:pointer}
+.yr button[aria-pressed=true]{color:#120d05;background:var(--gold);border-color:var(--gold)}
+.strips{display:grid;gap:30px;margin-top:18px}
+.clip{margin:0;background:var(--paper);color:var(--paperink);padding:12px 12px 10px;box-shadow:0 18px 34px rgba(0,0,0,.65);transform:rotate(var(--r,0deg));animation:rise .6s both;transition:transform .3s}
+.clip:hover{transform:rotate(0) scale(1.01)}
+.clip button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.clip img{display:block;width:100%;height:auto;filter:sepia(.18) contrast(1.05)}
+.clip figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font:13px "Special Elite",monospace}
+.clip figcaption i{font-style:normal;opacity:.7}
+.clip[hidden]{display:none}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-18px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(230,220,170,.55);transform:rotate(-3deg);z-index:2}
+dialog{max-width:min(1100px,96vw);padding:0;border:0;background:#000}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{display:block;width:100%;height:auto}
+dialog form{text-align:right}
+dialog button{font:600 13px "IBM Plex Mono",monospace;background:#000;color:var(--gold);border:0;min-height:44px;padding:0 16px;cursor:pointer}
+.intro{margin:22px 0 0;font:italic 20px/1.5 "Cormorant Garamond",serif;color:var(--ink)}
+.note{margin-top:30px;padding:16px 18px;border:1px dashed var(--dim);font-size:14px}
+.note b{color:var(--gold)}
+</style>
+</head>
+<body data-mood="paper">
+<main>
+<div class="top"><a href="index.html">← chainlinkspiral</a><span>vol. II · Small Wood · xii. the back page</span></div>
+<h1>Drift <span class="g">Wood</span></h1>
+<div class="mast"><b>The School Beacon</b><span>SMALL WOOD SENIOR HIGH · THE BACK PAGE · DRIFT WOOD BY A. FINCH</span></div>
+<p class="intro">arthur finch was the first of us to disappear. These are the comics he contributed to the Small Wood Senior High newspaper.</p>
+
+<div class="yr" role="group" aria-label="Show strips by year">
+<button type="button" data-y="all" aria-pressed="true">ALL</button>
+<button type="button" data-y="1997" aria-pressed="false">1997</button>
+<button type="button" data-y="1998" aria-pressed="false">1998</button>
+<button type="button" data-y="1999" aria-pressed="false">1999</button>
+</div>
+
+<section class="strips" aria-label="Drift Wood strips">
+<figure class="clip tape" data-y="1997" style="--r:-.6deg;animation-delay:0.00s"><button type="button"><img src="img/dw-vending.jpg" alt="Drift Wood strip: in the school cafeteria Wood feeds a dollar to a vending machine that keeps his Ripple chips, says it gave him a lesson about desire, then tells it fine, keep it, he will write about it" loading="lazy"></button><figcaption><span>Sep 26, 1997 · "Vending machine"</span><i>Fine. Keep it.</i></figcaption></figure>
+<figure class="clip" data-y="1998" style="--r:.5deg;animation-delay:0.08s"><button type="button"><img src="img/dw-crab-derby.jpg" alt="Drift Wood strip: an old man in a rain hat at the boat launch asks Wood for a crab derby flyer, Wood hopes for something quieter and crabless, and the finished flyer is one huge crab" loading="lazy"></button><figcaption><span>Feb 13, 1998 · "Crab derby"</span><i>Twenty bucks. Big crab.</i></figcaption></figure>
+<figure class="clip tape" data-y="1998" style="--r:-.4deg;animation-delay:0.16s"><button type="button"><img src="img/dw-grunion.jpg" alt="Drift Wood strip: at night under paper lanterns the town grabs fish off the beach at the Drift Wood festival, Wood complains nobody threw Truffaut a parade, and a girl with headphones says no" loading="lazy"></button><figcaption><span>Mar 13, 1998 · "Grunion"</span><i>Nobody threw Truffaut a parade.</i></figcaption></figure>
+<figure class="clip" data-y="1998" style="--r:.7deg;animation-delay:0.24s"><button type="button"><img src="img/dw-mixtape.jpg" alt="Drift Wood strip: in the school newsroom a girl hands Wood a mixtape with two labeled sides, he calls it a curatorial act, she says it is a tape, and he lies on his bed listening in the rain" loading="lazy"></button><figcaption><span>Mar 27, 1998 · "Mixtape"</span><i>It’s a tape, Wood.</i></figcaption></figure>
+<figure class="clip tape" data-y="1998" style="--r:-.5deg;animation-delay:0.32s"><button type="button"><img src="img/dw-photo.jpg" alt="Drift Wood strip: Wood tells the yearbook photographer to shoot from below like Eisenstein, poses against the trophy case, and the photo is captioned most likely to win a Pulitzer, Arthur Finch" loading="lazy"></button><figcaption><span>May 8, 1998 · "The photo"</span><i>Most likely to win a Pulitzer.</i></figcaption></figure>
+<figure class="clip" data-y="1998" style="--r:.4deg;animation-delay:0.40s"><button type="button"><img src="img/dw-still-there.jpg" alt="Drift Wood strip: two weeks later an unopened envelope from an art college sits under the pen jar, a girl with proofs asks what it is, and Wood calls it reference material" loading="lazy"></button><figcaption><span>Oct 9, 1998 · "Still there"</span><i>Reference material.</i></figcaption></figure>
+<figure class="clip tape" data-y="1998" style="--r:-.7deg;animation-delay:0.48s"><button type="button"><img src="img/dw-dumpster.jpg" alt="Drift Wood strip: on league night at the Pine Ridge Bowl Wood says he does not bowl, he observes bowling, then sketches the dumpster out back instead of the game" loading="lazy"></button><figcaption><span>Dec 4, 1998 · "The dumpster"</span><i>A very complete dumpster.</i></figcaption></figure>
+<figure class="clip" data-y="1999" style="--r:.5deg;animation-delay:0.56s"><button type="button"><img src="img/dw-red-pen.jpg" alt="Drift Wood strip: late in the newsroom a girl circles a six fingered cashier in red pen, Wood cites Egon Schiele, she does not buy it, then he says he is going to Seattle and she says I know" loading="lazy"></button><figcaption><span>Mar 12, 1999 · "Red pen"</span><i>I’m going to Seattle. I know.</i></figcaption></figure>
+<figure class="clip tape" data-y="1999" style="--r:-.3deg;animation-delay:0.64s"><button type="button"><img src="img/dw-back-page.jpg" alt="Drift Wood strip, the penultimate issue: the girl tapes up an empty back page, says someone else will edit it next year, and Wood starts drawing a gull and a crab in the blank space" loading="lazy"></button><figcaption><span>May 21, 1999 · "The back page"</span><i>I’ve been making it count.</i></figcaption></figure>
+<figure class="clip" data-y="1999" style="--r:.6deg;animation-delay:0.72s"><button type="button"><img src="img/dw-signing-off.jpg" alt="Drift Wood strip, the last issue Wood edits: his final strip is four panels of the estuary, his friends say he did not say anything, he says it is what he had, and agrees to think about sending more" loading="lazy"></button><figcaption><span>Jun 4, 1999 · "Signing off"</span><i>It’s what I had.</i></figcaption></figure>
+</section>
+
+<div class="note"><b>Letters to the back page:</b> the Beacon never printed what happened to A. Finch after the estuary strip. Somebody on the <a href="bbs.html">87.9 board</a> swears the envelope under the pen jar was never opened. Somebody else says the crab in the signature turned up later <a href="reader.html">on a slowsticks ad</a>, and that the gull came back in <a href="feed.html">Gully’s posts</a>.</div>
+
+<nav class="threads" aria-label="Loose threads">
+<p>LOOSE THREADS</p>
+<ul>
+<li><a href="bbs.html" style="--r:-1deg">who keeps posting about the Beacon?</a></li>
+<li><a href="feed.html" style="--r:1deg">what is Gully posting now?</a></li>
+<li><a href="smolvud.html" style="--r:-.5deg">where does the coast road go?</a></li>
+</ul>
+</nav>
+</main>
+<dialog id="zoom" aria-label="Strip, full size"><form method="dialog"><button>close ✕</button></form><img alt=""></dialog>
+<p class="found" aria-live="polite"></p>
+<script>
+{
+  const d = document.getElementById('zoom'), big = d.querySelector('img');
+  document.querySelectorAll('.clip button').forEach(b => b.addEventListener('click', () => {
+    const i = b.querySelector('img'); big.src = i.src; big.alt = i.alt;
+    if (d.showModal) d.showModal(); else window.open(i.src);
+  }));
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  const btns = document.querySelectorAll('.yr button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.clip').forEach(c => { c.hidden = b.dataset.y !== 'all' && c.dataset.y !== b.dataset.y; });
+  }));
+}
+</script>
+<script src="door.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>
